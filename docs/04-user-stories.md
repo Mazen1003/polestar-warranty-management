@@ -10,11 +10,11 @@
 
 
 
-\*\*Roll:\*\* Alla roller  
+\*\*Roll:\*\* Alla roller
 
-\*\*Prioritet:\*\* Must  
+\*\*Prioritet:\*\* Must
 
-\*\*Size:\*\* M  
+\*\*Size:\*\* M
 
 \*\*Use case:\*\* \[UC-01](03-use-cases.md#uc-01--logga-in)
 
@@ -62,6 +62,10 @@ Som användare vill jag ha tillgång till information och funktioner som tillhö
 
 \- \[ ] Givet att användaren saknar behörighet, när en skyddad funktion används, så nekas åtkomst.
 
+\- \[ ] Givet att användaren är servicerådgivare, när ett ärende öppnas, så visas inte handläggarnas interna anteckningar.
+
+
+
 
 
 \---
@@ -76,11 +80,11 @@ Som användare vill jag ha tillgång till information och funktioner som tillhö
 
 
 
-\*\*Roll:\*\* Servicerådgivare  
+\*\*Roll:\*\* Servicerådgivare
 
-\*\*Prioritet:\*\* Must  
+\*\*Prioritet:\*\* Must
 
-\*\*Size:\*\* M  
+\*\*Size:\*\* M
 
 \*\*Use case:\*\* \[UC-02](03-use-cases.md#uc-02--skapa-och-skicka-in-ärende)
 
@@ -104,11 +108,11 @@ Som servicerådgivare vill jag kunna spara ett ärende som utkast så att jag ka
 
 
 
-\*\*Roll:\*\* Servicerådgivare  
+\*\*Roll:\*\* Servicerådgivare
 
-\*\*Prioritet:\*\* Must  
+\*\*Prioritet:\*\* Must
 
-\*\*Size:\*\* M  
+\*\*Size:\*\* M
 
 \*\*Use case:\*\* \[UC-02](03-use-cases.md#uc-02--skapa-och-skicka-in-ärende)
 
@@ -132,11 +136,11 @@ Som servicerådgivare vill jag kunna skicka in garanti- och goodwillärenden til
 
 
 
-\*\*Roll:\*\* Alla roller  
+\*\*Roll:\*\* Alla roller
 
-\*\*Prioritet:\*\* Must  
+\*\*Prioritet:\*\* Must
 
-\*\*Size:\*\* M  
+\*\*Size:\*\* M
 
 \*\*Use case:\*\* \[UC-07](03-use-cases.md#uc-07--följa-ärende-och-historik)
 
@@ -162,11 +166,11 @@ Som användare vill jag kunna se ärendets status, beslut och historik så att j
 
 
 
-\*\*Roll:\*\* Servicerådgivare  
+\*\*Roll:\*\* Servicerådgivare
 
-\*\*Prioritet:\*\* Should  
+\*\*Prioritet:\*\* Should
 
-\*\*Size:\*\* S  
+\*\*Size:\*\* S
 
 \*\*Use case:\*\* \[UC-02](03-use-cases.md#uc-02--skapa-och-skicka-in-ärende)
 
@@ -190,11 +194,11 @@ Som servicerådgivare vill jag få en varning om det redan finns ett öppet äre
 
 
 
-\*\*Roll:\*\* Alla roller  
+\*\*Roll:\*\* Alla roller
 
-\*\*Prioritet:\*\* Should  
+\*\*Prioritet:\*\* Should
 
-\*\*Size:\*\* M  
+\*\*Size:\*\* M
 
 \*\*Use case:\*\* \[UC-07](03-use-cases.md#uc-07--följa-ärende-och-historik)
 
@@ -218,11 +222,11 @@ Som användare vill jag kunna söka och filtrera ärenden så att jag hittar rä
 
 
 
-\*\*Roll:\*\* Alla roller  
+\*\*Roll:\*\* Alla roller
 
-\*\*Prioritet:\*\* Could  
+\*\*Prioritet:\*\* Could
 
-\*\*Size:\*\* M  
+\*\*Size:\*\* M
 
 \*\*Use case:\*\* \[UC-07](03-use-cases.md#uc-07--följa-ärende-och-historik)
 
@@ -254,11 +258,11 @@ Som användare vill jag få notiser i systemet så att jag får information om u
 
 
 
-\*\*Roll:\*\* Handläggare  
+\*\*Roll:\*\* Handläggare
 
-\*\*Prioritet:\*\* Must  
+\*\*Prioritet:\*\* Must
 
-\*\*Size:\*\* M  
+\*\*Size:\*\* M
 
 \*\*Use case:\*\* \[UC-03](03-use-cases.md#uc-03--hantera-ärendekö)
 
@@ -282,11 +286,11 @@ Som handläggare vill jag kunna ta ärenden från en gemensam kö så att ärend
 
 
 
-\*\*Roll:\*\* Handläggare och servicerådgivare  
+\*\*Roll:\*\* Handläggare och servicerådgivare
 
-\*\*Prioritet:\*\* Must  
+\*\*Prioritet:\*\* Must
 
-\*\*Size:\*\* M  
+\*\*Size:\*\* M
 
 \*\*Use case:\*\* \[UC-04](03-use-cases.md#uc-04--begära-och-lämna-komplettering)
 
@@ -312,11 +316,11 @@ Som handläggare vill jag kunna begära mer information från verkstaden så att
 
 
 
-\*\*Roll:\*\* Handläggare  
+\*\*Roll:\*\* Handläggare
 
-\*\*Prioritet:\*\* Must  
+\*\*Prioritet:\*\* Must
 
-\*\*Size:\*\* L  
+\*\*Size:\*\* L
 
 \*\*Use case:\*\* \[UC-05](03-use-cases.md#uc-05--fatta-beslut)
 
@@ -344,11 +348,11 @@ Som handläggare vill jag kunna fatta ett beslut med motivering så att verkstad
 
 
 
-\*\*Roll:\*\* Teamledare  
+\*\*Roll:\*\* Teamledare
 
-\*\*Prioritet:\*\* Must  
+\*\*Prioritet:\*\* Must
 
-\*\*Size:\*\* M  
+\*\*Size:\*\* M
 
 \*\*Use case:\*\* \[UC-06](03-use-cases.md#uc-06--godkänna-stora-belopp)
 
@@ -374,11 +378,11 @@ Som teamledare vill jag kunna godkänna eller avslå stora belopp.
 
 
 
-\*\*Roll:\*\* Teamledare  
+\*\*Roll:\*\* Teamledare
 
-\*\*Prioritet:\*\* Must  
+\*\*Prioritet:\*\* Must
 
-\*\*Size:\*\* M  
+\*\*Size:\*\* M
 
 \*\*Use case:\*\* \[UC-08](03-use-cases.md#uc-08--visa-statistik)
 
@@ -412,13 +416,13 @@ Som teamledare vill jag kunna se beslutstider så att jag kan följa upp verksam
 
 
 
-\*\*Epic:\*\* EP-01  
+\*\*Epic:\*\* EP-01
 
-\*\*Prioritet:\*\* Must  
+\*\*Prioritet:\*\* Must
 
-\*\*Size:\*\* M  
+\*\*Size:\*\* M
 
-\*\*Label:\*\* security  
+\*\*Label:\*\* security
 
 \*\*Use case:\*\* \[UC-07](03-use-cases.md#uc-07--följa-ärende-och-historik)
 
@@ -442,13 +446,13 @@ Som obehörig användare försöker jag komma åt en annan verkstads ärenden.
 
 
 
-\*\*Epic:\*\* EP-03  
+\*\*Epic:\*\* EP-03
 
-\*\*Prioritet:\*\* Must  
+\*\*Prioritet:\*\* Must
 
-\*\*Size:\*\* M  
+\*\*Size:\*\* M
 
-\*\*Label:\*\* security  
+\*\*Label:\*\* security
 
 \*\*Use case:\*\* \[UC-05](03-use-cases.md#uc-05--fatta-beslut)
 
@@ -472,13 +476,13 @@ Som obehörig användare försöker jag ändra ett beslut utan att ändringen sy
 
 
 
-\*\*Epic:\*\* EP-01  
+\*\*Epic:\*\* EP-01
 
-\*\*Prioritet:\*\* Must  
+\*\*Prioritet:\*\* Must
 
-\*\*Size:\*\* S  
+\*\*Size:\*\* S
 
-\*\*Label:\*\* security  
+\*\*Label:\*\* security
 
 \*\*Use case:\*\* \[UC-08](03-use-cases.md#uc-08--visa-statistik)
 
@@ -497,6 +501,4 @@ Som obehörig användare försöker jag komma åt statistik som jag saknar behö
 \- \[ ] Givet att användaren är handläggare, när användaren försöker hämta statistik över andra handläggare, så nekas åtkomst.
 
 \- \[ ] Givet att användaren inte är teamledare, när beslutstid per handläggare efterfrågas, så nekas åtkomst.
-
-
 
