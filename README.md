@@ -1,4 +1,4 @@
-﻿# Polestar â€“ Warranty & Goodwill Management
+﻿# Polestar – Warranty & Goodwill Management
 
 
 
@@ -6,27 +6,27 @@
 
 
 
-En webbapplikation fÃ¶r hantering av garanti- och
+En webbapplikation för hantering av garanti- och
 
-goodwillÃ¤renden mellan verkstÃ¤der, handlÃ¤ggare
+goodwillärenden mellan verkstäder, handläggare
 
 och teamledare.
 
 
 
-Projektet Ã¤r ett fiktivt utbildningscase och Ã¤r
+Projektet är ett fiktivt utbildningscase och är
 
-inte bestÃ¤llt av Polestar.
-
-
-
-## Dokumentation â€“ Del A
+inte beställt av Polestar.
 
 
 
-- [FÃ¶retagsanalys](docs/01-foretaget.md)
+## Dokumentation – Del A
 
-- [KundfrÃ¥gor](docs/02-kundfragor.md)
+
+
+- [Företagsanalys](docs/01-foretaget.md)
+
+- [Kundfrågor](docs/02-kundfragor.md)
 
 - [Use cases](docs/03-use-cases.md)
 
@@ -46,7 +46,7 @@ inte bestÃ¤llt av Polestar.
 
 
 
-- [Figma â€“ Design](https://www.figma.com/design/r36s3gveTC5tU7ZDNFCN0A/Warranty---Goodwill-Management)
+- [Figma – Design](https://www.figma.com/design/r36s3gveTC5tU7ZDNFCN0A/Warranty---Goodwill-Management)
 
 - [Klickbar prototyp](https://www.figma.com/proto/r36s3gveTC5tU7ZDNFCN0A/Warranty---Goodwill-Management?node-id=2-6&starting-point-node-id=2%3A6)
 
@@ -77,5 +77,6 @@ inte bestÃ¤llt av Polestar.
 - SQL Server
 
 - GitHub Actions
+
 
 

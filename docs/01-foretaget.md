@@ -1,34 +1,34 @@
-﻿# FÃ¶retaget â€“ Polestar
+﻿# Företaget – Polestar
 
 
 
-## FÃ¶retagsbeskrivning
+## Företagsbeskrivning
 
 
 
-Polestar Ã¤r ett bilmÃ¤rke som utvecklar och sÃ¤ljer
+Polestar är ett bilmärke som utvecklar och säljer
 
-premiumelbilar med huvudkontor i Torslanda i GÃ¶teborg.
-
-
-
-FÃ¶rsÃ¤ljningen sker till stor del digitalt och genom
-
-samarbetet med Volvo Cars har PolestarÃ¤gare tillgÃ¥ng
-
-till fler Ã¤n 140 auktoriserade servicestÃ¤llen i Sverige.
+premiumelbilar med huvudkontor i Torslanda i Göteborg.
 
 
 
-Polestar arbetar med att minska sin klimatpÃ¥verkan
+Försäljningen sker till stor del digitalt och genom
 
-och rapporterar 31 procent lÃ¤gre utslÃ¤pp per sÃ¥ld
+samarbetet med Volvo Cars har Polestarägare tillgång
 
-bil pÃ¥ fem Ã¥r.
+till fler än 140 auktoriserade serviceställen i Sverige.
 
 
 
-Projektet Ã¤r baserat pÃ¥ ett fiktivt kundcase
+Polestar arbetar med att minska sin klimatpåverkan
+
+och rapporterar 31 procent lägre utsläpp per såld
+
+bil på fem år.
+
+
+
+Projektet är baserat på ett fiktivt kundcase
 
 inspirerat av Polestar.
 
@@ -42,17 +42,17 @@ inspirerat av Polestar.
 
 |---|---|
 
-| ServicerÃ¥dgivare | Skapa, komplettera och fÃ¶lja Ã¤renden. |
+| Servicerådgivare | Skapa, komplettera och följa ärenden. |
 
-| HandlÃ¤ggare | Granska Ã¤renden och fatta beslut med motivering. |
+| Handläggare | Granska ärenden och fatta beslut med motivering. |
 
-| Teamledare | GodkÃ¤nna stora belopp, omfÃ¶rdela Ã¤renden och fÃ¶lja statistik. |
+| Teamledare | Godkänna stora belopp, omfördela ärenden och följa statistik. |
 
-| BilÃ¤gare | FÃ¥ besked om garanti och goodwill. |
+| Bilägare | Få besked om garanti och goodwill. |
 
-| Polestar | FÃ¥ en enhetlig Ã¤rendehantering och bÃ¤ttre uppfÃ¶ljning. |
+| Polestar | Få en enhetlig ärendehantering och bättre uppföljning. |
 
-| AdministratÃ¶r | Skapa anvÃ¤ndarkonton. |
+| Administratör | Skapa användarkonton. |
 
 
 
@@ -60,23 +60,23 @@ inspirerat av Polestar.
 
 
 
-### Persona 1 â€“ ServicerÃ¥dgivare
+### Persona 1 – Servicerådgivare
 
 
 
-**Roll:** ServicerÃ¥dgivare pÃ¥ en auktoriserad verkstad.
+**Roll:** Servicerådgivare på en auktoriserad verkstad.
 
 
 
-**MÃ¥l:**
+**Mål:**
 
 
 
-- Skapa garanti- och goodwillÃ¤renden.
+- Skapa garanti- och goodwillärenden.
 
-- FÃ¶lja Ã¤rendenas status och beslut.
+- Följa ärendenas status och beslut.
 
-- Kunna informera bilÃ¤garen om beslutet.
+- Kunna informera bilägaren om beslutet.
 
 
 
@@ -86,9 +86,9 @@ inspirerat av Polestar.
 
 - Kommunikation sker via mejl och telefon.
 
-- SvÃ¥rt att veta hur lÃ¥ngt ett Ã¤rende har kommit.
+- Svårt att veta hur långt ett ärende har kommit.
 
-- Besluten varierar beroende pÃ¥ vem som svarar.
+- Besluten varierar beroende på vem som svarar.
 
 
 
@@ -96,33 +96,33 @@ inspirerat av Polestar.
 
 
 
-- Skapa och spara Ã¤renden som utkast.
+- Skapa och spara ärenden som utkast.
 
-- Komplettera Ã¤renden.
+- Komplettera ärenden.
 
-- Se den egna verkstadens Ã¤renden och historik.
+- Se den egna verkstadens ärenden och historik.
 
-- SÃ¶ka och filtrera Ã¤renden.
-
-
-
-### Persona 2 â€“ HandlÃ¤ggare
+- Söka och filtrera ärenden.
 
 
 
-**Roll:** HandlÃ¤ggare hos Polestar.
+### Persona 2 – Handläggare
 
 
 
-**MÃ¥l:**
+**Roll:** Handläggare hos Polestar.
 
 
 
-- Granska och fatta beslut om Ã¤renden.
+**Mål:**
+
+
+
+- Granska och fatta beslut om ärenden.
 
 - Ge enhetliga beslut med tydliga motiveringar.
 
-- Hantera Ã¤renden i rÃ¤tt ordning.
+- Hantera ärenden i rätt ordning.
 
 
 
@@ -130,11 +130,11 @@ inspirerat av Polestar.
 
 
 
-- Information frÃ¥n verkstÃ¤der kan vara ofullstÃ¤ndig.
+- Information från verkstäder kan vara ofullständig.
 
-- SvÃ¥rt att hitta tidigare beslut.
+- Svårt att hitta tidigare beslut.
 
-- Besluten blir olika beroende pÃ¥ vem som svarar.
+- Besluten blir olika beroende på vem som svarar.
 
 
 
@@ -142,35 +142,35 @@ inspirerat av Polestar.
 
 
 
-- En gemensam och prioriterad Ã¤rendekÃ¶.
+- En gemensam och prioriterad ärendekö.
 
-- MÃ¶jlighet att begÃ¤ra komplettering.
+- Möjlighet att begära komplettering.
 
 - Fatta beslut med motivering.
 
-- LÃ¤sa tidigare beslut fÃ¶r samma bilmodell.
+- Läsa tidigare beslut för samma bilmodell.
 
 - Skriva interna anteckningar.
 
 
 
-### Persona 3 â€“ Teamledare
+### Persona 3 – Teamledare
 
 
 
-**Roll:** Teamledare fÃ¶r kundÃ¤renden hos Polestar.
+**Roll:** Teamledare för kundärenden hos Polestar.
 
 
 
-**MÃ¥l:**
+**Mål:**
 
 
 
-- FÃ¶lja upp beslutstider.
+- Följa upp beslutstider.
 
-- Identifiera Ã¥terkommande fel och Ã¤rendemÃ¶nster.
+- Identifiera återkommande fel och ärendemönster.
 
-- SÃ¤kerstÃ¤lla att beslut fattas inom tvÃ¥ arbetsdagar.
+- Säkerställa att beslut fattas inom två arbetsdagar.
 
 
 
@@ -178,11 +178,11 @@ inspirerat av Polestar.
 
 
 
-- Brist pÃ¥ statistik.
+- Brist på statistik.
 
-- SvÃ¥rt att fÃ¶lja upp beslutstider.
+- Svårt att följa upp beslutstider.
 
-- SvÃ¥rt att identifiera mÃ¶nster bland Ã¤renden.
+- Svårt att identifiera mönster bland ärenden.
 
 
 
@@ -190,15 +190,15 @@ inspirerat av Polestar.
 
 
 
-- TillgÃ¥ng till samtliga Ã¤renden.
+- Tillgång till samtliga ärenden.
 
-- GodkÃ¤nna eller avslÃ¥ belopp Ã¶ver 20 000 kr.
+- Godkänna eller avslå belopp över 20 000 kr.
 
-- OmfÃ¶rdela Ã¤renden mellan handlÃ¤ggare.
+- Omfördela ärenden mellan handläggare.
 
-- Se statistik Ã¶ver beslutstider, handlÃ¤ggare,
+- Se statistik över beslutstider, handläggare,
 
-  verkstÃ¤der och Ã¥terkommande fel per bilmodell.
+  verkstäder och återkommande fel per bilmodell.
 
 
 
@@ -206,11 +206,11 @@ inspirerat av Polestar.
 
 
 
-Hanteringen av garanti- och goodwillÃ¤renden via
+Hanteringen av garanti- och goodwillärenden via
 
 mejl och telefon leder till inkonsekventa beslut,
 
-otydlig Ã¤rendestatus och bristande uppfÃ¶ljning.
+otydlig ärendestatus och bristande uppföljning.
 
 
 
@@ -218,49 +218,49 @@ otydlig Ã¤rendestatus och bristande uppfÃ¶ljning.
 
 
 
-### IngÃ¥r
+### Ingår
 
 
 
-- Inloggning och rollbaserad behÃ¶righet.
+- Inloggning och rollbaserad behörighet.
 
-- Skapa och spara Ã¤renden som utkast.
+- Skapa och spara ärenden som utkast.
 
-- Skicka in garanti- och goodwillÃ¤renden.
+- Skicka in garanti- och goodwillärenden.
 
-- FÃ¶lja Ã¤rendestatus och historik.
+- Följa ärendestatus och historik.
 
-- Varning fÃ¶r Ã¶ppna Ã¤renden med samma chassinummer.
+- Varning för öppna ärenden med samma chassinummer.
 
-- SÃ¶kning och filtrering.
+- Sökning och filtrering.
 
-- Gemensam och prioriterad Ã¤rendekÃ¶.
+- Gemensam och prioriterad ärendekö.
 
-- BegÃ¤ra och lÃ¤mna kompletterande information.
+- Begära och lämna kompletterande information.
 
-- GodkÃ¤nna, delvis godkÃ¤nna eller avslÃ¥ Ã¤renden.
+- Godkänna, delvis godkänna eller avslå ärenden.
 
 - Obligatorisk beslutsmotivering.
 
-- Teamledarens godkÃ¤nnande av belopp Ã¶ver 20 000 kr.
+- Teamledarens godkännande av belopp över 20 000 kr.
 
-- KommentarstrÃ¥d och interna anteckningar.
+- Kommentarstråd och interna anteckningar.
 
-- Tidigare beslut fÃ¶r samma bilmodell.
+- Tidigare beslut för samma bilmodell.
 
-- Ã…terÃ¶ppning av beslutade Ã¤renden.
+- Återöppning av beslutade ärenden.
 
-- OmfÃ¶rdelning av Ã¤renden.
+- Omfördelning av ärenden.
 
 - Notiser i applikationen.
 
-- Statistik och uppfÃ¶ljning av beslutstider.
+- Statistik och uppföljning av beslutstider.
 
-- Seedade anvÃ¤ndarkonton.
+- Seedade användarkonton.
 
 
 
-### IngÃ¥r inte
+### Ingår inte
 
 
 
@@ -268,7 +268,7 @@ otydlig Ã¤rendestatus och bristande uppfÃ¶ljning.
 
 - Riktiga personuppgifter, bilar och chassinummer.
 
-- Inloggning fÃ¶r bilÃ¤gare.
+- Inloggning för bilägare.
 
 - E-postnotiser.
 
@@ -276,13 +276,14 @@ otydlig Ã¤rendestatus och bristande uppfÃ¶ljning.
 
 
 
-## KÃ¤llor
+## Källor
 
 
 
-- Learnpoint â€“ Case: Polestar.
+- Learnpoint – Case: Polestar.
 
-- Learnpoint â€“ KundfrÃ¥gor och svar.
+- Learnpoint – Kundfrågor och svar.
+
 
 
 

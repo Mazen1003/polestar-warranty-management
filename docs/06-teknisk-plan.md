@@ -2,7 +2,7 @@
 
 
 
-## 1. ER-diagram och domÃ¤nmodell
+## 1. ER-diagram och domänmodell
 
 
 
@@ -224,7 +224,7 @@ Systemet byggs som en webbapplikation med React som frontend,
 
 ASP.NET Core Web API som backend och SQL Server som databas.
 
-Entity Framework Core anvÃ¤nds fÃ¶r databashantering.
+Entity Framework Core används för databashantering.
 
 
 
@@ -254,7 +254,7 @@ flowchart TD
 
 
 
-### AnsvarsfÃ¶rdelning
+### Ansvarsfördelning
 
 
 
@@ -262,13 +262,13 @@ flowchart TD
 
 |---|---|
 
-| Frontend | AnvÃ¤ndargrÃ¤nssnitt, formulÃ¤r och presentation av Ã¤renden |
+| Frontend | Användargränssnitt, formulär och presentation av ärenden |
 
 | API | Controllers, endpoints, autentisering och auktorisering |
 
-| Application | Use cases, affÃ¤rslogik och validering |
+| Application | Use cases, affärslogik och validering |
 
-| Domain | Entiteter, domÃ¤nregler och enums |
+| Domain | Entiteter, domänregler och enums |
 
 | Infrastructure | Entity Framework Core, repositories och databashantering |
 
@@ -282,7 +282,7 @@ flowchart TD
 
 - Backend: ASP.NET Core Web API (.NET 10)
 
-- ProgrammeringssprÃ¥k: C# och JavaScript
+- Programmeringsspråk: C# och JavaScript
 
 - Databas: SQL Server
 
@@ -308,11 +308,11 @@ flowchart TD
 
 | POST | /api/auth/login | Logga in |
 
-| GET | /api/auth/me | HÃ¤mta inloggad anvÃ¤ndare |
+| GET | /api/auth/me | Hämta inloggad användare |
 
 
 
-### Ã„rendehantering
+### Ärendehantering
 
 
 
@@ -320,19 +320,19 @@ flowchart TD
 
 |---|---|---|
 
-| GET | /api/cases | Lista, sÃ¶ka och filtrera Ã¤renden |
+| GET | /api/cases | Lista, söka och filtrera ärenden |
 
-| GET | /api/cases/{id} | HÃ¤mta Ã¤rendedetaljer |
+| GET | /api/cases/{id} | Hämta ärendedetaljer |
 
 | POST | /api/cases | Skapa utkast |
 
 | PUT | /api/cases/{id} | Uppdatera utkast eller komplettering |
 
-| POST | /api/cases/{id}/submit | Skicka in Ã¤rende |
+| POST | /api/cases/{id}/submit | Skicka in ärende |
 
-| GET | /api/cases/{id}/history | Visa Ã¤rendehistorik |
+| GET | /api/cases/{id}/history | Visa ärendehistorik |
 
-| GET | /api/cases/duplicates | Kontrollera Ã¶ppna Ã¤renden med samma VIN |
+| GET | /api/cases/duplicates | Kontrollera öppna ärenden med samma VIN |
 
 | POST | /api/cases/{id}/attachments | Ladda upp bilder |
 
@@ -340,7 +340,7 @@ flowchart TD
 
 
 
-### HandlÃ¤ggning och beslut
+### Handläggning och beslut
 
 
 
@@ -348,21 +348,21 @@ flowchart TD
 
 |---|---|---|
 
-| GET | /api/cases/queue | HÃ¤mta prioriterad Ã¤rendekÃ¶ |
+| GET | /api/cases/queue | Hämta prioriterad ärendekö |
 
-| POST | /api/cases/{id}/request-information | BegÃ¤r komplettering |
+| POST | /api/cases/{id}/request-information | Begär komplettering |
 
 | POST | /api/cases/{id}/complement | Skicka komplettering |
 
 | POST | /api/cases/{id}/decision | Registrera beslut och motivering |
 
-| POST | /api/cases/{id}/approve | GodkÃ¤nn stort belopp |
+| POST | /api/cases/{id}/approve | Godkänn stort belopp |
 
-| POST | /api/cases/{id}/reject | AvslÃ¥ stort belopp |
+| POST | /api/cases/{id}/reject | Avslå stort belopp |
 
-| POST | /api/cases/{id}/reopen | Ã…terÃ¶ppna Ã¤rende |
+| POST | /api/cases/{id}/reopen | Återöppna ärende |
 
-| PATCH | /api/cases/{id}/assign | Tilldela eller byt handlÃ¤ggare |
+| PATCH | /api/cases/{id}/assign | Tilldela eller byt handläggare |
 
 
 
@@ -374,9 +374,9 @@ flowchart TD
 
 |---|---|---|
 
-| GET | /api/cases/{id}/comments | HÃ¤mta tillÃ¥tna kommentarer |
+| GET | /api/cases/{id}/comments | Hämta tillåtna kommentarer |
 
-| POST | /api/cases/{id}/comments | LÃ¤gg till kommentar eller intern anteckning |
+| POST | /api/cases/{id}/comments | Lägg till kommentar eller intern anteckning |
 
 
 
@@ -390,11 +390,11 @@ flowchart TD
 
 | GET | /api/statistics/decision-time | Visa beslutstider |
 
-| GET | /api/statistics/workshops | Visa antal Ã¤renden per verkstad |
+| GET | /api/statistics/workshops | Visa antal ärenden per verkstad |
 
-| GET | /api/statistics/vehicle-models | Visa Ã¥terkommande fel per bilmodell |
+| GET | /api/statistics/vehicle-models | Visa återkommande fel per bilmodell |
 
-| GET | /api/statistics/handlers | Visa beslutstider per handlÃ¤ggare |
+| GET | /api/statistics/handlers | Visa beslutstider per handläggare |
 
 
 
@@ -406,49 +406,49 @@ flowchart TD
 
 |---|---|---|
 
-| GET | /api/notifications | HÃ¤mta anvÃ¤ndarens notiser |
+| GET | /api/notifications | Hämta användarens notiser |
 
-| PATCH | /api/notifications/{id}/read | Markera notis som lÃ¤st |
-
-
-
-## 4. BehÃ¶righetsmatris
+| PATCH | /api/notifications/{id}/read | Markera notis som läst |
 
 
 
-| Funktion | ServicerÃ¥dgivare | HandlÃ¤ggare | Teamledare |
+## 4. Behörighetsmatris
+
+
+
+| Funktion | Servicerådgivare | Handläggare | Teamledare |
 
 |---|---|---|---|
 
 | Logga in | Ja | Ja | Ja |
 
-| Skapa Ã¤rende | Ja | Nej | Nej |
+| Skapa ärende | Ja | Nej | Nej |
 
 | Spara och redigera utkast | Egna verkstadens | Nej | Nej |
 
-| Skicka in Ã¤rende | Egna verkstadens | Nej | Nej |
+| Skicka in ärende | Egna verkstadens | Nej | Nej |
 
-| Visa Ã¤renden | Egna verkstadens | Ja | Alla |
+| Visa ärenden | Egna verkstadens | Ja | Alla |
 
-| SÃ¶ka och filtrera Ã¤renden | Egna verkstadens | Ja | Alla |
+| Söka och filtrera ärenden | Egna verkstadens | Ja | Alla |
 
-| Visa Ã¤rendehistorik | Egna verkstadens | Ja | Ja |
+| Visa ärendehistorik | Egna verkstadens | Ja | Ja |
 
-| Visa Ã¤rendekÃ¶ | Nej | Ja | Ja |
+| Visa ärendekö | Nej | Ja | Ja |
 
-| BegÃ¤ra komplettering | Nej | Ja | Nej |
+| Begära komplettering | Nej | Ja | Nej |
 
-| LÃ¤mna komplettering | Egna verkstadens | Nej | Nej |
+| Lämna komplettering | Egna verkstadens | Nej | Nej |
 
 | Fatta beslut | Nej | Ja | Nej |
 
-| GodkÃ¤nna belopp Ã¶ver 20 000 kr | Nej | Nej | Ja |
+| Godkänna belopp över 20 000 kr | Nej | Nej | Ja |
 
-| AvslÃ¥ belopp Ã¶ver 20 000 kr | Nej | Nej | Ja |
+| Avslå belopp över 20 000 kr | Nej | Nej | Ja |
 
-| Ã…terÃ¶ppna Ã¤rende | Nej | Ja | Nej |
+| Återöppna ärende | Nej | Ja | Nej |
 
-| Byta handlÃ¤ggare | Nej | Nej | Ja |
+| Byta handläggare | Nej | Nej | Ja |
 
 | Skriva kommentarer | Egna verkstadens | Ja | Ja |
 
@@ -458,69 +458,69 @@ flowchart TD
 
 | Visa statistik | Nej | Ja | Ja |
 
-| Visa statistik per handlÃ¤ggare | Nej | Nej | Ja |
+| Visa statistik per handläggare | Nej | Nej | Ja |
 
 | Visa egna notiser | Ja | Ja | Ja |
 
-| Radera inskickade Ã¤renden | Nej | Nej | Nej |
+| Radera inskickade ärenden | Nej | Nej | Nej |
 
 
 
-### BehÃ¶righetskontroll
+### Behörighetskontroll
 
 
 
-- BehÃ¶righeter kontrolleras i backend.
+- Behörigheter kontrolleras i backend.
 
-- ServicerÃ¥dgivare fÃ¥r endast komma Ã¥t den egna verkstadens Ã¤renden.
+- Servicerådgivare får endast komma åt den egna verkstadens ärenden.
 
-- Interna anteckningar fÃ¥r inte visas fÃ¶r servicerÃ¥dgivare.
+- Interna anteckningar får inte visas för servicerådgivare.
 
-- Beslut Ã¶ver 20 000 kr krÃ¤ver teamledarens godkÃ¤nnande.
+- Beslut över 20 000 kr kräver teamledarens godkännande.
 
-- Teamledaren fÃ¥r inte Ã¤ndra handlÃ¤ggarens motivering.
+- Teamledaren får inte ändra handläggarens motivering.
 
-- Inskickade Ã¤renden fÃ¥r inte raderas.
-
-
-
-## 5. MÃ¤tvÃ¤rden
+- Inskickade ärenden får inte raderas.
 
 
 
-### MÃ¤tvÃ¤rde 1 â€“ Genomsnittlig beslutstid
+## 5. Mätvärden
 
 
 
-- Syfte: MÃ¤ta hur lÃ¥ng tid det tar att fatta beslut.
+### Mätvärde 1 – Genomsnittlig beslutstid
 
-- MÃ¤tning: Tiden frÃ¥n inskickat Ã¤rende till slutgiltigt beslut.
 
-- VÃ¤ntetid hos verkstaden vid komplettering rÃ¤knas bort.
+
+- Syfte: Mäta hur lång tid det tar att fatta beslut.
+
+- Mätning: Tiden från inskickat ärende till slutgiltigt beslut.
+
+- Väntetid hos verkstaden vid komplettering räknas bort.
 
 - Enhet: Arbetsdagar.
 
-- MÃ¥l: HÃ¶gst tvÃ¥ arbetsdagar i genomsnitt.
+- Mål: Högst två arbetsdagar i genomsnitt.
 
-- DatakÃ¤lla: WarrantyCase, Decision och CaseHistory.
-
-
-
-### MÃ¤tvÃ¤rde 2 â€“ Andel Ã¤renden beslutade inom tvÃ¥ arbetsdagar
+- Datakälla: WarrantyCase, Decision och CaseHistory.
 
 
 
-- Syfte: MÃ¤ta hur vÃ¤l systemet uppfyller kundens tidsmÃ¥l.
+### Mätvärde 2 – Andel ärenden beslutade inom två arbetsdagar
 
-- MÃ¤tning: Antal Ã¤renden beslutade inom tvÃ¥ arbetsdagar
 
-  dividerat med totalt antal beslutade Ã¤renden.
 
-- VÃ¤ntetid hos verkstaden vid komplettering rÃ¤knas bort.
+- Syfte: Mäta hur väl systemet uppfyller kundens tidsmål.
+
+- Mätning: Antal ärenden beslutade inom två arbetsdagar
+
+  dividerat med totalt antal beslutade ärenden.
+
+- Väntetid hos verkstaden vid komplettering räknas bort.
 
 - Enhet: Procent.
 
-- DatakÃ¤lla: WarrantyCase, Decision och CaseHistory.
+- Datakälla: WarrantyCase, Decision och CaseHistory.
 
 
 
@@ -528,8 +528,9 @@ Formel:
 
 
 
-(Antal Ã¤renden beslutade inom tvÃ¥ arbetsdagar /
+(Antal ärenden beslutade inom två arbetsdagar /
 
-Totalt antal beslutade Ã¤renden) * 100
+Totalt antal beslutade ärenden) * 100
+
 
 
