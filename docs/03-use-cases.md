@@ -1,872 +1,345 @@
-\# 03 – Use Cases
+# Use Cases
 
-
-
-\## Syfte
-
-
-
-Dokumentet beskriver hur användarna interagerar med
-
-systemet för garanti- och goodwillärenden.
-
-
-
-Användningsfallen baseras på kundens svar.
-
-
-
-\## Aktörer
-
-
-
-\- Servicerådgivare
-
-\- Handläggare
-
-\- Teamledare
-
-
-
-\## Use case-diagram
-
-
+## Use case-diagram
 
 ```mermaid
-
 flowchart LR
+    S[Servicerådgivare]
+    H[Handläggare]
+    T[Teamledare]
 
-&#x20;   S\[Servicerådgivare]
+    subgraph System["Garanti- och goodwillärenden"]
+        UC01([UC-01 Logga in])
+        UC02([UC-02 Skapa och skicka in ärende])
+        UC03([UC-03 Hantera ärendekö])
+        UC04([UC-04 Komplettera ärende])
+        UC05([UC-05 Fatta beslut])
+        UC06([UC-06 Godkänna stora belopp])
+        UC07([UC-07 Följa ärende och historik])
+        UC08([UC-08 Visa statistik])
+    end
 
-&#x20;   H\[Handläggare]
+    S --- UC01
+    S --- UC02
+    S --- UC04
+    S --- UC07
 
-&#x20;   T\[Teamledare]
+    H --- UC01
+    H --- UC03
+    H --- UC04
+    H --- UC05
+    H --- UC07
 
-
-
-&#x20;   subgraph System\["Warranty \& Goodwill Management"]
-
-&#x20;       UC01(\[UC-01 Logga in])
-
-&#x20;       UC02(\[UC-02 Skapa och skicka in ärende])
-
-&#x20;       UC03(\[UC-03 Hantera ärendekö])
-
-&#x20;       UC04(\[UC-04 Komplettera ärende])
-
-&#x20;       UC05(\[UC-05 Fatta beslut])
-
-&#x20;       UC06(\[UC-06 Godkänna stora belopp])
-
-&#x20;       UC07(\[UC-07 Följa ärende och historik])
-
-&#x20;       UC08(\[UC-08 Visa statistik])
-
-&#x20;   end
-
-
-
-&#x20;   S --- UC01
-
-&#x20;   S --- UC02
-
-&#x20;   S --- UC04
-
-&#x20;   S --- UC07
-
-
-
-&#x20;   H --- UC01
-
-&#x20;   H --- UC03
-
-&#x20;   H --- UC04
-
-&#x20;   H --- UC05
-
-&#x20;   H --- UC07
-
-
-
-&#x20;   T --- UC01
-
-&#x20;   T --- UC06
-
-&#x20;   T --- UC07
-
-&#x20;   T --- UC08
-
+    T --- UC01
+    T --- UC03
+    T --- UC06
+    T --- UC07
+    T --- UC08
 ```
 
+---
 
+## UC-01 – Logga in
 
-\---
-
-
-
-\## UC-01 – Logga in
-
-
-
-\### Aktör
-
-
+### Aktör
 
 Servicerådgivare, handläggare och teamledare.
 
+### Förvillkor
 
+- Användaren har ett befintligt konto.
 
-\### Förvillkor
+### Huvudflöde
 
+1. Användaren öppnar inloggningssidan.
+2. Användaren anger sina inloggningsuppgifter.
+3. Systemet kontrollerar uppgifterna.
+4. Användaren loggas in.
+5. Systemet visar funktioner enligt användarens roll.
 
+### Alternativa flöden
 
-\- Användaren har ett befintligt konto.
+- Användaren avbryter inloggningen.
 
-\- Kontot har en tilldelad roll.
+### Felflöden
 
+- Felaktiga inloggningsuppgifter nekas.
+- En användare som inte är inloggad nekas
+  åtkomst till skyddade funktioner.
 
+---
 
-\### Huvudflöde
+## UC-02 – Skapa och skicka in ärende
 
-
-
-1\. Användaren öppnar inloggningssidan.
-
-2\. Användaren anger e-postadress och lösenord.
-
-3\. Systemet verifierar inloggningsuppgifterna.
-
-4\. Systemet identifierar användarens roll.
-
-5\. Användaren får tillgång till sin startsida.
-
-
-
-\### Alternativa flöden
-
-
-
-\- Användaren loggar ut och återgår till
-
-&#x20; inloggningssidan.
-
-
-
-\### Felflöden
-
-
-
-\- Felaktiga inloggningsuppgifter nekas.
-
-\- En användare utan giltig autentisering
-
-&#x20; får inte tillgång till skyddade funktioner.
-
-
-
-\### Eftervillkor
-
-
-
-Användaren är autentiserad och har tillgång
-
-till funktioner enligt sin roll.
-
-
-
-\---
-
-
-
-\## UC-02 – Skapa och skicka in ärende
-
-
-
-\### Aktör
-
-
+### Aktör
 
 Servicerådgivare.
 
+### Förvillkor
 
+- Användaren är inloggad som servicerådgivare.
 
-\### Förvillkor
+### Huvudflöde
 
+1. Servicerådgivaren väljer att skapa ett ärende.
+2. Servicerådgivaren anger chassinummer,
+   mätarställning, felbeskrivning och uppskattad kostnad.
+3. Servicerådgivaren väljer garanti eller goodwill.
+4. Servicerådgivaren anger om bilen står kvar
+   på verkstaden.
+5. Systemet kontrollerar de obligatoriska uppgifterna.
+6. Servicerådgivaren skickar in ärendet.
+7. Ärendet får status Inskickat.
 
+### Alternativa flöden
 
-\- Användaren är inloggad som servicerådgivare.
+- Servicerådgivaren sparar ärendet som utkast.
+- Servicerådgivaren redigerar ett befintligt utkast.
+- Systemet visar en varning om ett öppet ärende
+  med samma chassinummer finns. Servicerådgivaren
+  kan ändå fortsätta.
 
-\- Användaren tillhör en verkstad.
+### Felflöden
 
+- Obligatoriska uppgifter saknas vid inskickning.
+- En obehörig användare försöker skapa ett ärende.
 
+---
 
-\### Huvudflöde
+## UC-03 – Hantera ärendekö
 
+### Aktör
 
+Handläggare och teamledare.
 
-1\. Servicerådgivaren väljer att skapa ett ärende.
+### Förvillkor
 
-2\. Användaren anger chassinummer.
+- Användaren är inloggad som handläggare
+  eller teamledare.
 
-3\. Användaren anger mätarställning.
+### Huvudflöde
 
-4\. Användaren beskriver felet.
+1. Handläggaren öppnar den gemensamma ärendekön.
+2. Systemet visar inskickade ärenden.
+3. Ärenden där bilen står kvar på verkstaden
+   prioriteras.
+4. Ärendena sorteras med äldst först inom
+   respektive prioritetsgrupp.
+5. Handläggaren tar ett ärende från kön.
+6. Handläggaren granskar ärendet.
 
-5\. Användaren anger uppskattad kostnad.
+### Alternativa flöden
 
-6\. Användaren väljer garanti eller goodwill.
+- Handläggaren söker på chassinummer.
+- Handläggaren filtrerar på status, typ,
+  verkstad eller datum.
+- Teamledaren flyttar ett ärende till en
+  annan handläggare.
 
-7\. Användaren anger om bilen står kvar på verkstaden.
+### Felflöden
 
-8\. Systemet validerar uppgifterna.
+- En servicerådgivare försöker komma åt
+  handläggarnas gemensamma ärendekö.
+- En obehörig användare försöker omfördela
+  ett ärende.
 
-9\. Användaren skickar in ärendet.
+---
 
-10\. Ärendet får status Inskickat.
+## UC-04 – Begära och lämna komplettering
 
-11\. Inskickningstid och användare registreras.
-
-12\. Ärendet visas i handläggarnas gemensamma kö.
-
-
-
-\### Alternativa flöden
-
-
-
-\- Användaren sparar ärendet som utkast och
-
-&#x20; fortsätter vid ett senare tillfälle.
-
-\- Systemet visar en varning om ett öppet
-
-&#x20; ärende med samma chassinummer finns inom
-
-&#x20; användarens behörighetsområde.
-
-\- Användaren kan fortsätta trots varningen.
-
-
-
-\### Felflöden
-
-
-
-\- Obligatoriska uppgifter saknas.
-
-\- Mätarställningen eller kostnaden är ogiltig.
-
-\- En obehörig användare försöker skapa ärendet.
-
-\- Systemet kan inte spara ärendet och visar
-
-&#x20; ett felmeddelande.
-
-
-
-\### Eftervillkor
-
-
-
-Ärendet är sparat som utkast eller inskickat
-
-och kopplat till användarens verkstad.
-
-
-
-\---
-
-
-
-\## UC-03 – Hantera ärendekö
-
-
-
-\### Aktör
-
-
-
-Handläggare.
-
-
-
-\### Förvillkor
-
-
-
-\- Användaren är inloggad som handläggare.
-
-
-
-\### Huvudflöde
-
-
-
-1\. Handläggaren öppnar den gemensamma ärendekön.
-
-2\. Systemet visar tillgängliga inskickade ärenden.
-
-3\. Ärenden där bilen står kvar på verkstaden
-
-&#x20;  prioriteras.
-
-4\. Ärenden sorteras med äldsta först inom
-
-&#x20;  respektive prioritetsgrupp.
-
-5\. Handläggaren väljer ett ärende från kön.
-
-6\. Systemet registrerar ansvarig handläggare.
-
-7\. Handläggaren granskar ärendets uppgifter.
-
-
-
-\### Alternativa flöden
-
-
-
-\- Handläggaren söker efter ett chassinummer.
-
-\- Handläggaren filtrerar ärenden efter status,
-
-&#x20; typ, verkstad eller datum.
-
-\- Teamledaren omfördelar ett ärende till
-
-&#x20; en annan handläggare.
-
-
-
-\### Felflöden
-
-
-
-\- Det valda ärendet finns inte längre.
-
-\- Ärendet har redan tagits av en annan
-
-&#x20; handläggare.
-
-\- En obehörig användare försöker öppna kön.
-
-
-
-\### Eftervillkor
-
-
-
-Ärendet har en ansvarig handläggare.
-
-
-
-\---
-
-
-
-\## UC-04 – Begära och lämna komplettering
-
-
-
-\### Aktörer
-
-
+### Aktör
 
 Handläggare och servicerådgivare.
 
+### Förvillkor
 
+- Ärendet har skickats in.
 
-\### Förvillkor
+### Huvudflöde
 
+1. Handläggaren granskar ärendet.
+2. Handläggaren begär kompletterande information.
+3. Ärendet får status Behöver mer information.
+4. Ärendet skickas tillbaka till verkstaden.
+5. Servicerådgivaren kompletterar informationen.
+6. Servicerådgivaren skickar tillbaka ärendet.
+7. Handläggaren fortsätter granskningen.
+8. Tiden som ärendet väntat hos verkstaden
+   räknas inte med i beslutstiden.
 
+### Alternativa flöden
 
-\- Ärendet är inskickat.
+- Handläggaren begär ytterligare komplettering.
 
-\- Handläggaren har tillgång till ärendet.
+### Felflöden
 
+- Servicerådgivaren försöker komplettera
+  en annan verkstads ärende.
+- Servicerådgivaren försöker redigera ett ärende
+  som varken är ett utkast eller behöver
+  kompletteras.
 
+---
 
-\### Huvudflöde
+## UC-05 – Fatta beslut
 
-
-
-1\. Handläggaren granskar ärendet.
-
-2\. Handläggaren upptäcker att information saknas.
-
-3\. Handläggaren beskriver vilken information
-
-&#x20;  som behöver kompletteras.
-
-4\. Ärendet får status Behöver mer information.
-
-5\. Systemet registrerar när väntetiden börjar.
-
-6\. Servicerådgivaren öppnar ärendet.
-
-7\. Servicerådgivaren kompletterar informationen.
-
-8\. Servicerådgivaren skickar tillbaka ärendet.
-
-9\. Ärendet får status Inskickat.
-
-10\. Systemet registrerar när väntetiden avslutas.
-
-11\. Handläggaren fortsätter granskningen.
-
-
-
-\### Alternativa flöden
-
-
-
-\- Handläggaren begär ytterligare komplettering.
-
-\- Verkstaden lämnar information genom
-
-&#x20; ärendets kommentarstråd.
-
-
-
-\### Felflöden
-
-
-
-\- Handläggaren anger ingen beskrivning av
-
-&#x20; vilken information som saknas.
-
-\- Verkstaden försöker komplettera en annan
-
-&#x20; verkstads ärende.
-
-\- Användaren försöker redigera ett ärende
-
-&#x20; som inte tillåter redigering.
-
-
-
-\### Eftervillkor
-
-
-
-Ärendet är kompletterat och tillgängligt
-
-för fortsatt granskning.
-
-
-
-Väntetiden hos verkstaden räknas inte
-
-med i beslutstiden.
-
-
-
-\---
-
-
-
-\## UC-05 – Fatta beslut
-
-
-
-\### Aktör
-
-
+### Aktör
 
 Handläggare.
 
-
-
-\### Förvillkor
-
-
-
-\- Användaren är inloggad som handläggare.
-
-\- Ärendet är inskickat och tilldelat
-
-&#x20; handläggaren.
-
-\- Nödvändig information finns tillgänglig.
-
-
-
-\### Huvudflöde
-
-
-
-1\. Handläggaren öppnar ärendet.
-
-2\. Handläggaren granskar ärendets information.
-
-3\. Handläggaren fastställer ärendetypen.
-
-4\. Handläggaren väljer ett beslut:
-
-&#x20;  - Godkänt
-
-&#x20;  - Delvis godkänt
-
-&#x20;  - Avslaget
-
-5\. Handläggaren anger godkänt belopp
-
-&#x20;  när det är relevant.
-
-6\. Handläggaren skriver en motivering.
-
-7\. Systemet validerar beslutet.
-
-8\. Systemet sparar beslutet.
-
-9\. Ärendet får status Beslutat om
-
-&#x20;  teamledarens godkännande inte krävs.
-
-10\. Systemet sparar vem som fattade
-
-&#x20;   beslutet och när.
-
-
-
-\### Alternativa flöden
-
-
-
-\- Vid goodwill använder handläggaren
-
-&#x20; riktlinjen att bilen ska vara yngre
-
-&#x20; än fem år och ha gått under 100 000 km.
-
-\- Handläggaren granskar tidigare beslut
-
-&#x20; för samma bilmodell.
-
-\- Om beloppsgränsen på 20 000 kr överskrids
-
-&#x20; får ärendet status Väntar på teamledare
-
-&#x20; och fortsätter till UC-06.
-
-
-
-\### Felflöden
-
-
-
-\- Beslutsmotivering saknas.
-
-\- Angivet belopp är ogiltigt.
-
-\- En obehörig användare försöker fatta beslut.
-
-\- Handläggaren försöker kringgå
-
-&#x20; teamledarens godkännande.
-
-
-
-\### Eftervillkor
-
-
-
-Ärendet är beslutat eller väntar
-
-på teamledarens godkännande.
-
-
-
-Beslutet och motiveringen finns i historiken.
-
-
-
-\---
-
-
-
-\## UC-06 – Godkänna stora belopp
-
-
-
-\### Aktör
-
-
+### Förvillkor
+
+- Användaren är inloggad som handläggare.
+- Ärendet har skickats in.
+
+### Huvudflöde
+
+1. Handläggaren granskar ärendet.
+2. Handläggaren fastställer om ärendet gäller
+   garanti eller goodwill.
+3. Handläggaren väljer ett beslut:
+   - Godkänt
+   - Delvis godkänt
+   - Avslaget
+4. Handläggaren skriver en motivering i fritext.
+5. Handläggaren sparar beslutet.
+6. Systemet registrerar vem som fattade beslutet
+   och när.
+7. Ärendet får status Beslutat om teamledarens
+   godkännande inte krävs.
+
+### Alternativa flöden
+
+- Vid delvis godkänt anges ett belopp.
+- Vid goodwill använder handläggaren riktlinjen
+  att bilen är yngre än fem år och har gått
+  under 100 000 km.
+- Handläggaren granskar tidigare beslut för
+  samma bilmodell.
+- Belopp över 20 000 kr kräver teamledarens
+  godkännande. Ärendet får status Väntar
+  på teamledare.
+
+### Felflöden
+
+- Handläggaren försöker spara ett beslut
+  utan motivering.
+- En servicerådgivare försöker fatta ett beslut.
+- Handläggaren försöker godkänna ett belopp
+  över 20 000 kr utan teamledarens godkännande.
+
+---
+
+## UC-06 – Godkänna stora belopp
+
+### Aktör
 
 Teamledare.
 
+### Förvillkor
 
+- Användaren är inloggad som teamledare.
+- Ärendet har status Väntar på teamledare.
 
-\### Förvillkor
+### Huvudflöde
 
+1. Teamledaren öppnar ärendet.
+2. Teamledaren granskar beloppet och
+   handläggarens motivering.
+3. Teamledaren godkänner beloppet.
+4. Systemet registrerar godkännandet.
+5. Ärendet får status Beslutat.
 
+### Alternativa flöden
 
-\- Användaren är inloggad som teamledare.
+- Teamledaren avslår beloppet.
 
-\- Ärendet har status Väntar på teamledare.
+### Felflöden
 
+- En obehörig användare försöker godkänna
+  beloppet.
+- Teamledaren försöker ändra handläggarens
+  motivering.
 
+---
 
-\### Huvudflöde
+## UC-07 – Följa ärende och historik
 
-
-
-1\. Teamledaren öppnar listan över ärenden
-
-&#x20;  som väntar på godkännande.
-
-2\. Teamledaren granskar ärendets information.
-
-3\. Teamledaren läser handläggarens beslut
-
-&#x20;  och motivering.
-
-4\. Teamledaren godkänner beloppet.
-
-5\. Systemet sparar godkännandet.
-
-6\. Ärendet får status Beslutat.
-
-7\. Systemet registrerar användare och tidpunkt.
-
-
-
-\### Alternativa flöden
-
-
-
-\- Teamledaren avslår det föreslagna beloppet.
-
-\- Teamledarens avslag sparas separat från
-
-&#x20; handläggarens ursprungliga motivering.
-
-
-
-\### Felflöden
-
-
-
-\- En handläggare eller servicerådgivare
-
-&#x20; försöker godkänna beloppet.
-
-\- Teamledaren försöker ändra
-
-&#x20; handläggarens ursprungliga motivering.
-
-\- Ärendet väntar inte på godkännande.
-
-
-
-\### Eftervillkor
-
-
-
-Teamledarens beslut är registrerat
-
-och ärendets historik är bevarad.
-
-
-
-\---
-
-
-
-\## UC-07 – Följa ärende och historik
-
-
-
-\### Aktörer
-
-
+### Aktör
 
 Servicerådgivare, handläggare och teamledare.
 
+### Förvillkor
 
+- Användaren är inloggad.
+- Användaren har behörighet att se ärendet.
 
-\### Förvillkor
+### Huvudflöde
 
+1. Användaren öppnar ärendelistan.
+2. Användaren väljer ett ärende.
+3. Systemet visar aktuell status och historik.
+4. Användaren kan läsa beslutet och motiveringen
+   när ärendet har beslutats.
 
+### Alternativa flöden
 
-\- Användaren är inloggad.
+- Användaren söker på chassinummer.
+- Användaren filtrerar på status, typ,
+  verkstad eller datum.
+- Verkstaden och handläggaren skriver kommentarer
+  i ärendets kommentarstråd.
+- Handläggaren skriver interna anteckningar.
+- Handläggaren öppnar ett beslutat ärende igen
+  om ny information tillkommer.
+- Återöppningen registreras i historiken.
+- Användaren läser notiser i applikationens
+  notislista.
 
-\- Användaren har behörighet att se ärendet.
+### Felflöden
 
+- En servicerådgivare försöker öppna en annan
+  verkstads ärende.
+- En servicerådgivare försöker läsa interna
+  anteckningar.
+- En användare försöker ta bort ett ärende
+  som redan har skickats in.
+- En användare försöker ändra ett beslut
+  utan att ändringen registreras i historiken.
 
+---
 
-\### Huvudflöde
+## UC-08 – Visa statistik
 
-
-
-1\. Användaren öppnar ärendelistan.
-
-2\. Användaren väljer ett ärende.
-
-3\. Systemet kontrollerar användarens behörighet.
-
-4\. Systemet visar ärendets aktuella status.
-
-5\. Systemet visar tillgänglig ärendehistorik.
-
-6\. Användaren kan läsa beslut och motivering
-
-&#x20;  när ärendet har beslutats.
-
-
-
-\### Alternativa flöden
-
-
-
-\- Användaren söker och filtrerar ärenden.
-
-\- Servicerådgivaren lämnar en kommentar
-
-&#x20; om ett fattat beslut.
-
-\- Handläggaren skriver en intern anteckning.
-
-\- Handläggaren öppnar ett beslutat ärende
-
-&#x20; igen om ny information tillkommer.
-
-\- Användaren får information om uppdateringar
-
-&#x20; genom applikationens notislista.
-
-
-
-\### Felflöden
-
-
-
-\- Verkstaden försöker öppna en annan
-
-&#x20; verkstads ärende.
-
-\- Verkstaden försöker läsa interna anteckningar.
-
-\- Användaren försöker ta bort ett ärende
-
-&#x20; som redan har skickats in.
-
-
-
-\### Eftervillkor
-
-
-
-Användaren har fått tillgång till den information
-
-som användarens roll tillåter.
-
-
-
-Ändringar registreras i ärendets historik.
-
-
-
-\---
-
-
-
-\## UC-08 – Visa statistik
-
-
-
-\### Aktör
-
-
+### Aktör
 
 Teamledare.
 
+### Förvillkor
 
+- Användaren är inloggad som teamledare.
 
-\### Förvillkor
+### Huvudflöde
 
+1. Teamledaren öppnar statistikvyn.
+2. Systemet beräknar beslutstiden från
+   inskickning till beslut.
+3. Tiden som ärendet väntat hos verkstaden
+   räknas bort.
+4. Systemet visar beslutstiden i förhållande
+   till målet på två arbetsdagar.
 
+### Alternativa flöden
 
-\- Användaren är inloggad som teamledare.
+- Teamledaren visar antal ärenden per verkstad.
+- Teamledaren granskar återkommande fel
+  per bilmodell.
+- Teamledaren visar beslutstid per handläggare.
 
+### Felflöden
 
-
-\### Huvudflöde
-
-
-
-1\. Teamledaren öppnar statistikvyn.
-
-2\. Systemet hämtar relevant ärendedata.
-
-3\. Systemet beräknar beslutstiden från
-
-&#x20;  inskickning till beslut.
-
-4\. Tid som ärendet väntat på komplettering
-
-&#x20;  från verkstaden exkluderas.
-
-5\. Systemet visar statistik över beslutstid.
-
-6\. Systemet visar uppföljning mot målet
-
-&#x20;  på två arbetsdagar.
-
-
-
-\### Alternativa flöden
-
-
-
-\- Teamledaren visar antal ärenden per verkstad.
-
-\- Teamledaren granskar återkommande fel
-
-&#x20; per bilmodell.
-
-\- Teamledaren visar beslutstid per handläggare.
-
-
-
-\### Felflöden
-
-
-
-\- Det finns inga beslutade ärenden.
-
-&#x20; Systemet visar ett tomt tillstånd.
-
-\- En servicerådgivare försöker läsa statistik.
-
-\- En handläggare försöker läsa andra
-
-&#x20; handläggares beslutstider.
-
-
-
-\### Eftervillkor
-
-
-
-Teamledaren kan följa upp verksamhetens
-
-beslutstider och identifiera förbättringsområden.
-
-
-
-\---
-
-
-
-\## Källa
-
-
-
-Learnpoint – Case: Polestar.
-
-Kundfrågor och svar.
-
-
-
+- En servicerådgivare försöker komma åt statistik.
+- En handläggare försöker se andra
+  handläggares beslutstider.
+- En obehörig användare försöker komma åt
+  statistik per handläggare.
