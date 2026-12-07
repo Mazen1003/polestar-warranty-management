@@ -1,17 +1,5 @@
 # Kundfrågor – Polestar
 
-
-
-## Syfte
-
-
-
-Syftet med frågorna är att förstå kundens behov,
-
-ärendeflödet, behörigheter och funktionella krav.
-
-
-
 ## Mina kundfrågor
 
 ### KF-01 – Utkast
@@ -19,114 +7,115 @@ Syftet med frågorna är att förstå kundens behov,
 **Fråga:** Ska verkstaden kunna spara ett ärende som
 utkast innan det skickas in?
 
-**Svar:** Ja, utkast är bra eftersom verkstaden ofta
-samlar information under dagen.
+**Svar:** Ja, utkast är bra: verkstaden samlar ofta
+information under dagen.
 
-**Påverkan på lösningen:** Systemet behöver stöd för
-att skapa, spara och redigera utkast innan ärendet
-skickas till Polestar.
+**Påverkan på lösningen:** Verkstaden ska kunna
+spara och redigera ärenden som utkast.
 
 ### KF-02 – Dubbletter
 
-**Fråga:** Hur ska systemet hantera flera ärenden som
-gäller samma bil och samma fel?
+**Fråga:** Hur ska systemet hantera flera ärenden
+som gäller samma bil och samma fel?
 
-**Svar:** Visa en varning om det redan finns ett öppet
-ärende på samma chassinummer. Inget stopp.
+**Svar:** Visa en varning om det redan finns ett
+öppet ärende på samma chassinummer. Inget stopp.
 
-**Påverkan på lösningen:** Systemet ska kontrollera
-om det finns öppna ärenden med samma chassinummer.
-Användaren får en varning men kan fortsätta skapa
-ärendet.
+**Påverkan på lösningen:** Systemet ska visa en
+varning vid öppna ärenden med samma chassinummer,
+men inte förhindra att ett nytt ärende skapas.
 
 ### KF-03 – Notiser
 
-**Fråga:** Ska användarna få en notis i systemet när
-ett ärende uppdateras eller får ett beslut?
+**Fråga:** Ska användarna få en notis i systemet
+när ett ärende uppdateras eller får ett beslut?
 
-**Svar:** En notislista i appen räcker. Ingen e-post
-i första versionen.
+**Svar:** En notislista i appen räcker.
+Ingen e-post i första versionen.
 
-**Påverkan på lösningen:** Systemet behöver en
-notisfunktion i användargränssnittet. E-postnotiser
-ingår inte i första versionen.
+**Påverkan på lösningen:** Systemet ska ha en
+notislista. E-postnotiser ingår inte.
 
 ### KF-04 – Beloppsgräns
 
-**Fråga:** Finns det en beloppsgräns för vilka ärenden
-en handläggare får godkänna utan teamledarens
-godkännande?
+**Fråga:** Finns det en beloppsgräns för vilka
+ärenden en handläggare får godkänna utan
+teamledarens godkännande?
 
-**Svar:** Ja, över 20 000 kr krävs teamledarens
+**Svar:** Ja: över 20 000 kr krävs teamledarens
 godkännande.
 
-**Påverkan på lösningen:** Ärenden som omfattas av
-beloppsgränsen måste gå vidare till teamledaren innan
-ett slutgiltigt beslut kan fattas. Exakt vilket belopp
-gränsen baseras på behöver förtydligas.
+**Påverkan på lösningen:** Belopp över 20 000 kr
+kräver godkännande från teamledaren.
 
-### KF-05 – Överlämning av ärenden
+### KF-05 – Omfördelning av ärenden
 
 **Fråga:** Ska handläggaren kunna överlämna ett
 pågående ärende till en annan handläggare vid
 exempelvis sjukdom eller semester?
 
-**Svar:** Ja, teamledaren kan flytta ett ärende till
-en annan handläggare.
+**Svar:** Ja, teamledaren kan flytta ett ärende
+till en annan handläggare.
 
-**Påverkan på lösningen:** Teamledaren behöver
-behörighet att ändra vilken handläggare som ansvarar
-för ett ärende.
+**Påverkan på lösningen:** Teamledaren ska kunna
+omfördela ärenden mellan handläggare.
 
 ### KF-06 – Sökning och filtrering
 
-**Fråga:** Ska systemet ha en funktion för att söka
-och filtrera ärenden? Vilka sök- och
+**Fråga:** Ska systemet ha en funktion för att
+söka och filtrera ärenden? Vilka sök- och
 filtreringsalternativ behövs?
 
-**Svar:** Ja, sök på chassinummer och filtrera på
+**Svar:** Ja: sök på chassinummer, filtrera på
 status, typ, verkstad och datum.
 
-**Påverkan på lösningen:** Ärendelistan och API:et
-behöver stöd för sökning och filtrering. Resultaten
-måste begränsas enligt användarens behörigheter.
+**Påverkan på lösningen:** Ärendelistan ska ha
+sökning på chassinummer och filtrering på
+status, typ, verkstad och datum.
 
 ## Övriga kundfrågor
 
-Nedan sammanfattas kundens svar på frågor från
-övriga studenter som påverkar lösningen.
+### Sacads frågor
 
-| ID | Område | Kundens svar | Påverkan på lösningen |
+| ID | Fråga | Kundens svar | Påverkan på lösningen |
 |---|---|---|---|
-| KF-07 | Behörighet | Verkstaden ser sina egna ärenden. Handläggaren beslutar. Teamledaren ser allt. | Rollbaserad behörighet och dataavgränsning per verkstad. |
-| KF-08 | Obligatoriska fält | Chassinummer, mätarställning, felbeskrivning, uppskattad kostnad och ärendetyp. | Validering i frontend och backend vid inskickning. Bilder är valfria. |
-| KF-09 | Beslut | Godkänt, delvis godkänt med belopp eller avslaget. Motivering är obligatorisk fritext. | Beslutsfunktion med obligatorisk motivering. |
-| KF-10 | Komplettering | Ärendet skickas tillbaka till verkstaden. Väntetiden räknas inte i beslutstiden. | Status för komplettering och registrering av väntetid. |
-| KF-11 | Prioritering | Skapa ärende, besluta med motivering och se beslutstid. | Dessa funktioner prioriteras som Must. |
-| KF-12 | Säkerhet | Verkstäder får inte se andra verkstäders ärenden. Beslut får inte ändras utan att det syns. | Behörighetskontroller, historik och säkerhetstester. |
-| KF-13 | Beslutstid | Från inskickning till beslut minus tiden hos verkstaden. Målet är två arbetsdagar. | Beräkning och uppföljning av aktiv beslutstid. |
-| KF-14 | Ärendekö | Gemensam kö, äldst först. Bilar som står kvar på verkstaden prioriteras. | Sortering efter prioritet och inskickningsdatum. |
-| KF-15 | Ärendetyp | Verkstaden föreslår typ, handläggaren bestämmer. | Handläggaren kan fastställa ärendetypen. |
-| KF-16 | Goodwill | Riktlinjen är att bilen är yngre än fem år och har gått under 100 000 km. | Stöd för bedömning av goodwill utan automatiskt avslag. |
-| KF-17 | Statistik | Samma fel på samma modell, antal ärenden per verkstad och beslutstid. | Statistikfunktion och behov av information om bilmodell. |
-| KF-18 | Ärendestatus | Utkast, Inskickat, Behöver mer information, Väntar på teamledare och Beslutat. | Definierade statusar och kontrollerade statusövergångar. |
-| KF-19 | Invändningar | Verkstaden kan kommentera ett beslut. Nytt beslut kräver nytt eller återöppnat ärende. | Kommentarstråd och kontrollerad återöppning. |
-| KF-20 | Redigering | Endast utkast och ärenden som behöver kompletteras får ändras. Inskickade ärenden får inte tas bort. | Statusbaserade regler för redigering och borttagning. |
-| KF-21 | Konton | Seedade konton räcker i första versionen. | Fördefinierade testkonton för användarrollerna. |
-| KF-22 | Verkstadens ärenden | Alla på samma verkstad ser verkstadens ärenden. | Användare kopplas till en verkstad. |
-| KF-23 | Interna anteckningar | Verkstaden får inte se interna anteckningar. | Separat åtkomstkontroll för interna anteckningar. |
-| KF-24 | Teamledarens beslut | Teamledaren godkänner eller avslår stora belopp men ändrar inte handläggarens motivering. | Separat godkännandefunktion för teamledaren. |
-| KF-25 | Kommunikation | Kommentarstråd räcker. Ingen realtidschatt. | Kommentarer kopplade till ärendet. |
-| KF-26 | Tidigare beslut | Handläggaren ska kunna se tidigare beslut för samma bilmodell. | Sökning bland tidigare beslut. |
-| KF-27 | Återöppning | Handläggaren kan öppna ett beslutat ärende igen om ny information kommer. | Återöppning registreras i historiken. |
+| KF-07 | Vad får respektive roll göra? | Verkstaden skapar ärenden och ser sina egna. Handläggaren beslutar. Teamledaren ser allt, godkänner stora belopp och följer statistiken. | Tre användarroller med olika behörigheter. |
+| KF-08 | Vilken information är obligatorisk? | Chassinummer, mätarställning, felbeskrivning, uppskattad kostnad och typ. Bilder är bra att ha. | Ärendeformulär med obligatoriska fält. |
+| KF-09 | Vilka beslut kan handläggaren fatta? | Godkänt, Delvis godkänt med belopp eller Avslaget. Motivering är obligatorisk fritext. | Tre beslutsalternativ och obligatorisk motivering. |
+| KF-10 | Hur hanteras komplettering? | Ärendet skickas tillbaka till verkstaden. Väntetiden räknas inte i beslutstiden. | Kompletteringsfunktion och exkludering av väntetid. |
+| KF-11 | Vad är viktigast i första versionen? | Skapa ärende, besluta med motivering och se beslutstiden. Betalningar och bilägarens inloggning ingår inte. | Huvudfunktionerna prioriteras som Must. |
+| KF-12 | Vad får aldrig hända i systemet? | Verkstäder får inte se andra verkstäders ärenden. Beslut får inte ändras utan att det syns. Spara vem och när. | Behörighetskontroller och ärendehistorik. |
+| KF-13 | Hur ska beslutstiden mätas? | Från inskickning till beslut, minus tiden hos verkstaden. Målet är två arbetsdagar. | Beräkning och uppföljning av beslutstid. |
+| KF-14 | Hur får handläggarna sina ärenden? | Gemensam kö, äldst först. Ärenden där bilen står kvar på verkstaden prioriteras. | Gemensam och prioriterad ärendekö. |
+| KF-15 | Vem bestämmer ärendetyp och vilka goodwillregler gäller? | Verkstaden föreslår typ, handläggaren bestämmer. Goodwill: bilen är yngre än fem år och har gått under 100 000 km. | Handläggaren fastställer ärendetypen med stöd av goodwillriktlinjerna. |
+| KF-16 | Vilka mönster ska kunna visas? | Samma fel på samma modell, antal ärenden per verkstad och beslutstid. | Statistik över ärenden, bilmodeller, verkstäder och beslutstider. |
 
-## Förtydligande från kunden
+### Qassems frågor
 
-Kunden förtydligade den 7 december att:
+| ID | Fråga | Kundens svar | Påverkan på lösningen |
+|---|---|---|---|
+| KF-17 | Vilka steg går ett ärende igenom? | Utkast, Inskickat, Behöver mer information, Beslutat. Över 20 000 kr: Väntar på teamledare innan Beslutat. | Fem ärendestatusar. |
+| KF-18 | Vad händer om verkstaden inte håller med om beslutet? | Verkstaden kan kommentera. Ett nytt beslut kräver ett nytt eller återöppnat ärende. | Kommentarstråd och återöppning av ärenden. |
+| KF-19 | Får verkstaden ändra eller ta bort inskickade ärenden? | Ändring tillåts endast som utkast eller vid komplettering. Inskickade ärenden får aldrig tas bort. | Regler för redigering och borttagning. |
+| KF-20 | Vem skapar användarkonton? | En administratör hos Polestar. Seedade konton räcker i första versionen. | Seedade användarkonton. |
+| KF-21 | Ser alla på samma verkstad varandras ärenden? | Ja, alla på samma verkstad ser verkstadens ärenden. | Användare kopplas till respektive verkstad. |
+| KF-22 | Får verkstaden se interna kommentarer? | Nej, handläggarnas interna anteckningar ska inte visas för verkstaden. | Behörighetskontroll för interna anteckningar. |
+| KF-23 | Får teamledaren ändra handläggarens beslut? | Teamledaren godkänner eller avslår stora belopp men ändrar inte handläggarens motivering. | Teamledaren hanterar stora belopp utan att ändra handläggarens motivering. |
+| KF-24 | Ska verkstaden och handläggaren kunna chatta? | En kommentarstråd räcker. Ingen realtidschatt behövs. | Kommentarstråd i ärendet. |
+| KF-25 | Ska handläggaren kunna se tidigare beslut? | Ja, tidigare beslut för samma bilmodell är till stor hjälp. | Tillgång till tidigare beslut för samma bilmodell. |
+| KF-26 | Ska ett beslutat ärende kunna öppnas igen? | Ja, handläggaren kan öppna det igen om ny information kommer. Det ska synas i historiken. | Återöppning av ärenden med registrering i historiken. |
+
+## Kundens förtydligande
+
+**Svar:**
 
 - Endast teamledaren får se beslutstid per handläggare.
 - Handläggare får inte se varandras siffror.
 - Verkstäder får inte se någon statistik.
 
-Detta ska framgå av systemets behörighetsmatris
-och verifieras genom säkerhetstester.
+**Påverkan på lösningen:** Dessa behörigheter ska
+framgå av behörighetsmatrisen.
+
+## Källa
+
+Learnpoint – Case: Polestar, kundfrågor och svar.
