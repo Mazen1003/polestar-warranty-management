@@ -1,4 +1,4 @@
-\# 01 – Företagsanalys: Polestar
+\# Företaget – Polestar
 
 
 
@@ -6,37 +6,31 @@
 
 
 
-Polestar är ett svenskt bilmärke som utvecklar och
+Polestar är ett bilmärke som utvecklar och säljer
 
-säljer premiumelbilar. Företaget har sitt huvudkontor
-
-i Göteborg och fokuserar på design, teknik,
-
-innovation och hållbarhet.
+premiumelbilar med huvudkontor i Torslanda i Göteborg.
 
 
 
-Genom samarbetet med Volvo Cars har Polestar tillgång
+Försäljningen sker till stor del digitalt och genom
 
-till fler än 140 serviceställen i Sverige.
+samarbetet med Volvo Cars har Polestarägare tillgång
 
-
-
-Polestar arbetar aktivt med att minska sin
-
-klimatpåverkan. Mellan 2020 och 2025 minskade
-
-växthusgasutsläppen per såld bil med 31 procent.
+till fler än 140 auktoriserade serviceställen i Sverige.
 
 
 
-Eftersom företaget samarbetar med många olika
+Polestar arbetar med att minska sin klimatpåverkan
 
-servicepartner är tydlig kommunikation och en
+och rapporterar 31 procent lägre utsläpp per såld
 
-strukturerad ärendehantering viktiga delar av
+bil på fem år.
 
-det fiktiva caset.
+
+
+Projektet är baserat på ett fiktivt kundcase
+
+inspirerat av Polestar.
 
 
 
@@ -48,29 +42,17 @@ det fiktiva caset.
 
 |---|---|
 
-| Servicerådgivare | Skapa ärenden och följa beslut. |
+| Servicerådgivare | Skapa, komplettera och följa ärenden. |
 
-| Handläggare | Granska ärenden och fatta beslut. |
+| Handläggare | Granska ärenden och fatta beslut med motivering. |
 
-| Teamledare | Godkänna stora belopp och följa statistik. |
+| Teamledare | Godkänna stora belopp, omfördela ärenden och följa statistik. |
 
-| Bilägare | Få snabbare besked om garanti och goodwill. |
+| Bilägare | Få besked om garanti och goodwill. |
 
-| Polestar | Effektivare och mer enhetlig ärendehantering. |
+| Polestar | Få en enhetlig ärendehantering och bättre uppföljning. |
 
-| Systemadministratör | Hantera användarkonton. |
-
-
-
-Bilägaren är en indirekt intressent och har
-
-ingen egen inloggning i systemet.
-
-
-
-Systemadministratören behöver inget eget gränssnitt
-
-i första versionen eftersom seedade konton räcker.
+| Administratör | Skapa användarkonton. |
 
 
 
@@ -78,25 +60,11 @@ i första versionen eftersom seedade konton räcker.
 
 
 
-Samtliga personas är fiktiva och skapade utifrån
-
-användarrollerna i caset.
-
-
-
 \### Persona 1 – Servicerådgivare
 
 
 
-\- Namn: Alex
-
-\- Ålder: 32 år
-
-\- Roll: Servicerådgivare
-
-\- Arbetsplats: Fiktiv auktoriserad verkstad
-
-\- Teknisk vana: Medel
+\*\*Roll:\*\* Servicerådgivare på en auktoriserad verkstad.
 
 
 
@@ -106,23 +74,21 @@ användarrollerna i caset.
 
 \- Skapa garanti- och goodwillärenden.
 
-\- Följa ärendenas status.
+\- Följa ärendenas status och beslut.
 
-\- Få tydliga beslut från Polestar.
-
-\- Kunna informera bilägaren om resultatet.
+\- Kunna informera bilägaren om beslutet.
 
 
 
-\*\*Frustrationer:\*\*
+\*\*Problem:\*\*
 
 
 
-\- Långa väntetider.
-
-\- Kommunikation via mejl och telefon.
+\- Kommunikation sker via mejl och telefon.
 
 \- Svårt att veta hur långt ett ärende har kommit.
+
+\- Besluten varierar beroende på vem som svarar.
 
 
 
@@ -130,15 +96,13 @@ användarrollerna i caset.
 
 
 
-\- Ett enkelt formulär för att skapa ärenden.
+\- Skapa och spara ärenden som utkast.
 
-\- Möjlighet att spara utkast.
+\- Komplettera ärenden.
 
-\- Tydlig ärendehistorik.
+\- Se den egna verkstadens ärenden och historik.
 
-\- Möjlighet att komplettera information.
-
-\- Tillgång till den egna verkstadens ärenden.
+\- Söka och filtrera ärenden.
 
 
 
@@ -146,13 +110,7 @@ användarrollerna i caset.
 
 
 
-\- Namn: Robin
-
-\- Ålder: 38 år
-
-\- Roll: Handläggare hos Polestar
-
-\- Teknisk vana: Hög
+\*\*Roll:\*\* Handläggare hos Polestar.
 
 
 
@@ -160,25 +118,23 @@ användarrollerna i caset.
 
 
 
-\- Hantera inkommande ärenden effektivt.
+\- Granska och fatta beslut om ärenden.
 
-\- Fatta konsekventa och motiverade beslut.
+\- Ge enhetliga beslut med tydliga motiveringar.
 
-\- Prioritera brådskande ärenden.
-
-\- Minska beslutstiden.
+\- Hantera ärenden i rätt ordning.
 
 
 
-\*\*Frustrationer:\*\*
+\*\*Problem:\*\*
 
 
 
-\- Ofullständig information från verkstäder.
+\- Information från verkstäder kan vara ofullständig.
 
 \- Svårt att hitta tidigare beslut.
 
-\- Otydlig prioritering mellan ärenden.
+\- Besluten blir olika beroende på vem som svarar.
 
 
 
@@ -186,17 +142,15 @@ användarrollerna i caset.
 
 
 
-\- En gemensam ärendekö.
-
-\- Tillgång till ärendeinformation och historik.
+\- En gemensam och prioriterad ärendekö.
 
 \- Möjlighet att begära komplettering.
 
-\- Möjlighet att fatta beslut med motivering.
+\- Fatta beslut med motivering.
 
-\- Tillgång till tidigare beslut för samma bilmodell.
+\- Läsa tidigare beslut för samma bilmodell.
 
-\- Interna anteckningar.
+\- Skriva interna anteckningar.
 
 
 
@@ -204,13 +158,7 @@ användarrollerna i caset.
 
 
 
-\- Namn: Kim
-
-\- Ålder: 43 år
-
-\- Roll: Teamledare hos Polestar
-
-\- Teknisk vana: Hög
+\*\*Roll:\*\* Teamledare för kundärenden hos Polestar.
 
 
 
@@ -218,25 +166,23 @@ användarrollerna i caset.
 
 
 
-\- Minska handläggningstiden.
+\- Följa upp beslutstider.
 
-\- Följa upp verksamhetens resultat.
+\- Identifiera återkommande fel och ärendemönster.
 
-\- Identifiera återkommande problem.
-
-\- Säkerställa enhetliga beslut.
+\- Säkerställa att beslut fattas inom två arbetsdagar.
 
 
 
-\*\*Frustrationer:\*\*
+\*\*Problem:\*\*
 
 
 
 \- Brist på statistik.
 
-\- Svårt att följa beslutstider.
+\- Svårt att följa upp beslutstider.
 
-\- Ojämn arbetsbelastning mellan handläggare.
+\- Svårt att identifiera mönster bland ärenden.
 
 
 
@@ -244,51 +190,27 @@ användarrollerna i caset.
 
 
 
-\- En dashboard med statistik.
-
 \- Tillgång till samtliga ärenden.
 
-\- Godkännande av ärenden över 20 000 kr.
+\- Godkänna eller avslå belopp över 20 000 kr.
 
-\- Möjlighet att omfördela ärenden.
+\- Omfördela ärenden mellan handläggare.
 
-\- Statistik över beslutstid per handläggare.
+\- Se statistik över beslutstider, handläggare,
 
-
-
-\## Problembeskrivning
+&#x20; verkstäder och återkommande fel per bilmodell.
 
 
 
-Den nuvarande hanteringen av garanti- och
-
-goodwillärenden via mejl och telefon leder till
-
-inkonsekventa beslut, bristande insyn och
-
-svårigheter att följa upp beslutstider.
+\## Problemet
 
 
 
-\## Projektets mål
+Hanteringen av garanti- och goodwillärenden via
 
+mejl och telefon leder till inkonsekventa beslut,
 
-
-Målet är att utveckla ett digitalt ärendehanteringssystem
-
-där verkstäder kan skapa och följa ärenden,
-
-handläggare kan fatta motiverade beslut och
-
-teamledare kan följa upp verksamheten.
-
-
-
-Kundens mål är att beslut ska fattas inom två
-
-arbetsdagar, exklusive tiden då ärendet väntar
-
-på komplettering från verkstaden.
+otydlig ärendestatus och bristande uppföljning.
 
 
 
@@ -296,23 +218,23 @@ på komplettering från verkstaden.
 
 
 
-\### Ingår i systemets planerade omfattning
+\### Ingår
 
 
 
-\- Inloggning med tre användarroller.
+\- Inloggning och rollbaserad behörighet.
 
-\- Rollbaserad behörighet.
+\- Skapa och spara ärenden som utkast.
 
-\- Dataavgränsning mellan verkstäder.
+\- Skicka in garanti- och goodwillärenden.
 
-\- Skapa garanti- och goodwillärenden.
+\- Följa ärendestatus och historik.
 
-\- Spara och redigera utkast.
+\- Varning för öppna ärenden med samma chassinummer.
 
-\- Skicka in ärenden.
+\- Sökning och filtrering.
 
-\- Prioriterad ärendekö.
+\- Gemensam och prioriterad ärendekö.
 
 \- Begära och lämna kompletterande information.
 
@@ -320,41 +242,31 @@ på komplettering från verkstaden.
 
 \- Obligatorisk beslutsmotivering.
 
-\- Teamledarens godkännande över 20 000 kr.
+\- Teamledarens godkännande av belopp över 20 000 kr.
 
-\- Ärendehistorik med användare och tidpunkt.
+\- Kommentarstråd och interna anteckningar.
 
-\- Kommentarstråd.
-
-\- Interna anteckningar.
-
-\- Varning för öppna ärenden med samma chassinummer.
+\- Tidigare beslut för samma bilmodell.
 
 \- Återöppning av beslutade ärenden.
 
 \- Omfördelning av ärenden.
 
-\- Sökning och filtrering.
-
 \- Notiser i applikationen.
 
-\- Statistik och uppföljning av beslutstid.
+\- Statistik och uppföljning av beslutstider.
+
+\- Seedade användarkonton.
 
 
 
-Alla funktioner behöver inte implementeras i
-
-första versionen. De prioriteras med MoSCoW
-
-i dokumentet 04-user-stories.md.
+\### Ingår inte
 
 
 
-\### Utanför scope
+\- Riktiga betalningar.
 
-
-
-\- Riktiga betalningar och ekonomiska transaktioner.
+\- Riktiga personuppgifter, bilar och chassinummer.
 
 \- Inloggning för bilägare.
 
@@ -362,25 +274,11 @@ i dokumentet 04-user-stories.md.
 
 \- Realtidschatt.
 
-\- Integration med Polestars riktiga system.
-
-\- Riktiga kunduppgifter och chassinummer.
-
-\- Administrationsgränssnitt för användarkonton
-
-&#x20; i första versionen.
-
 
 
 \## Källor
 
 
-
-\- \[About Polestar](https://investors.polestar.com/about)
-
-\- \[Polestar – Service och underhåll](https://www.polestar.com/se/owning-a-polestar/service-and-maintenance)
-
-\- \[Polestar – Hållbarhetsrapport 2025](https://www.polestar.com/se/news/no-headlines-sustainability-report-2025)
 
 \- Learnpoint – Case: Polestar.
 
