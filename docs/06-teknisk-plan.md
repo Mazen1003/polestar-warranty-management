@@ -259,17 +259,11 @@ flowchart TD
 
 
 | Lager | Ansvar |
-
 |---|---|
-
 | Frontend | Användargränssnitt, formulär och presentation av ärenden |
-
 | API | Controllers, endpoints, autentisering och auktorisering |
-
 | Application | Use cases, affärslogik och validering |
-
 | Domain | Entiteter, domänregler och enums |
-
 | Infrastructure | Entity Framework Core, repositories och databashantering |
 
 
@@ -303,11 +297,8 @@ flowchart TD
 
 
 | Metod | Endpoint | Beskrivning |
-
 |---|---|---|
-
 | POST | /api/auth/login | Logga in |
-
 | GET | /api/auth/me | Hämta inloggad användare |
 
 
@@ -317,25 +308,15 @@ flowchart TD
 
 
 | Metod | Endpoint | Beskrivning |
-
 |---|---|---|
-
 | GET | /api/cases | Lista, söka och filtrera ärenden |
-
 | GET | /api/cases/{id} | Hämta ärendedetaljer |
-
 | POST | /api/cases | Skapa utkast |
-
 | PUT | /api/cases/{id} | Uppdatera utkast eller komplettering |
-
 | POST | /api/cases/{id}/submit | Skicka in ärende |
-
 | GET | /api/cases/{id}/history | Visa ärendehistorik |
-
 | GET | /api/cases/duplicates | Kontrollera öppna ärenden med samma VIN |
-
 | POST | /api/cases/{id}/attachments | Ladda upp bilder |
-
 | GET | /api/cases/{id}/attachments | Visa bifogade bilder |
 
 
@@ -345,23 +326,14 @@ flowchart TD
 
 
 | Metod | Endpoint | Beskrivning |
-
 |---|---|---|
-
 | GET | /api/cases/queue | Hämta prioriterad ärendekö |
-
 | POST | /api/cases/{id}/request-information | Begär komplettering |
-
 | POST | /api/cases/{id}/complement | Skicka komplettering |
-
 | POST | /api/cases/{id}/decision | Registrera beslut och motivering |
-
 | POST | /api/cases/{id}/approve | Godkänn stort belopp |
-
 | POST | /api/cases/{id}/reject | Avslå stort belopp |
-
 | POST | /api/cases/{id}/reopen | Återöppna ärende |
-
 | PATCH | /api/cases/{id}/assign | Tilldela eller byt handläggare |
 
 
@@ -371,11 +343,8 @@ flowchart TD
 
 
 | Metod | Endpoint | Beskrivning |
-
 |---|---|---|
-
 | GET | /api/cases/{id}/comments | Hämta tillåtna kommentarer |
-
 | POST | /api/cases/{id}/comments | Lägg till kommentar eller intern anteckning |
 
 
@@ -385,15 +354,10 @@ flowchart TD
 
 
 | Metod | Endpoint | Beskrivning |
-
 |---|---|---|
-
 | GET | /api/statistics/decision-time | Visa beslutstider |
-
 | GET | /api/statistics/workshops | Visa antal ärenden per verkstad |
-
 | GET | /api/statistics/vehicle-models | Visa återkommande fel per bilmodell |
-
 | GET | /api/statistics/handlers | Visa beslutstider per handläggare |
 
 
@@ -403,11 +367,8 @@ flowchart TD
 
 
 | Metod | Endpoint | Beskrivning |
-
 |---|---|---|
-
 | GET | /api/notifications | Hämta användarens notiser |
-
 | PATCH | /api/notifications/{id}/read | Markera notis som läst |
 
 
@@ -417,51 +378,28 @@ flowchart TD
 
 
 | Funktion | Servicerådgivare | Handläggare | Teamledare |
-
 |---|---|---|---|
-
 | Logga in | Ja | Ja | Ja |
-
 | Skapa ärende | Ja | Nej | Nej |
-
 | Spara och redigera utkast | Egna verkstadens | Nej | Nej |
-
 | Skicka in ärende | Egna verkstadens | Nej | Nej |
-
 | Visa ärenden | Egna verkstadens | Ja | Alla |
-
 | Söka och filtrera ärenden | Egna verkstadens | Ja | Alla |
-
 | Visa ärendehistorik | Egna verkstadens | Ja | Ja |
-
 | Visa ärendekö | Nej | Ja | Ja |
-
 | Begära komplettering | Nej | Ja | Nej |
-
 | Lämna komplettering | Egna verkstadens | Nej | Nej |
-
 | Fatta beslut | Nej | Ja | Nej |
-
 | Godkänna belopp över 20 000 kr | Nej | Nej | Ja |
-
 | Avslå belopp över 20 000 kr | Nej | Nej | Ja |
-
 | Återöppna ärende | Nej | Ja | Nej |
-
 | Byta handläggare | Nej | Nej | Ja |
-
 | Skriva kommentarer | Egna verkstadens | Ja | Ja |
-
 | Visa interna anteckningar | Nej | Ja | Ja |
-
 | Skriva interna anteckningar | Nej | Ja | Ja |
-
 | Visa statistik | Nej | Ja | Ja |
-
 | Visa statistik per handläggare | Nej | Nej | Ja |
-
 | Visa egna notiser | Ja | Ja | Ja |
-
 | Radera inskickade ärenden | Nej | Nej | Nej |
 
 
@@ -531,6 +469,8 @@ Formel:
 (Antal ärenden beslutade inom två arbetsdagar /
 
 Totalt antal beslutade ärenden) * 100
+
+
 
 
 

@@ -39,19 +39,12 @@ inspirerat av Polestar.
 
 
 | Intressent | Ansvar och behov |
-
 |---|---|
-
 | Servicerådgivare | Skapa, komplettera och följa ärenden. |
-
 | Handläggare | Granska ärenden och fatta beslut med motivering. |
-
 | Teamledare | Godkänna stora belopp, omfördela ärenden och följa statistik. |
-
 | Bilägare | Få besked om garanti och goodwill. |
-
 | Polestar | Få en enhetlig ärendehantering och bättre uppföljning. |
-
 | Administratör | Skapa användarkonton. |
 
 
@@ -283,6 +276,8 @@ otydlig ärendestatus och bristande uppföljning.
 - Learnpoint – Case: Polestar.
 
 - Learnpoint – Kundfrågor och svar.
+
+
 
 
 
