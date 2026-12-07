@@ -1,8 +1,8 @@
-\# AI-logg
+﻿# AI-logg
 
 
 
-Jag har använt ChatGPT som stöd för projektstruktur,
+Jag har anvÃ¤nt ChatGPT som stÃ¶d fÃ¶r projektstruktur,
 
 GitHub Issues, Git-kommandon, teknisk planering och
 
@@ -10,15 +10,16 @@ framtagning av ER-diagram.
 
 
 
-AI har även använts för att skapa wireframes i Figma
+AI har Ã¤ven anvÃ¤nts fÃ¶r att skapa wireframes i Figma
 
-och ge vägledning kring prototypens navigering.
+och ge vÃ¤gledning kring prototypens navigering.
 
 
 
-Jag har själv kopplat ihop prototypens vyer och
+Jag har sjÃ¤lv kopplat ihop prototypens vyer och
 
 hanterat projektets dokumentation och publicering
 
-på GitHub.
+pÃ¥ GitHub.
+
 

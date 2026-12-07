@@ -1,80 +1,81 @@
-\# Polestar – Warranty \& Goodwill Management
+﻿# Polestar â€“ Warranty & Goodwill Management
 
 
 
-\## Projektbeskrivning
+## Projektbeskrivning
 
 
 
-En webbapplikation för hantering av garanti- och
+En webbapplikation fÃ¶r hantering av garanti- och
 
-goodwillärenden mellan verkstäder, handläggare
+goodwillÃ¤renden mellan verkstÃ¤der, handlÃ¤ggare
 
 och teamledare.
 
 
 
-Projektet är ett fiktivt utbildningscase och är
+Projektet Ã¤r ett fiktivt utbildningscase och Ã¤r
 
-inte beställt av Polestar.
-
-
-
-\## Dokumentation – Del A
+inte bestÃ¤llt av Polestar.
 
 
 
-\- \[Företagsanalys](docs/01-foretaget.md)
-
-\- \[Kundfrågor](docs/02-kundfragor.md)
-
-\- \[Use cases](docs/03-use-cases.md)
-
-\- \[User stories](docs/04-user-stories.md)
-
-\- \[Design och wireframes](docs/05-design/README.md)
-
-\- \[Teknisk plan](docs/06-teknisk-plan.md)
-
-\- \[AI-logg](docs/ai-logg.md)
-
-\- \[Projektvyer](docs/board/)
+## Dokumentation â€“ Del A
 
 
 
-\## Prototyp
+- [FÃ¶retagsanalys](docs/01-foretaget.md)
+
+- [KundfrÃ¥gor](docs/02-kundfragor.md)
+
+- [Use cases](docs/03-use-cases.md)
+
+- [User stories](docs/04-user-stories.md)
+
+- [Design och wireframes](docs/05-design/README.md)
+
+- [Teknisk plan](docs/06-teknisk-plan.md)
+
+- [AI-logg](docs/ai-logg.md)
+
+- [Projektvyer](docs/board/)
 
 
 
-\- \[Figma – Design](https://www.figma.com/design/r36s3gveTC5tU7ZDNFCN0A/Warranty---Goodwill-Management)
-
-\- \[Klickbar prototyp](https://www.figma.com/proto/r36s3gveTC5tU7ZDNFCN0A/Warranty---Goodwill-Management?node-id=2-6\&starting-point-node-id=2%3A6)
+## Prototyp
 
 
 
-\## Projektplanering
+- [Figma â€“ Design](https://www.figma.com/design/r36s3gveTC5tU7ZDNFCN0A/Warranty---Goodwill-Management)
+
+- [Klickbar prototyp](https://www.figma.com/proto/r36s3gveTC5tU7ZDNFCN0A/Warranty---Goodwill-Management?node-id=2-6&starting-point-node-id=2%3A6)
 
 
 
-\- \[GitHub Project](https://github.com/users/Mazen1003/projects/2)
+## Projektplanering
 
 
 
-\## Teknikstack
+- [GitHub Project](https://github.com/users/Mazen1003/projects/2)
 
 
 
-\- C#
+## Teknikstack
 
-\- .NET 10
 
-\- ASP.NET Core Web API
 
-\- React
+- C#
 
-\- Entity Framework Core
+- .NET 10
 
-\- SQL Server
+- ASP.NET Core Web API
 
-\- GitHub Actions
+- React
+
+- Entity Framework Core
+
+- SQL Server
+
+- GitHub Actions
+
 

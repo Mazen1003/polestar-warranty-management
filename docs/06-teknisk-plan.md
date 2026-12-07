@@ -1,8 +1,8 @@
-\# Teknisk plan
+﻿# Teknisk plan
 
 
 
-\## 1. ER-diagram och domänmodell
+## 1. ER-diagram och domÃ¤nmodell
 
 
 
@@ -10,213 +10,213 @@
 
 erDiagram
 
-&#x20;   Role ||--o{ User : has
+    Role ||--o{ User : has
 
-&#x20;   Workshop o|--o{ User : employs
+    Workshop o|--o{ User : employs
 
-&#x20;   Workshop ||--o{ WarrantyCase : owns
+    Workshop ||--o{ WarrantyCase : owns
 
-&#x20;   User ||--o{ WarrantyCase : creates
+    User ||--o{ WarrantyCase : creates
 
-&#x20;   User o|--o{ WarrantyCase : handles
+    User o|--o{ WarrantyCase : handles
 
-&#x20;   WarrantyCase ||--o{ Decision : has
+    WarrantyCase ||--o{ Decision : has
 
-&#x20;   WarrantyCase ||--o{ CaseHistory : has
+    WarrantyCase ||--o{ CaseHistory : has
 
-&#x20;   WarrantyCase ||--o{ CaseComment : contains
+    WarrantyCase ||--o{ CaseComment : contains
 
-&#x20;   WarrantyCase ||--o{ CaseAttachment : contains
+    WarrantyCase ||--o{ CaseAttachment : contains
 
-&#x20;   WarrantyCase ||--o{ Notification : generates
+    WarrantyCase ||--o{ Notification : generates
 
-&#x20;   User ||--o{ Decision : makes
+    User ||--o{ Decision : makes
 
-&#x20;   User o|--o{ Decision : approves
+    User o|--o{ Decision : approves
 
-&#x20;   User ||--o{ CaseHistory : records
+    User ||--o{ CaseHistory : records
 
-&#x20;   User ||--o{ CaseComment : writes
+    User ||--o{ CaseComment : writes
 
-&#x20;   User ||--o{ CaseAttachment : uploads
+    User ||--o{ CaseAttachment : uploads
 
-&#x20;   User ||--o{ Notification : receives
+    User ||--o{ Notification : receives
 
 
 
-&#x20;   Role {
+    Role {
 
-&#x20;       int Id PK
+        int Id PK
 
-&#x20;       string Name
+        string Name
 
-&#x20;   }
+    }
 
 
 
-&#x20;   User {
+    User {
 
-&#x20;       int Id PK
+        int Id PK
 
-&#x20;       int RoleId FK
+        int RoleId FK
 
-&#x20;       int WorkshopId FK "Nullable"
+        int WorkshopId FK "Nullable"
 
-&#x20;       string Name
+        string Name
 
-&#x20;       string Email
+        string Email
 
-&#x20;       string PasswordHash
+        string PasswordHash
 
-&#x20;   }
+    }
 
 
 
-&#x20;   Workshop {
+    Workshop {
 
-&#x20;       int Id PK
+        int Id PK
 
-&#x20;       string Name
+        string Name
 
-&#x20;   }
+    }
 
 
 
-&#x20;   WarrantyCase {
+    WarrantyCase {
 
-&#x20;       int Id PK
+        int Id PK
 
-&#x20;       int WorkshopId FK
+        int WorkshopId FK
 
-&#x20;       int CreatedById FK
+        int CreatedById FK
 
-&#x20;       int AssignedHandlerId FK "Nullable"
+        int AssignedHandlerId FK "Nullable"
 
-&#x20;       string VIN
+        string VIN
 
-&#x20;       string VehicleModel
+        string VehicleModel
 
-&#x20;       int Mileage
+        int Mileage
 
-&#x20;       string FaultDescription
+        string FaultDescription
 
-&#x20;       decimal EstimatedCost
+        decimal EstimatedCost
 
-&#x20;       string RequestedType
+        string RequestedType
 
-&#x20;       string Status
+        string Status
 
-&#x20;       bool VehicleAtWorkshop
+        bool VehicleAtWorkshop
 
-&#x20;       datetime CreatedAt
+        datetime CreatedAt
 
-&#x20;       datetime SubmittedAt "Nullable"
+        datetime SubmittedAt "Nullable"
 
-&#x20;   }
+    }
 
 
 
-&#x20;   Decision {
+    Decision {
 
-&#x20;       int Id PK
+        int Id PK
 
-&#x20;       int WarrantyCaseId FK
+        int WarrantyCaseId FK
 
-&#x20;       int DecidedById FK
+        int DecidedById FK
 
-&#x20;       string CaseType
+        string CaseType
 
-&#x20;       string Outcome
+        string Outcome
 
-&#x20;       decimal ApprovedAmount
+        decimal ApprovedAmount
 
-&#x20;       string Motivation
+        string Motivation
 
-&#x20;       string ApprovalStatus
+        string ApprovalStatus
 
-&#x20;       int ApprovedById FK "Nullable"
+        int ApprovedById FK "Nullable"
 
-&#x20;       datetime DecidedAt
+        datetime DecidedAt
 
-&#x20;   }
+    }
 
 
 
-&#x20;   CaseHistory {
+    CaseHistory {
 
-&#x20;       int Id PK
+        int Id PK
 
-&#x20;       int WarrantyCaseId FK
+        int WarrantyCaseId FK
 
-&#x20;       int UserId FK
+        int UserId FK
 
-&#x20;       string PreviousStatus
+        string PreviousStatus
 
-&#x20;       string NewStatus
+        string NewStatus
 
-&#x20;       string Description
+        string Description
 
-&#x20;       datetime CreatedAt
+        datetime CreatedAt
 
-&#x20;   }
+    }
 
 
 
-&#x20;   CaseComment {
+    CaseComment {
 
-&#x20;       int Id PK
+        int Id PK
 
-&#x20;       int WarrantyCaseId FK
+        int WarrantyCaseId FK
 
-&#x20;       int UserId FK
+        int UserId FK
 
-&#x20;       string Message
+        string Message
 
-&#x20;       bool IsInternal
+        bool IsInternal
 
-&#x20;       datetime CreatedAt
+        datetime CreatedAt
 
-&#x20;   }
+    }
 
 
 
-&#x20;   CaseAttachment {
+    CaseAttachment {
 
-&#x20;       int Id PK
+        int Id PK
 
-&#x20;       int WarrantyCaseId FK
+        int WarrantyCaseId FK
 
-&#x20;       int UserId FK
+        int UserId FK
 
-&#x20;       string FileName
+        string FileName
 
-&#x20;       string FilePath
+        string FilePath
 
-&#x20;       datetime UploadedAt
+        datetime UploadedAt
 
-&#x20;   }
+    }
 
 
 
-&#x20;   Notification {
+    Notification {
 
-&#x20;       int Id PK
+        int Id PK
 
-&#x20;       int UserId FK
+        int UserId FK
 
-&#x20;       int WarrantyCaseId FK
+        int WarrantyCaseId FK
 
-&#x20;       string Message
+        string Message
 
-&#x20;       bool IsRead
+        bool IsRead
 
-&#x20;       datetime CreatedAt
+        datetime CreatedAt
 
-&#x20;   }
+    }
 
 ```
 
-\## 2. Arkitektur
+## 2. Arkitektur
 
 
 
@@ -224,11 +224,11 @@ Systemet byggs som en webbapplikation med React som frontend,
 
 ASP.NET Core Web API som backend och SQL Server som databas.
 
-Entity Framework Core används för databashantering.
+Entity Framework Core anvÃ¤nds fÃ¶r databashantering.
 
 
 
-\### Arkitekturdiagram
+### Arkitekturdiagram
 
 
 
@@ -236,25 +236,25 @@ Entity Framework Core används för databashantering.
 
 flowchart TD
 
-&#x20;   A\[Frontend - React] -->|HTTP / JSON| B\[API - ASP.NET Core]
+    A[Frontend - React] -->|HTTP / JSON| B[API - ASP.NET Core]
 
-&#x20;   B --> C\[Application]
+    B --> C[Application]
 
-&#x20;   C --> D\[Domain]
+    C --> D[Domain]
 
-&#x20;   B --> E\[Infrastructure]
+    B --> E[Infrastructure]
 
-&#x20;   E --> C
+    E --> C
 
-&#x20;   E --> D
+    E --> D
 
-&#x20;   E --> F\[(SQL Server)]
+    E --> F[(SQL Server)]
 
 ```
 
 
 
-\### Ansvarsfördelning
+### AnsvarsfÃ¶rdelning
 
 
 
@@ -262,43 +262,43 @@ flowchart TD
 
 |---|---|
 
-| Frontend | Användargränssnitt, formulär och presentation av ärenden |
+| Frontend | AnvÃ¤ndargrÃ¤nssnitt, formulÃ¤r och presentation av Ã¤renden |
 
 | API | Controllers, endpoints, autentisering och auktorisering |
 
-| Application | Use cases, affärslogik och validering |
+| Application | Use cases, affÃ¤rslogik och validering |
 
-| Domain | Entiteter, domänregler och enums |
+| Domain | Entiteter, domÃ¤nregler och enums |
 
 | Infrastructure | Entity Framework Core, repositories och databashantering |
 
 
 
-\### Teknikval
+### Teknikval
 
 
 
-\- Frontend: React
+- Frontend: React
 
-\- Backend: ASP.NET Core Web API (.NET 10)
+- Backend: ASP.NET Core Web API (.NET 10)
 
-\- Programmeringsspråk: C# och JavaScript
+- ProgrammeringssprÃ¥k: C# och JavaScript
 
-\- Databas: SQL Server
+- Databas: SQL Server
 
-\- ORM: Entity Framework Core
+- ORM: Entity Framework Core
 
-\- Versionshantering: Git och GitHub
+- Versionshantering: Git och GitHub
 
-\- CI/CD: GitHub Actions
-
-
-
-\## 3. API-endpoints
+- CI/CD: GitHub Actions
 
 
 
-\### Autentisering
+## 3. API-endpoints
+
+
+
+### Autentisering
 
 
 
@@ -308,11 +308,11 @@ flowchart TD
 
 | POST | /api/auth/login | Logga in |
 
-| GET | /api/auth/me | Hämta inloggad användare |
+| GET | /api/auth/me | HÃ¤mta inloggad anvÃ¤ndare |
 
 
 
-\### Ärendehantering
+### Ã„rendehantering
 
 
 
@@ -320,19 +320,19 @@ flowchart TD
 
 |---|---|---|
 
-| GET | /api/cases | Lista, söka och filtrera ärenden |
+| GET | /api/cases | Lista, sÃ¶ka och filtrera Ã¤renden |
 
-| GET | /api/cases/{id} | Hämta ärendedetaljer |
+| GET | /api/cases/{id} | HÃ¤mta Ã¤rendedetaljer |
 
 | POST | /api/cases | Skapa utkast |
 
 | PUT | /api/cases/{id} | Uppdatera utkast eller komplettering |
 
-| POST | /api/cases/{id}/submit | Skicka in ärende |
+| POST | /api/cases/{id}/submit | Skicka in Ã¤rende |
 
-| GET | /api/cases/{id}/history | Visa ärendehistorik |
+| GET | /api/cases/{id}/history | Visa Ã¤rendehistorik |
 
-| GET | /api/cases/duplicates | Kontrollera öppna ärenden med samma VIN |
+| GET | /api/cases/duplicates | Kontrollera Ã¶ppna Ã¤renden med samma VIN |
 
 | POST | /api/cases/{id}/attachments | Ladda upp bilder |
 
@@ -340,7 +340,7 @@ flowchart TD
 
 
 
-\### Handläggning och beslut
+### HandlÃ¤ggning och beslut
 
 
 
@@ -348,25 +348,25 @@ flowchart TD
 
 |---|---|---|
 
-| GET | /api/cases/queue | Hämta prioriterad ärendekö |
+| GET | /api/cases/queue | HÃ¤mta prioriterad Ã¤rendekÃ¶ |
 
-| POST | /api/cases/{id}/request-information | Begär komplettering |
+| POST | /api/cases/{id}/request-information | BegÃ¤r komplettering |
 
 | POST | /api/cases/{id}/complement | Skicka komplettering |
 
 | POST | /api/cases/{id}/decision | Registrera beslut och motivering |
 
-| POST | /api/cases/{id}/approve | Godkänn stort belopp |
+| POST | /api/cases/{id}/approve | GodkÃ¤nn stort belopp |
 
-| POST | /api/cases/{id}/reject | Avslå stort belopp |
+| POST | /api/cases/{id}/reject | AvslÃ¥ stort belopp |
 
-| POST | /api/cases/{id}/reopen | Återöppna ärende |
+| POST | /api/cases/{id}/reopen | Ã…terÃ¶ppna Ã¤rende |
 
-| PATCH | /api/cases/{id}/assign | Tilldela eller byt handläggare |
+| PATCH | /api/cases/{id}/assign | Tilldela eller byt handlÃ¤ggare |
 
 
 
-\### Kommentarer
+### Kommentarer
 
 
 
@@ -374,13 +374,13 @@ flowchart TD
 
 |---|---|---|
 
-| GET | /api/cases/{id}/comments | Hämta tillåtna kommentarer |
+| GET | /api/cases/{id}/comments | HÃ¤mta tillÃ¥tna kommentarer |
 
-| POST | /api/cases/{id}/comments | Lägg till kommentar eller intern anteckning |
+| POST | /api/cases/{id}/comments | LÃ¤gg till kommentar eller intern anteckning |
 
 
 
-\### Statistik
+### Statistik
 
 
 
@@ -390,15 +390,15 @@ flowchart TD
 
 | GET | /api/statistics/decision-time | Visa beslutstider |
 
-| GET | /api/statistics/workshops | Visa antal ärenden per verkstad |
+| GET | /api/statistics/workshops | Visa antal Ã¤renden per verkstad |
 
-| GET | /api/statistics/vehicle-models | Visa återkommande fel per bilmodell |
+| GET | /api/statistics/vehicle-models | Visa Ã¥terkommande fel per bilmodell |
 
-| GET | /api/statistics/handlers | Visa beslutstider per handläggare |
+| GET | /api/statistics/handlers | Visa beslutstider per handlÃ¤ggare |
 
 
 
-\### Notiser
+### Notiser
 
 
 
@@ -406,49 +406,49 @@ flowchart TD
 
 |---|---|---|
 
-| GET | /api/notifications | Hämta användarens notiser |
+| GET | /api/notifications | HÃ¤mta anvÃ¤ndarens notiser |
 
-| PATCH | /api/notifications/{id}/read | Markera notis som läst |
-
-
-
-\## 4. Behörighetsmatris
+| PATCH | /api/notifications/{id}/read | Markera notis som lÃ¤st |
 
 
 
-| Funktion | Servicerådgivare | Handläggare | Teamledare |
+## 4. BehÃ¶righetsmatris
+
+
+
+| Funktion | ServicerÃ¥dgivare | HandlÃ¤ggare | Teamledare |
 
 |---|---|---|---|
 
 | Logga in | Ja | Ja | Ja |
 
-| Skapa ärende | Ja | Nej | Nej |
+| Skapa Ã¤rende | Ja | Nej | Nej |
 
 | Spara och redigera utkast | Egna verkstadens | Nej | Nej |
 
-| Skicka in ärende | Egna verkstadens | Nej | Nej |
+| Skicka in Ã¤rende | Egna verkstadens | Nej | Nej |
 
-| Visa ärenden | Egna verkstadens | Ja | Alla |
+| Visa Ã¤renden | Egna verkstadens | Ja | Alla |
 
-| Söka och filtrera ärenden | Egna verkstadens | Ja | Alla |
+| SÃ¶ka och filtrera Ã¤renden | Egna verkstadens | Ja | Alla |
 
-| Visa ärendehistorik | Egna verkstadens | Ja | Ja |
+| Visa Ã¤rendehistorik | Egna verkstadens | Ja | Ja |
 
-| Visa ärendekö | Nej | Ja | Ja |
+| Visa Ã¤rendekÃ¶ | Nej | Ja | Ja |
 
-| Begära komplettering | Nej | Ja | Nej |
+| BegÃ¤ra komplettering | Nej | Ja | Nej |
 
-| Lämna komplettering | Egna verkstadens | Nej | Nej |
+| LÃ¤mna komplettering | Egna verkstadens | Nej | Nej |
 
 | Fatta beslut | Nej | Ja | Nej |
 
-| Godkänna belopp över 20 000 kr | Nej | Nej | Ja |
+| GodkÃ¤nna belopp Ã¶ver 20 000 kr | Nej | Nej | Ja |
 
-| Avslå belopp över 20 000 kr | Nej | Nej | Ja |
+| AvslÃ¥ belopp Ã¶ver 20 000 kr | Nej | Nej | Ja |
 
-| Återöppna ärende | Nej | Ja | Nej |
+| Ã…terÃ¶ppna Ã¤rende | Nej | Ja | Nej |
 
-| Byta handläggare | Nej | Nej | Ja |
+| Byta handlÃ¤ggare | Nej | Nej | Ja |
 
 | Skriva kommentarer | Egna verkstadens | Ja | Ja |
 
@@ -458,69 +458,69 @@ flowchart TD
 
 | Visa statistik | Nej | Ja | Ja |
 
-| Visa statistik per handläggare | Nej | Nej | Ja |
+| Visa statistik per handlÃ¤ggare | Nej | Nej | Ja |
 
 | Visa egna notiser | Ja | Ja | Ja |
 
-| Radera inskickade ärenden | Nej | Nej | Nej |
+| Radera inskickade Ã¤renden | Nej | Nej | Nej |
 
 
 
-\### Behörighetskontroll
+### BehÃ¶righetskontroll
 
 
 
-\- Behörigheter kontrolleras i backend.
+- BehÃ¶righeter kontrolleras i backend.
 
-\- Servicerådgivare får endast komma åt den egna verkstadens ärenden.
+- ServicerÃ¥dgivare fÃ¥r endast komma Ã¥t den egna verkstadens Ã¤renden.
 
-\- Interna anteckningar får inte visas för servicerådgivare.
+- Interna anteckningar fÃ¥r inte visas fÃ¶r servicerÃ¥dgivare.
 
-\- Beslut över 20 000 kr kräver teamledarens godkännande.
+- Beslut Ã¶ver 20 000 kr krÃ¤ver teamledarens godkÃ¤nnande.
 
-\- Teamledaren får inte ändra handläggarens motivering.
+- Teamledaren fÃ¥r inte Ã¤ndra handlÃ¤ggarens motivering.
 
-\- Inskickade ärenden får inte raderas.
-
-
-
-\## 5. Mätvärden
+- Inskickade Ã¤renden fÃ¥r inte raderas.
 
 
 
-\### Mätvärde 1 – Genomsnittlig beslutstid
+## 5. MÃ¤tvÃ¤rden
 
 
 
-\- Syfte: Mäta hur lång tid det tar att fatta beslut.
-
-\- Mätning: Tiden från inskickat ärende till slutgiltigt beslut.
-
-\- Väntetid hos verkstaden vid komplettering räknas bort.
-
-\- Enhet: Arbetsdagar.
-
-\- Mål: Högst två arbetsdagar i genomsnitt.
-
-\- Datakälla: WarrantyCase, Decision och CaseHistory.
+### MÃ¤tvÃ¤rde 1 â€“ Genomsnittlig beslutstid
 
 
 
-\### Mätvärde 2 – Andel ärenden beslutade inom två arbetsdagar
+- Syfte: MÃ¤ta hur lÃ¥ng tid det tar att fatta beslut.
+
+- MÃ¤tning: Tiden frÃ¥n inskickat Ã¤rende till slutgiltigt beslut.
+
+- VÃ¤ntetid hos verkstaden vid komplettering rÃ¤knas bort.
+
+- Enhet: Arbetsdagar.
+
+- MÃ¥l: HÃ¶gst tvÃ¥ arbetsdagar i genomsnitt.
+
+- DatakÃ¤lla: WarrantyCase, Decision och CaseHistory.
 
 
 
-\- Syfte: Mäta hur väl systemet uppfyller kundens tidsmål.
+### MÃ¤tvÃ¤rde 2 â€“ Andel Ã¤renden beslutade inom tvÃ¥ arbetsdagar
 
-\- Mätning: Antal ärenden beslutade inom två arbetsdagar
 
-&#x20; dividerat med totalt antal beslutade ärenden.
 
-\- Väntetid hos verkstaden vid komplettering räknas bort.
+- Syfte: MÃ¤ta hur vÃ¤l systemet uppfyller kundens tidsmÃ¥l.
 
-\- Enhet: Procent.
+- MÃ¤tning: Antal Ã¤renden beslutade inom tvÃ¥ arbetsdagar
 
-\- Datakälla: WarrantyCase, Decision och CaseHistory.
+  dividerat med totalt antal beslutade Ã¤renden.
+
+- VÃ¤ntetid hos verkstaden vid komplettering rÃ¤knas bort.
+
+- Enhet: Procent.
+
+- DatakÃ¤lla: WarrantyCase, Decision och CaseHistory.
 
 
 
@@ -528,7 +528,8 @@ Formel:
 
 
 
-(Antal ärenden beslutade inom två arbetsdagar /
+(Antal Ã¤renden beslutade inom tvÃ¥ arbetsdagar /
 
-Totalt antal beslutade ärenden) \* 100
+Totalt antal beslutade Ã¤renden) * 100
+
 
