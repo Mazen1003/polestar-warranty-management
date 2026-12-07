@@ -1,22 +1,22 @@
-\# User Stories
+﻿# User Stories
 
 
 
-\## EP-01 – Inloggning och behörighet
+## EP-01 – Inloggning och behörighet
 
 
 
-\### US-1.1 – Inloggning
+### US-1.1 – Inloggning
 
 
 
-\*\*Roll:\*\* Alla roller
+**Roll:** Alla roller
 
-\*\*Prioritet:\*\* Must
+**Prioritet:** Must
 
-\*\*Size:\*\* M
+**Size:** M
 
-\*\*Use case:\*\* \[UC-01](03-use-cases.md#uc-01--logga-in)
+**Use case:** [UC-01](03-use-cases.md#uc-01--logga-in)
 
 
 
@@ -24,27 +24,27 @@ Som användare vill jag kunna logga in så att jag får tillgång till systemet.
 
 
 
-\#### Acceptanskriterier
+#### Acceptanskriterier
 
 
 
-\- \[ ] Givet att användaren har ett giltigt konto, när rätt inloggningsuppgifter anges, så loggas användaren in.
+- [ ] Givet att användaren har ett giltigt konto, när rätt inloggningsuppgifter anges, så loggas användaren in.
 
-\- \[ ] Givet att inloggningsuppgifterna är felaktiga, när användaren försöker logga in, så nekas inloggningen.
-
-
-
-\### US-1.2 – Behörighet
+- [ ] Givet att inloggningsuppgifterna är felaktiga, när användaren försöker logga in, så nekas inloggningen.
 
 
 
-\*\*Roll:\*\* Alla roller  
+### US-1.2 – Behörighet
 
-\*\*Prioritet:\*\* Must  
 
-\*\*Size:\*\* M  
 
-\*\*Use case:\*\* \[UC-07](03-use-cases.md#uc-07--följa-ärende-och-historik)
+**Roll:** Alla roller  
+
+**Prioritet:** Must  
+
+**Size:** M  
+
+**Use case:** [UC-07](03-use-cases.md#uc-07--följa-ärende-och-historik)
 
 
 
@@ -52,41 +52,41 @@ Som användare vill jag ha tillgång till information och funktioner som tillhö
 
 
 
-\#### Acceptanskriterier
+#### Acceptanskriterier
 
 
 
-\- \[ ] Givet att användaren tillhör en verkstad, när ärendelistan öppnas, så visas endast den egna verkstadens ärenden.
+- [ ] Givet att användaren tillhör en verkstad, när ärendelistan öppnas, så visas endast den egna verkstadens ärenden.
 
-\- \[ ] Givet att användaren är teamledare, när ärendelistan öppnas, så visas samtliga ärenden.
+- [ ] Givet att användaren är teamledare, när ärendelistan öppnas, så visas samtliga ärenden.
 
-\- \[ ] Givet att användaren saknar behörighet, när en skyddad funktion används, så nekas åtkomst.
+- [ ] Givet att användaren saknar behörighet, när en skyddad funktion används, så nekas åtkomst.
 
-\- \[ ] Givet att användaren är servicerådgivare, när ett ärende öppnas, så visas inte handläggarnas interna anteckningar.
-
-
+- [ ] Givet att användaren är servicerådgivare, när ett ärende öppnas, så visas inte handläggarnas interna anteckningar.
 
 
 
-\---
+
+
+---
 
 
 
-\## EP-02 – Ärendehantering
+## EP-02 – Ärendehantering
 
 
 
-\### US-2.1 – Skapa utkast
+### US-2.1 – Skapa utkast
 
 
 
-\*\*Roll:\*\* Servicerådgivare
+**Roll:** Servicerådgivare
 
-\*\*Prioritet:\*\* Must
+**Prioritet:** Must
 
-\*\*Size:\*\* M
+**Size:** M
 
-\*\*Use case:\*\* \[UC-02](03-use-cases.md#uc-02--skapa-och-skicka-in-ärende)
+**Use case:** [UC-02](03-use-cases.md#uc-02--skapa-och-skicka-in-ärende)
 
 
 
@@ -94,27 +94,27 @@ Som servicerådgivare vill jag kunna spara ett ärende som utkast så att jag ka
 
 
 
-\#### Acceptanskriterier
+#### Acceptanskriterier
 
 
 
-\- \[ ] Givet att servicerådgivaren skapar ett ärende, när ärendet sparas som utkast, så får ärendet status Utkast.
+- [ ] Givet att servicerådgivaren skapar ett ärende, när ärendet sparas som utkast, så får ärendet status Utkast.
 
-\- \[ ] Givet att ärendet är ett utkast, när servicerådgivaren redigerar det, så sparas ändringarna.
-
-
-
-\### US-2.2 – Skicka in ärende
+- [ ] Givet att ärendet är ett utkast, när servicerådgivaren redigerar det, så sparas ändringarna.
 
 
 
-\*\*Roll:\*\* Servicerådgivare
+### US-2.2 – Skicka in ärende
 
-\*\*Prioritet:\*\* Must
 
-\*\*Size:\*\* M
 
-\*\*Use case:\*\* \[UC-02](03-use-cases.md#uc-02--skapa-och-skicka-in-ärende)
+**Roll:** Servicerådgivare
+
+**Prioritet:** Must
+
+**Size:** M
+
+**Use case:** [UC-02](03-use-cases.md#uc-02--skapa-och-skicka-in-ärende)
 
 
 
@@ -122,27 +122,27 @@ Som servicerådgivare vill jag kunna skicka in garanti- och goodwillärenden til
 
 
 
-\#### Acceptanskriterier
+#### Acceptanskriterier
 
 
 
-\- \[ ] Givet att chassinummer, mätarställning, felbeskrivning, uppskattad kostnad och ärendetyp är ifyllda, när ärendet skickas in, så får ärendet status Inskickat.
+- [ ] Givet att chassinummer, mätarställning, felbeskrivning, uppskattad kostnad och ärendetyp är ifyllda, när ärendet skickas in, så får ärendet status Inskickat.
 
-\- \[ ] Givet att obligatorisk information saknas, när ärendet skickas in, så nekas inskickningen.
-
-
-
-\### US-2.3 – Följa ärende och historik
+- [ ] Givet att obligatorisk information saknas, när ärendet skickas in, så nekas inskickningen.
 
 
 
-\*\*Roll:\*\* Alla roller
+### US-2.3 – Följa ärende och historik
 
-\*\*Prioritet:\*\* Must
 
-\*\*Size:\*\* M
 
-\*\*Use case:\*\* \[UC-07](03-use-cases.md#uc-07--följa-ärende-och-historik)
+**Roll:** Alla roller
+
+**Prioritet:** Must
+
+**Size:** M
+
+**Use case:** [UC-07](03-use-cases.md#uc-07--följa-ärende-och-historik)
 
 
 
@@ -150,29 +150,29 @@ Som användare vill jag kunna se ärendets status, beslut och historik så att j
 
 
 
-\#### Acceptanskriterier
+#### Acceptanskriterier
 
 
 
-\- \[ ] Givet att användaren har behörighet till ärendet, när ärendet öppnas, så visas aktuell status och historik.
+- [ ] Givet att användaren har behörighet till ärendet, när ärendet öppnas, så visas aktuell status och historik.
 
-\- \[ ] Givet att ett beslut har fattats, när ärendet öppnas, så visas beslutet och motiveringen.
+- [ ] Givet att ett beslut har fattats, när ärendet öppnas, så visas beslutet och motiveringen.
 
-\- \[ ] Givet att ett beslut ändras, när ändringen sparas, så registreras vem som gjorde ändringen och när.
-
-
-
-\### US-2.4 – Varning för dubbletter
+- [ ] Givet att ett beslut ändras, när ändringen sparas, så registreras vem som gjorde ändringen och när.
 
 
 
-\*\*Roll:\*\* Servicerådgivare
+### US-2.4 – Varning för dubbletter
 
-\*\*Prioritet:\*\* Should
 
-\*\*Size:\*\* S
 
-\*\*Use case:\*\* \[UC-02](03-use-cases.md#uc-02--skapa-och-skicka-in-ärende)
+**Roll:** Servicerådgivare
+
+**Prioritet:** Should
+
+**Size:** S
+
+**Use case:** [UC-02](03-use-cases.md#uc-02--skapa-och-skicka-in-ärende)
 
 
 
@@ -180,27 +180,27 @@ Som servicerådgivare vill jag få en varning om det redan finns ett öppet äre
 
 
 
-\#### Acceptanskriterier
+#### Acceptanskriterier
 
 
 
-\- \[ ] Givet att ett öppet ärende med samma chassinummer finns, när ett nytt ärende skapas, så visas en varning utan att skyddad information från andra verkstäder avslöjas.
+- [ ] Givet att ett öppet ärende med samma chassinummer finns, när ett nytt ärende skapas, så visas en varning utan att skyddad information från andra verkstäder avslöjas.
 
-\- \[ ] Givet att en varning visas, när servicerådgivaren väljer att fortsätta, så kan ärendet fortfarande skapas.
-
-
-
-\### US-2.5 – Sökning och filtrering
+- [ ] Givet att en varning visas, när servicerådgivaren väljer att fortsätta, så kan ärendet fortfarande skapas.
 
 
 
-\*\*Roll:\*\* Alla roller
+### US-2.5 – Sökning och filtrering
 
-\*\*Prioritet:\*\* Should
 
-\*\*Size:\*\* M
 
-\*\*Use case:\*\* \[UC-07](03-use-cases.md#uc-07--följa-ärende-och-historik)
+**Roll:** Alla roller
+
+**Prioritet:** Should
+
+**Size:** M
+
+**Use case:** [UC-07](03-use-cases.md#uc-07--följa-ärende-och-historik)
 
 
 
@@ -208,27 +208,27 @@ Som användare vill jag kunna söka och filtrera ärenden så att jag hittar rä
 
 
 
-\#### Acceptanskriterier
+#### Acceptanskriterier
 
 
 
-\- \[ ] Givet att ärenden finns, när användaren söker på chassinummer, så visas matchande ärenden som användaren har behörighet till.
+- [ ] Givet att ärenden finns, när användaren söker på chassinummer, så visas matchande ärenden som användaren har behörighet till.
 
-\- \[ ] Givet att användaren filtrerar på status, typ, verkstad eller datum, när filtret används, så visas matchande ärenden inom användarens behörighet.
-
-
-
-\### US-2.6 – Notiser
+- [ ] Givet att användaren filtrerar på status, typ, verkstad eller datum, när filtret används, så visas matchande ärenden inom användarens behörighet.
 
 
 
-\*\*Roll:\*\* Alla roller
+### US-2.6 – Notiser
 
-\*\*Prioritet:\*\* Could
 
-\*\*Size:\*\* M
 
-\*\*Use case:\*\* \[UC-07](03-use-cases.md#uc-07--följa-ärende-och-historik)
+**Roll:** Alla roller
+
+**Prioritet:** Could
+
+**Size:** M
+
+**Use case:** [UC-07](03-use-cases.md#uc-07--följa-ärende-och-historik)
 
 
 
@@ -236,35 +236,35 @@ Som användare vill jag få notiser i systemet så att jag får information om u
 
 
 
-\#### Acceptanskriterier
+#### Acceptanskriterier
 
 
 
-\- \[ ] Givet att ett ärende uppdateras eller beslutas, när ändringen sparas, så visas en notis för berörda användare.
+- [ ] Givet att ett ärende uppdateras eller beslutas, när ändringen sparas, så visas en notis för berörda användare.
 
-\- \[ ] Givet att användaren har fått notiser, när notislistan öppnas, så visas användarens notiser.
-
-
-
-\---
+- [ ] Givet att användaren har fått notiser, när notislistan öppnas, så visas användarens notiser.
 
 
 
-\## EP-03 – Handläggning, beslut och statistik
+---
 
 
 
-\### US-3.1 – Ärendekö
+## EP-03 – Handläggning, beslut och statistik
 
 
 
-\*\*Roll:\*\* Handläggare
+### US-3.1 – Ärendekö
 
-\*\*Prioritet:\*\* Must
 
-\*\*Size:\*\* M
 
-\*\*Use case:\*\* \[UC-03](03-use-cases.md#uc-03--hantera-ärendekö)
+**Roll:** Handläggare
+
+**Prioritet:** Must
+
+**Size:** M
+
+**Use case:** [UC-03](03-use-cases.md#uc-03--hantera-ärendekö)
 
 
 
@@ -272,27 +272,27 @@ Som handläggare vill jag kunna ta ärenden från en gemensam kö så att ärend
 
 
 
-\#### Acceptanskriterier
+#### Acceptanskriterier
 
 
 
-\- \[ ] Givet att flera inskickade ärenden finns, när ärendekön öppnas, så sorteras ärendena med äldst först.
+- [ ] Givet att flera inskickade ärenden finns, när ärendekön öppnas, så sorteras ärendena med äldst först.
 
-\- \[ ] Givet att en bil står kvar på verkstaden, när ärendekön visas, så prioriteras det ärendet.
-
-
-
-\### US-3.2 – Komplettering
+- [ ] Givet att en bil står kvar på verkstaden, när ärendekön visas, så prioriteras det ärendet.
 
 
 
-\*\*Roll:\*\* Handläggare och servicerådgivare
+### US-3.2 – Komplettering
 
-\*\*Prioritet:\*\* Must
 
-\*\*Size:\*\* M
 
-\*\*Use case:\*\* \[UC-04](03-use-cases.md#uc-04--begära-och-lämna-komplettering)
+**Roll:** Handläggare och servicerådgivare
+
+**Prioritet:** Must
+
+**Size:** M
+
+**Use case:** [UC-04](03-use-cases.md#uc-04--begära-och-lämna-komplettering)
 
 
 
@@ -300,29 +300,29 @@ Som handläggare vill jag kunna begära mer information från verkstaden så att
 
 
 
-\#### Acceptanskriterier
+#### Acceptanskriterier
 
 
 
-\- \[ ] Givet att information saknas, när handläggaren begär komplettering, så får ärendet status Behöver mer information.
+- [ ] Givet att information saknas, när handläggaren begär komplettering, så får ärendet status Behöver mer information.
 
-\- \[ ] Givet att verkstaden har kompletterat ärendet, när ärendet skickas tillbaka, så blir det tillgängligt för handläggaren igen.
+- [ ] Givet att verkstaden har kompletterat ärendet, när ärendet skickas tillbaka, så blir det tillgängligt för handläggaren igen.
 
-\- \[ ] Givet att ärendet väntar på verkstaden, när beslutstiden beräknas, så räknas inte väntetiden med.
-
-
-
-\### US-3.3 – Fatta beslut
+- [ ] Givet att ärendet väntar på verkstaden, när beslutstiden beräknas, så räknas inte väntetiden med.
 
 
 
-\*\*Roll:\*\* Handläggare
+### US-3.3 – Fatta beslut
 
-\*\*Prioritet:\*\* Must
 
-\*\*Size:\*\* L
 
-\*\*Use case:\*\* \[UC-05](03-use-cases.md#uc-05--fatta-beslut)
+**Roll:** Handläggare
+
+**Prioritet:** Must
+
+**Size:** L
+
+**Use case:** [UC-05](03-use-cases.md#uc-05--fatta-beslut)
 
 
 
@@ -330,31 +330,31 @@ Som handläggare vill jag kunna fatta ett beslut med motivering så att verkstad
 
 
 
-\#### Acceptanskriterier
+#### Acceptanskriterier
 
 
 
-\- \[ ] Givet att handläggaren granskar ärendet, när ärendetypen fastställs, så kan handläggaren välja garanti eller goodwill.
+- [ ] Givet att handläggaren granskar ärendet, när ärendetypen fastställs, så kan handläggaren välja garanti eller goodwill.
 
-\- \[ ] Givet att ärendet är redo för beslut, när handläggaren fattar beslut, så kan Godkänt, Delvis godkänt eller Avslaget väljas.
+- [ ] Givet att ärendet är redo för beslut, när handläggaren fattar beslut, så kan Godkänt, Delvis godkänt eller Avslaget väljas.
 
-\- \[ ] Givet att beslutet är Delvis godkänt, när beslutet registreras, så anges ett belopp.
+- [ ] Givet att beslutet är Delvis godkänt, när beslutet registreras, så anges ett belopp.
 
-\- \[ ] Givet att motivering saknas, när beslutet sparas, så nekas beslutet.
-
-
-
-\### US-3.4 – Godkänna stora belopp
+- [ ] Givet att motivering saknas, när beslutet sparas, så nekas beslutet.
 
 
 
-\*\*Roll:\*\* Teamledare
+### US-3.4 – Godkänna stora belopp
 
-\*\*Prioritet:\*\* Must
 
-\*\*Size:\*\* M
 
-\*\*Use case:\*\* \[UC-06](03-use-cases.md#uc-06--godkänna-stora-belopp)
+**Roll:** Teamledare
+
+**Prioritet:** Must
+
+**Size:** M
+
+**Use case:** [UC-06](03-use-cases.md#uc-06--godkänna-stora-belopp)
 
 
 
@@ -362,29 +362,29 @@ Som teamledare vill jag kunna godkänna eller avslå stora belopp.
 
 
 
-\#### Acceptanskriterier
+#### Acceptanskriterier
 
 
 
-\- \[ ] Givet att beloppet överstiger 20 000 kr, när handläggaren registrerar beslutet, så får ärendet status Väntar på teamledare.
+- [ ] Givet att beloppet överstiger 20 000 kr, när handläggaren registrerar beslutet, så får ärendet status Väntar på teamledare.
 
-\- \[ ] Givet att ett ärende väntar på teamledaren, när teamledaren godkänner eller avslår beloppet, så registreras beslutet.
+- [ ] Givet att ett ärende väntar på teamledaren, när teamledaren godkänner eller avslår beloppet, så registreras beslutet.
 
-\- \[ ] Givet att handläggaren har skrivit en motivering, när teamledaren fattar sitt beslut, så förblir handläggarens motivering oförändrad.
-
-
-
-\### US-3.5 – Beslutstid och statistik
+- [ ] Givet att handläggaren har skrivit en motivering, när teamledaren fattar sitt beslut, så förblir handläggarens motivering oförändrad.
 
 
 
-\*\*Roll:\*\* Teamledare
+### US-3.5 – Beslutstid och statistik
 
-\*\*Prioritet:\*\* Must
 
-\*\*Size:\*\* M
 
-\*\*Use case:\*\* \[UC-08](03-use-cases.md#uc-08--visa-statistik)
+**Roll:** Teamledare
+
+**Prioritet:** Must
+
+**Size:** M
+
+**Use case:** [UC-08](03-use-cases.md#uc-08--visa-statistik)
 
 
 
@@ -392,39 +392,39 @@ Som teamledare vill jag kunna se beslutstider så att jag kan följa upp verksam
 
 
 
-\#### Acceptanskriterier
+#### Acceptanskriterier
 
 
 
-\- \[ ] Givet att ett ärende har beslutats, när beslutstiden beräknas, så mäts tiden från inskickning till beslut, exklusive väntetid hos verkstaden.
+- [ ] Givet att ett ärende har beslutats, när beslutstiden beräknas, så mäts tiden från inskickning till beslut, exklusive väntetid hos verkstaden.
 
-\- \[ ] Givet att beslutade ärenden finns, när teamledaren öppnar statistiken, så visas beslutstiderna i förhållande till målet på två arbetsdagar.
+- [ ] Givet att beslutade ärenden finns, när teamledaren öppnar statistiken, så visas beslutstiderna i förhållande till målet på två arbetsdagar.
 
-\- \[ ] Givet att teamledaren öppnar statistiken, när beslutstid per handläggare efterfrågas, så visas informationen.
-
-
-
-\---
+- [ ] Givet att teamledaren öppnar statistiken, när beslutstid per handläggare efterfrågas, så visas informationen.
 
 
 
-\## Missbruksberättelser
+---
 
 
 
-\### MB-1 – Obehörig åtkomst till ärenden
+## Missbruksberättelser
 
 
 
-\*\*Epic:\*\* EP-01
+### MB-1 – Obehörig åtkomst till ärenden
 
-\*\*Prioritet:\*\* Must
 
-\*\*Size:\*\* M
 
-\*\*Label:\*\* security
+**Epic:** EP-01
 
-\*\*Use case:\*\* \[UC-07](03-use-cases.md#uc-07--följa-ärende-och-historik)
+**Prioritet:** Must
+
+**Size:** M
+
+**Label:** security
+
+**Use case:** [UC-07](03-use-cases.md#uc-07--följa-ärende-och-historik)
 
 
 
@@ -432,29 +432,29 @@ Som obehörig användare försöker jag komma åt en annan verkstads ärenden.
 
 
 
-\#### Acceptanskriterier
+#### Acceptanskriterier
 
 
 
-\- \[ ] Givet att användaren tillhör verkstad A, när användaren försöker läsa ett ärende från verkstad B, så nekas åtkomst.
+- [ ] Givet att användaren tillhör verkstad A, när användaren försöker läsa ett ärende från verkstad B, så nekas åtkomst.
 
-\- \[ ] Givet att användaren tillhör verkstad A, när användaren försöker ändra ett ärende från verkstad B, så nekas åtgärden.
-
-
-
-\### MB-2 – Ändra beslut och historik
+- [ ] Givet att användaren tillhör verkstad A, när användaren försöker ändra ett ärende från verkstad B, så nekas åtgärden.
 
 
 
-\*\*Epic:\*\* EP-03
+### MB-2 – Ändra beslut och historik
 
-\*\*Prioritet:\*\* Must
 
-\*\*Size:\*\* M
 
-\*\*Label:\*\* security
+**Epic:** EP-03
 
-\*\*Use case:\*\* \[UC-05](03-use-cases.md#uc-05--fatta-beslut)
+**Prioritet:** Must
+
+**Size:** M
+
+**Label:** security
+
+**Use case:** [UC-05](03-use-cases.md#uc-05--fatta-beslut)
 
 
 
@@ -462,29 +462,29 @@ Som obehörig användare försöker jag ändra ett beslut utan att ändringen sy
 
 
 
-\#### Acceptanskriterier
+#### Acceptanskriterier
 
 
 
-\- \[ ] Givet att ett beslut har fattats, när någon försöker ändra beslutet utan att ändringen registreras, så nekas ändringen.
+- [ ] Givet att ett beslut har fattats, när någon försöker ändra beslutet utan att ändringen registreras, så nekas ändringen.
 
-\- \[ ] Givet att ett ärende har skickats in, när någon försöker ta bort ärendet, så nekas borttagningen.
-
-
-
-\### MB-3 – Obehörig åtkomst till statistik
+- [ ] Givet att ett ärende har skickats in, när någon försöker ta bort ärendet, så nekas borttagningen.
 
 
 
-\*\*Epic:\*\* EP-01
+### MB-3 – Obehörig åtkomst till statistik
 
-\*\*Prioritet:\*\* Must
 
-\*\*Size:\*\* S
 
-\*\*Label:\*\* security
+**Epic:** EP-01
 
-\*\*Use case:\*\* \[UC-08](03-use-cases.md#uc-08--visa-statistik)
+**Prioritet:** Must
+
+**Size:** S
+
+**Label:** security
+
+**Use case:** [UC-08](03-use-cases.md#uc-08--visa-statistik)
 
 
 
@@ -492,13 +492,14 @@ Som obehörig användare försöker jag komma åt statistik som jag saknar behö
 
 
 
-\#### Acceptanskriterier
+#### Acceptanskriterier
 
 
 
-\- \[ ] Givet att användaren är servicerådgivare, när användaren försöker hämta statistik, så nekas åtkomst.
+- [ ] Givet att användaren är servicerådgivare, när användaren försöker hämta statistik, så nekas åtkomst.
 
-\- \[ ] Givet att användaren är handläggare, när användaren försöker hämta statistik över andra handläggare, så nekas åtkomst.
+- [ ] Givet att användaren är handläggare, när användaren försöker hämta statistik över andra handläggare, så nekas åtkomst.
 
-\- \[ ] Givet att användaren inte är teamledare, när beslutstid per handläggare efterfrågas, så nekas åtkomst.
+- [ ] Givet att användaren inte är teamledare, när beslutstid per handläggare efterfrågas, så nekas åtkomst.
+
 
