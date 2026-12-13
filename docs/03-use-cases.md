@@ -98,6 +98,9 @@ Servicerådgivare.
 - Systemet visar en varning om ett öppet ärende
   med samma chassinummer finns. Servicerådgivaren
   kan ändå fortsätta.
+- Servicerådgivaren kan bifoga bilder för att
+  dokumentera felet. Bilder är valfria och
+  ärendet kan skickas in utan bilder.
 
 ### Felflöden
 
@@ -133,8 +136,9 @@ Handläggare och teamledare.
 - Handläggaren söker på chassinummer.
 - Handläggaren filtrerar på status, typ,
   verkstad eller datum.
-- Teamledaren flyttar ett ärende till en
-  annan handläggare.
+- Teamledaren omfördelar ett ärende till en
+  annan handläggare. Ändringen registreras
+  i historiken.
 
 ### Felflöden
 
@@ -219,6 +223,11 @@ Handläggare.
 - Belopp över 20 000 kr kräver teamledarens
   godkännande. Ärendet får status Väntar
   på teamledare.
+- Handläggaren kan återöppna ett beslutat ärende
+  för en ny bedömning. Tidigare beslut och
+  historik bevaras.
+- Systemet registrerar vem som återöppnade
+  ärendet och när.
 
 ### Felflöden
 
@@ -289,9 +298,12 @@ Servicerådgivare, handläggare och teamledare.
   verkstad eller datum.
 - Verkstaden och handläggaren skriver kommentarer
   i ärendets kommentarstråd.
-- Handläggaren skriver interna anteckningar.
+- Servicerådgivaren kan kommentera ett ärende
+  vid missnöje med ett beslut.
+- Handläggaren skriver interna anteckningar
+  som inte visas för verkstaden.
 - Handläggaren öppnar ett beslutat ärende igen
-  om ny information tillkommer.
+  om ny information tillkommer, enligt UC-05.
 - Återöppningen registreras i historiken.
 - Användaren läser notiser i applikationens
   notislista.
@@ -343,3 +355,4 @@ Teamledare.
   handläggares beslutstider.
 - En obehörig användare försöker komma åt
   statistik per handläggare.
+```
