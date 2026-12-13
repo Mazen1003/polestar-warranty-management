@@ -1,8 +1,8 @@
-﻿# \# Design och klickbar prototyp
+﻿# # Design och klickbar prototyp
 
 # 
 
-# \## Skisser
+# ## Skisser
 
 # 
 
@@ -14,51 +14,51 @@
 
 # 
 
-# \### 01 – Inloggning
+# ### 01 – Inloggning
 
 # 
 
-# !\[Inloggning](sketches/01-inloggning.excalidraw.png)
+# ![Inloggning](sketches/01-inloggning.excalidraw.png)
 
 # 
 
-# \### 02 – Ärendelista
+# ### 02 – Ärendelista
 
 # 
 
-# !\[Ärendelista](sketches/02-arendelista.excalidraw.png)
+# ![Ärendelista](sketches/02-arendelista.excalidraw.png)
 
 # 
 
-# \### 03 – Skapa ärende
+# ### 03 – Skapa ärende
 
 # 
 
-# !\[Skapa ärende](sketches/03-skapa-arende.excalidraw.png)
+# ![Skapa ärende](sketches/03-skapa-arende.excalidraw.png)
 
 # 
 
-# \### 04 – Ärendedetaljer
+# ### 04 – Ärendedetaljer
 
 # 
 
-# !\[Ärendedetaljer](sketches/04-arendedetaljer.excalidraw.png)
+# ![Ärendedetaljer](sketches/04-arendedetaljer.excalidraw.png)
 
 # 
 
-# \### 05 – Statistik
+# ### 05 – Statistik
 
 # 
 
-# !\[Statistik](sketches/05-statistik.excalidraw.png)
+# ![Statistik](sketches/05-statistik.excalidraw.png)
 
 # 
 
-# \---
+# ---
 
 # 
 
-# \## Wireframes
+# ## Wireframes
 
 # 
 
@@ -68,171 +68,171 @@
 
 # 
 
-# \### 01 – Inloggning
+# ### 01 – Inloggning
 
 # 
 
-# !\[Inloggning](<wireframes/01 – Inloggning.png>)
+# ![Inloggning](<wireframes/01 – Inloggning.png>)
 
 # 
 
-# \### 02A – Ärendelista / Servicerådgivare
+# ### 02A – Ärendelista / Servicerådgivare
 
 # 
 
-# !\[Ärendelista servicerådgivare](<wireframes/02A – Ärendelista – Servicerådgivare.png>)
+# ![Ärendelista servicerådgivare](<wireframes/02A – Ärendelista – Servicerådgivare.png>)
 
 # 
 
-# \### 02B – Ärendekö / Handläggare
+# ### 02B – Ärendekö / Handläggare
 
 # 
 
-# !\[Ärendekö handläggare](<wireframes/02B – Ärendekö – Handläggare.png>)
+# ![Ärendekö handläggare](<wireframes/02B – Ärendekö – Handläggare.png>)
 
 # 
 
-# \### 02C – Ärendelista / Teamledare
+# ### 02C – Ärendelista / Teamledare
 
 # 
 
-# !\[Ärendelista teamledare](<wireframes/02C – Ärendelista – Teamledare.png>)
+# ![Ärendelista teamledare](<wireframes/02C – Ärendelista – Teamledare.png>)
 
 # 
 
-# \### 03 – Skapa ärende
+# ### 03 – Skapa ärende
 
 # 
 
-# !\[Skapa ärende](<wireframes/03 – Skapa ärende.png>)
+# ![Skapa ärende](<wireframes/03 – Skapa ärende.png>)
 
 # 
 
-# \### 03B – Sparat utkast
+# ### 03B – Sparat utkast
 
 # 
 
-# !\[Sparat utkast](<wireframes/03B – Sparat utkast.png>)
+# ![Sparat utkast](<wireframes/03B – Sparat utkast.png>)
 
 # 
 
-# \### 04A – Ärendedetaljer / Inskickat
+# ### 04A – Ärendedetaljer / Inskickat
 
 # 
 
-# !\[Inskickat ärende](<wireframes/04A – Ärendedetaljer – Inskickat.png>)
+# ![Inskickat ärende](<wireframes/04A – Ärendedetaljer – Inskickat.png>)
 
 # 
 
-# \### 04B – Komplettera ärende
+# ### 04B – Komplettera ärende
 
 # 
 
-# !\[Komplettera ärende](<wireframes/04B – Komplettera ärende.png>)
+# ![Komplettera ärende](<wireframes/04B – Komplettera ärende.png>)
 
 # 
 
-# \### 04C – Beslut och historik
+# ### 04C – Beslut och historik
 
 # 
 
-# !\[Beslut och historik](<wireframes/04C – Beslut och historik.png>)
+# ![Beslut och historik](<wireframes/04C – Beslut och historik.png>)
 
 # 
 
-# \### 04D – Fatta beslut / Handläggare
+# ### 04D – Fatta beslut / Handläggare
 
 # 
 
-# !\[Fatta beslut](wireframes/04D-fatta-beslut-handlaggare.png)
+# ![Fatta beslut](wireframes/04D-fatta-beslut-handlaggare.png)
 
 # 
 
-# \### 04E – Stort belopp / Handläggare
+# ### 04E – Stort belopp / Handläggare
 
 # 
 
-# !\[Stort belopp](wireframes/04E-stort-belopp-handlaggare.png)
+# ![Stort belopp](wireframes/04E-stort-belopp-handlaggare.png)
 
 # 
 
-# \### 04F – Begär komplettering
+# ### 04F – Begär komplettering
 
 # 
 
-# !\[Begär komplettering](<wireframes/04F – Begär komplettering.png>)
+# ![Begär komplettering](<wireframes/04F – Begär komplettering.png>)
 
 # 
 
-# \### 04G – Komplettering begärd
+# ### 04G – Komplettering begärd
 
 # 
 
-# !\[Komplettering begärd](<wireframes/04G – Komplettering begärd.png>)
+# ![Komplettering begärd](<wireframes/04G – Komplettering begärd.png>)
 
 # 
 
-# \### 04H – Beslut registrerat
+# ### 04H – Beslut registrerat
 
 # 
 
-# !\[Beslut registrerat](<wireframes/04H – Beslut registrerat.png>)
+# ![Beslut registrerat](<wireframes/04H – Beslut registrerat.png>)
 
 # 
 
-# \### 04I – Väntar på teamledare
+# ### 04I – Väntar på teamledare
 
 # 
 
-# !\[Väntar på teamledare](<wireframes/04I – Väntar på teamledare.png>)
+# ![Väntar på teamledare](<wireframes/04I – Väntar på teamledare.png>)
 
 # 
 
-# \### 04J – Godkänna stora belopp
+# ### 04J – Godkänna stora belopp
 
 # 
 
-# !\[Godkänna stora belopp](<wireframes/04J – Godkänna stora belopp.png>)
+# ![Godkänna stora belopp](<wireframes/04J – Godkänna stora belopp.png>)
 
 # 
 
-# \### 04K – Belopp godkänt
+# ### 04K – Belopp godkänt
 
 # 
 
-# !\[Belopp godkänt](<wireframes/04K – Belopp godkänt.png>)
+# ![Belopp godkänt](<wireframes/04K – Belopp godkänt.png>)
 
 # 
 
-# \### 04L – Belopp avslaget
+# ### 04L – Belopp avslaget
 
 # 
 
-# !\[Belopp avslaget](<wireframes/04L – Belopp avslaget.png>)
+# ![Belopp avslaget](<wireframes/04L – Belopp avslaget.png>)
 
 # 
 
-# \### 05 – Statistik
+# ### 05 – Statistik
 
 # 
 
-# !\[Statistik](<wireframes/05 – Statistik.png>)
+# ![Statistik](<wireframes/05 – Statistik.png>)
 
 # 
 
-# \### 06 – Notiser
+# ### 06 – Notiser
 
 # 
 
-# !\[Notiser](<wireframes/06 – Notiser.png>)
+# ![Notiser](<wireframes/06 – Notiser.png>)
 
 # 
 
-# \---
+# ---
 
 # 
 
-# \## Spårbarhet – Vyer och use cases
+# ## Spårbarhet – Vyer och use cases
 
 # 
 
@@ -282,11 +282,11 @@
 
 # 
 
-# \## Spårbarhet – User stories och vyer
+# ## Spårbarhet – User stories och vyer
 
 # 
 
-# \### EP-01 – Inloggning och behörighet
+# ### EP-01 – Inloggning och behörighet
 
 # 
 
@@ -300,7 +300,7 @@
 
 # 
 
-# \### EP-02 – Ärendehantering
+# ### EP-02 – Ärendehantering
 
 # 
 
@@ -326,7 +326,7 @@
 
 # 
 
-# \### EP-03 – Handläggning, beslut och statistik
+# ### EP-03 – Handläggning, beslut och statistik
 
 # 
 
@@ -352,7 +352,7 @@
 
 # 
 
-# \### Missbruksberättelser
+# ### Missbruksberättelser
 
 # 
 
@@ -374,7 +374,7 @@
 
 # 
 
-# \### Kompletteringar av designen
+# ### Kompletteringar av designen
 
 # 
 
@@ -392,31 +392,31 @@
 
 # 
 
-# \- US-2.7 – Kommentarer och interna anteckningar.
+# - US-2.7 – Kommentarer och interna anteckningar.
 
-# \- US-2.8 – Bifoga bilder.
+# - US-2.8 – Bifoga bilder.
 
-# \- US-3.3 – Bilens ålder och goodwillriktlinjen.
+# - US-3.3 – Bilens ålder och goodwillriktlinjen.
 
-# \- US-3.4 – Hantering vid teamledarens avslag.
+# - US-3.4 – Hantering vid teamledarens avslag.
 
-# \- US-3.5 – Andel godkända ärenden, statistik per
+# - US-3.5 – Andel godkända ärenden, statistik per
 
 # &#x20; ärendetyp och rollbaserad statistik.
 
-# \- US-3.6 – Återöppna ärende.
+# - US-3.6 – Återöppna ärende.
 
-# \- US-3.7 – Omfördela ärende.
+# - US-3.7 – Omfördela ärende.
 
-# \- US-3.8 – Visa tidigare beslut för samma bilmodell.
-
-# 
-
-# \---
+# - US-3.8 – Visa tidigare beslut för samma bilmodell.
 
 # 
 
-# \## Klickbar prototyp
+# ---
+
+# 
+
+# ## Klickbar prototyp
 
 # 
 
@@ -424,7 +424,7 @@
 
 # 
 
-# \### Servicerådgivare
+# ### Servicerådgivare
 
 # 
 
@@ -436,7 +436,7 @@
 
 # 
 
-# \### Handläggare
+# ### Handläggare
 
 # 
 
@@ -448,7 +448,7 @@
 
 # 
 
-# \### Teamledare
+# ### Teamledare
 
 # 
 
@@ -458,17 +458,18 @@
 
 # 
 
-# \## Länkar
+# ## Länkar
 
 # 
 
-# \- \[Wireframes i Figma](https://www.figma.com/design/r36s3gveTC5tU7ZDNFCN0A/Warranty---Goodwill-Management)
+# - [Wireframes i Figma](https://www.figma.com/design/r36s3gveTC5tU7ZDNFCN0A/Warranty---Goodwill-Management)
 
-# \- \[Klickbar prototyp](https://www.figma.com/proto/r36s3gveTC5tU7ZDNFCN0A/Warranty---Goodwill-Management?node-id=2-6\&t=UGBQ76EQxNgV9XrM-0\&scaling=min-zoom\&content-scaling=fixed\&page-id=0%3A1\&starting-point-node-id=2%3A6)
+# - [Klickbar prototyp](https://www.figma.com/proto/r36s3gveTC5tU7ZDNFCN0A/Warranty---Goodwill-Management?node-id=2-6\&t=UGBQ76EQxNgV9XrM-0\&scaling=min-zoom\&content-scaling=fixed\&page-id=0%3A1\&starting-point-node-id=2%3A6)
 
-# \- \[Use cases](../03-use-cases.md)
+# - [Use cases](../03-use-cases.md)
 
-# \- \[User stories](../04-user-stories.md)
+# - [User stories](../04-user-stories.md)
 
-# \- \[Teknisk plan](../06-teknisk-plan.md)
+# - [Teknisk plan](../06-teknisk-plan.md)
+
 
