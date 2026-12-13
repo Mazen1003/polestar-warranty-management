@@ -24,3 +24,27 @@ på GitHub.
 
 
 
+\## Eget arbete och ändringar
+
+
+
+\- Genomfört kunddialogen och gått igenom kundens svar.
+
+\- Granskat och anpassat dokumentationen efter kundens krav.
+
+\- Konfigurerat GitHub Project med epics, issues, prioriteringar och projektfält.
+
+\- Kopplat user stories till respektive epic.
+
+\- Skapat navigering mellan vyerna i Figma-prototypen.
+
+\- Korrigerat Markdown-formatering och publicerat dokumentationen på GitHub.
+
+\- Arbetat med kompletteringarna utifrån lärarens feedback med stöd av AI.
+
+
+
+AI har använts som stöd vid framtagning av dokumentation,
+
+teknisk planering, wireframes och PowerShell-script.
+
