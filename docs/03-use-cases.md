@@ -29,6 +29,7 @@ flowchart LR
     H --- UC04
     H --- UC05
     H --- UC07
+    H --- UC08
 
     T --- UC01
     T --- UC03
@@ -218,24 +219,33 @@ Handläggare.
 - Vid goodwill använder handläggaren riktlinjen
   att bilen är yngre än fem år och har gått
   under 100 000 km.
+- Bilens ålder beräknas utifrån datumet för
+  första registrering.
 - Handläggaren granskar tidigare beslut för
   samma bilmodell.
-- Belopp över 20 000 kr kräver teamledarens
-  godkännande. Ärendet får status Väntar
-  på teamledare.
+- Föreslaget godkänt belopp över 20 000 kr kräver
+  teamledarens godkännande. Ärendet får status
+  Väntar på teamledare.
+- Ett föreslaget godkänt belopp på exakt
+  20 000 kr kräver inte teamledarens godkännande.
 - Handläggaren kan återöppna ett beslutat ärende
   för en ny bedömning. Tidigare beslut och
   historik bevaras.
 - Systemet registrerar vem som återöppnade
   ärendet och när.
 
+**Förtydligande:** Att beloppsgränsen gäller det
+föreslagna godkända beloppet är en föreslagen
+tolkning som behöver bekräftas av kunden.
+
 ### Felflöden
 
 - Handläggaren försöker spara ett beslut
   utan motivering.
 - En servicerådgivare försöker fatta ett beslut.
-- Handläggaren försöker godkänna ett belopp
-  över 20 000 kr utan teamledarens godkännande.
+- Handläggaren försöker slutföra ett beslut med
+  ett föreslaget godkänt belopp över 20 000 kr
+  utan teamledarens godkännande.
 
 ---
 
@@ -262,11 +272,21 @@ Teamledare.
 ### Alternativa flöden
 
 - Teamledaren avslår beloppet.
+- Avslaget registreras i historiken.
+- Ärendet återgår till handläggaren för en ny
+  bedömning med status Inskickat.
+- Handläggarens tidigare beslut och motivering
+  bevaras.
+
+**Förtydligande:** Hanteringen där ärendet återgår
+till handläggaren vid teamledarens avslag är en
+föreslagen verksamhetsregel som behöver bekräftas
+av kunden.
 
 ### Felflöden
 
 - En obehörig användare försöker godkänna
-  beloppet.
+  eller avslå beloppet.
 - Teamledaren försöker ändra handläggarens
   motivering.
 
@@ -287,7 +307,8 @@ Servicerådgivare, handläggare och teamledare.
 
 1. Användaren öppnar ärendelistan.
 2. Användaren väljer ett ärende.
-3. Systemet visar aktuell status och historik.
+3. Systemet visar aktuell status och historik
+   enligt användarens behörighet.
 4. Användaren kan läsa beslutet och motiveringen
    när ärendet har beslutats.
 
@@ -325,34 +346,51 @@ Servicerådgivare, handläggare och teamledare.
 
 ### Aktör
 
-Teamledare.
+Handläggare och teamledare.
 
 ### Förvillkor
 
-- Användaren är inloggad som teamledare.
+- Användaren är inloggad som handläggare
+  eller teamledare.
 
 ### Huvudflöde
 
-1. Teamledaren öppnar statistikvyn.
-2. Systemet beräknar beslutstiden från
-   inskickning till beslut.
-3. Tiden som ärendet väntat hos verkstaden
+1. Användaren öppnar statistikvyn.
+2. Systemet kontrollerar användarens behörighet.
+3. Systemet beräknar beslutstiden från
+   inskickning till slutgiltigt beslut.
+4. Tiden som ärendet väntat hos verkstaden
    räknas bort.
-4. Systemet visar beslutstiden i förhållande
+5. Systemet visar beslutstiden i förhållande
    till målet på två arbetsdagar.
+6. Systemet visar statistik enligt
+   användarens behörighet.
 
 ### Alternativa flöden
 
-- Teamledaren visar antal ärenden per verkstad.
-- Teamledaren granskar återkommande fel
+- Användaren visar antal ärenden per verkstad.
+- Användaren granskar återkommande fel
   per bilmodell.
+- Användaren visar andel godkända ärenden.
+- Användaren visar statistik uppdelad på
+  garanti och goodwill.
+- Användaren visar andel ärenden beslutade
+  inom två arbetsdagar.
 - Teamledaren visar beslutstid per handläggare.
+- Handläggaren kan visa övergripande statistik,
+  men inte statistik per handläggare.
+- Om inga slutgiltigt beslutade ärenden finns
+  visar systemet att underlag för beräkning saknas.
+
+**Förtydligande:** Handläggarens tillgång till
+övergripande statistik är en föreslagen
+behörighetsfördelning. Den exakta omfattningen
+behöver bekräftas av kunden.
 
 ### Felflöden
 
 - En servicerådgivare försöker komma åt statistik.
-- En handläggare försöker se andra
-  handläggares beslutstider.
+- En handläggare försöker komma åt statistik
+  per handläggare.
 - En obehörig användare försöker komma åt
-  statistik per handläggare.
-```
+  skyddad statistik.
