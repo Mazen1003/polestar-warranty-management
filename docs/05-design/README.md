@@ -1,475 +1,263 @@
-﻿# # Design och klickbar prototyp
+﻿# Design och klickbar prototyp
 
-# 
+## Skisser
 
-# ## Skisser
+Skisserna visar en förenklad struktur av systemets fem huvudvyer.
 
-# 
+De har tagits fram i Excalidraw med stöd av AI utifrån
 
-# Skisserna visar en förenklad struktur av systemets fem huvudvyer.
+den befintliga designen och kundens krav.
 
-# De har tagits fram i Excalidraw med stöd av AI utifrån
+### 01 – Inloggning
 
-# den befintliga designen och kundens krav.
+![Inloggning](sketches/01-inloggning.excalidraw.png)
 
-# 
+### 02 – Ärendelista
 
-# ### 01 – Inloggning
+![Ärendelista](sketches/02-arendelista.excalidraw.png)
 
-# 
+### 03 – Skapa ärende
 
-# ![Inloggning](sketches/01-inloggning.excalidraw.png)
+![Skapa ärende](sketches/03-skapa-arende.excalidraw.png)
 
-# 
+### 04 – Ärendedetaljer
 
-# ### 02 – Ärendelista
+![Ärendedetaljer](sketches/04-arendedetaljer.excalidraw.png)
 
-# 
+### 05 – Statistik
 
-# ![Ärendelista](sketches/02-arendelista.excalidraw.png)
+![Statistik](sketches/05-statistik.excalidraw.png)
 
-# 
+---
 
-# ### 03 – Skapa ärende
+## Wireframes
 
-# 
+Wireframes har skapats i Figma utifrån kundens krav
 
-# ![Skapa ärende](sketches/03-skapa-arende.excalidraw.png)
+och systemets user stories.
 
-# 
+### 01 – Inloggning
 
-# ### 04 – Ärendedetaljer
+![Inloggning](<wireframes/01 – Inloggning.png>)
 
-# 
+### 02A – Ärendelista / Servicerådgivare
 
-# ![Ärendedetaljer](sketches/04-arendedetaljer.excalidraw.png)
+![Ärendelista servicerådgivare](<wireframes/02A – Ärendelista – Servicerådgivare.png>)
 
-# 
+### 02B – Ärendekö / Handläggare
 
-# ### 05 – Statistik
+![Ärendekö handläggare](<wireframes/02B – Ärendekö – Handläggare.png>)
 
-# 
+### 02C – Ärendelista / Teamledare
 
-# ![Statistik](sketches/05-statistik.excalidraw.png)
+![Ärendelista teamledare](<wireframes/02C – Ärendelista – Teamledare.png>)
 
-# 
+### 03 – Skapa ärende
 
-# ---
+![Skapa ärende](<wireframes/03 – Skapa ärende.png>)
 
-# 
+### 03B – Sparat utkast
 
-# ## Wireframes
+![Sparat utkast](<wireframes/03B – Sparat utkast.png>)
 
-# 
+### 04A – Ärendedetaljer / Inskickat
 
-# Wireframes har skapats i Figma utifrån kundens krav
+![Inskickat ärende](<wireframes/04A – Ärendedetaljer – Inskickat.png>)
 
-# och systemets user stories.
+### 04B – Komplettera ärende
 
-# 
+![Komplettera ärende](<wireframes/04B – Komplettera ärende.png>)
 
-# ### 01 – Inloggning
+### 04C – Beslut och historik
 
-# 
+![Beslut och historik](<wireframes/04C – Beslut och historik.png>)
 
-# ![Inloggning](<wireframes/01 – Inloggning.png>)
+### 04D – Fatta beslut / Handläggare
 
-# 
+![Fatta beslut](wireframes/04D-fatta-beslut-handlaggare.png)
 
-# ### 02A – Ärendelista / Servicerådgivare
+### 04E – Stort belopp / Handläggare
 
-# 
+![Stort belopp](wireframes/04E-stort-belopp-handlaggare.png)
 
-# ![Ärendelista servicerådgivare](<wireframes/02A – Ärendelista – Servicerådgivare.png>)
+### 04F – Begär komplettering
 
-# 
+![Begär komplettering](<wireframes/04F – Begär komplettering.png>)
 
-# ### 02B – Ärendekö / Handläggare
+### 04G – Komplettering begärd
 
-# 
+![Komplettering begärd](<wireframes/04G – Komplettering begärd.png>)
 
-# ![Ärendekö handläggare](<wireframes/02B – Ärendekö – Handläggare.png>)
+### 04H – Beslut registrerat
 
-# 
+![Beslut registrerat](<wireframes/04H – Beslut registrerat.png>)
 
-# ### 02C – Ärendelista / Teamledare
+### 04I – Väntar på teamledare
 
-# 
+![Väntar på teamledare](<wireframes/04I – Väntar på teamledare.png>)
 
-# ![Ärendelista teamledare](<wireframes/02C – Ärendelista – Teamledare.png>)
+### 04J – Godkänna stora belopp
 
-# 
+![Godkänna stora belopp](<wireframes/04J – Godkänna stora belopp.png>)
 
-# ### 03 – Skapa ärende
+### 04K – Belopp godkänt
 
-# 
+![Belopp godkänt](<wireframes/04K – Belopp godkänt.png>)
 
-# ![Skapa ärende](<wireframes/03 – Skapa ärende.png>)
+### 04L – Belopp avslaget
 
-# 
+![Belopp avslaget](<wireframes/04L – Belopp avslaget.png>)
 
-# ### 03B – Sparat utkast
+### 05 – Statistik
 
-# 
+![Statistik](<wireframes/05 – Statistik.png>)
 
-# ![Sparat utkast](<wireframes/03B – Sparat utkast.png>)
+### 06 – Notiser
 
-# 
+![Notiser](<wireframes/06 – Notiser.png>)
 
-# ### 04A – Ärendedetaljer / Inskickat
+---
 
-# 
+## Spårbarhet – Vyer och use cases
 
-# ![Inskickat ärende](<wireframes/04A – Ärendedetaljer – Inskickat.png>)
+| Vy | Use case |
+|---|---|
+| 01 – Inloggning | UC-01 |
+| 02A – Ärendelista / Servicerådgivare | UC-07 |
+| 02B – Ärendekö / Handläggare | UC-03, UC-07 |
+| 02C – Ärendelista / Teamledare | UC-03, UC-07 |
+| 03 – Skapa ärende | UC-02 |
+| 03B – Sparat utkast | UC-02 |
+| 04A – Ärendedetaljer / Inskickat | UC-07 |
+| 04B – Komplettera ärende | UC-04 |
+| 04C – Beslut och historik | UC-07 |
+| 04D – Fatta beslut / Handläggare | UC-05 |
+| 04E – Stort belopp / Handläggare | UC-05, UC-06 |
+| 04F – Begär komplettering | UC-04 |
+| 04G – Komplettering begärd | UC-04 |
+| 04H – Beslut registrerat | UC-05 |
+| 04I – Väntar på teamledare | UC-06 |
+| 04J – Godkänna stora belopp | UC-06 |
+| 04K – Belopp godkänt | UC-06 |
+| 04L – Belopp avslaget | UC-06 |
+| 05 – Statistik | UC-08 |
+| 06 – Notiser | UC-07 |
 
-# 
+## Spårbarhet – User stories och vyer
 
-# ### 04B – Komplettera ärende
+### EP-01 – Inloggning och behörighet
 
-# 
+| ID | User story | Vy |
+|---|---|---|
+| US-1.1 | Inloggning | 01 |
+| US-1.2 | Behörighet | 01, 02A, 02B, 02C, 04C, 05 |
 
-# ![Komplettera ärende](<wireframes/04B – Komplettera ärende.png>)
+### EP-02 – Ärendehantering
 
-# 
+| ID | User story | Vy |
+|---|---|---|
+| US-2.1 | Skapa utkast | 03, 03B |
+| US-2.2 | Skicka in ärende | 03, 04A |
+| US-2.3 | Följa ärende och historik | 04A, 04C, 04H, 04K, 04L |
+| US-2.4 | Varning för dubbletter | 03 |
+| US-2.5 | Sökning och filtrering | 02A, 02B, 02C |
+| US-2.6 | Notiser | 06 |
+| US-2.7 | Kommentarer | 04A, 04C, 04D |
+| US-2.8 | Bifoga bilder | 03, 04B |
 
-# ### 04C – Beslut och historik
+### EP-03 – Handläggning, beslut och statistik
 
-# 
+| ID | User story | Vy |
+|---|---|---|
+| US-3.1 | Ärendekö | 02B |
+| US-3.2 | Komplettering | 04B, 04F, 04G |
+| US-3.3 | Fatta beslut | 04D, 04E, 04H |
+| US-3.4 | Godkänna stora belopp | 04E, 04I, 04J, 04K, 04L |
+| US-3.5 | Beslutstid och statistik | 05 |
+| US-3.6 | Återöppna ärende | 04C, 04D |
+| US-3.7 | Omfördela ärende | 02C |
+| US-3.8 | Visa tidigare beslut | 04D |
 
-# ![Beslut och historik](<wireframes/04C – Beslut och historik.png>)
+### Missbruksberättelser
 
-# 
+| ID | Missbruksberättelse | Berörda vyer |
+|---|---|---|
+| MB-1 | Obehörig åtkomst till ärenden | 02A, 04A |
+| MB-2 | Ändra beslut och historik | 04C, 04D, 04J |
+| MB-3 | Obehörig åtkomst till statistik | 05 |
 
-# ### 04D – Fatta beslut / Handläggare
+Missbruksberättelsernas behörighetskontroller implementeras
 
-# 
+i backend. Wireframes visar vilka vyer som berörs.
 
-# ![Fatta beslut](wireframes/04D-fatta-beslut-handlaggare.png)
+### Kompletteringar av designen
 
-# 
+Spårbarhetstabellen visar vilken befintlig vy varje
 
-# ### 04E – Stort belopp / Handläggare
+user story tillhör. Alla funktioner är ännu inte
 
-# 
+visualiserade i prototypen.
 
-# ![Stort belopp](wireframes/04E-stort-belopp-handlaggare.png)
+Följande funktioner och ändringar behöver kontrolleras
 
-# 
+och vid behov kompletteras i wireframes:
 
-# ### 04F – Begär komplettering
+- US-2.7 – Kommentarer och interna anteckningar.
 
-# 
+- US-2.8 – Bifoga bilder.
 
-# ![Begär komplettering](<wireframes/04F – Begär komplettering.png>)
+- US-3.3 – Bilens ålder och goodwillriktlinjen.
 
-# 
+- US-3.4 – Hantering vid teamledarens avslag.
 
-# ### 04G – Komplettering begärd
+- US-3.5 – Andel godkända ärenden, statistik per
 
-# 
+&#x20; ärendetyp och rollbaserad statistik.
 
-# ![Komplettering begärd](<wireframes/04G – Komplettering begärd.png>)
+- US-3.6 – Återöppna ärende.
 
-# 
+- US-3.7 – Omfördela ärende.
 
-# ### 04H – Beslut registrerat
+- US-3.8 – Visa tidigare beslut för samma bilmodell.
 
-# 
+---
 
-# ![Beslut registrerat](<wireframes/04H – Beslut registrerat.png>)
+## Klickbar prototyp
 
-# 
+Prototypen visar huvudflödet för tre användarroller:
 
-# ### 04I – Väntar på teamledare
+### Servicerådgivare
 
-# 
+Inloggning, ärendelista, skapa ärende, spara utkast,
 
-# ![Väntar på teamledare](<wireframes/04I – Väntar på teamledare.png>)
+skicka in ärende, komplettering samt visa beslut
 
-# 
+och historik.
 
-# ### 04J – Godkänna stora belopp
+### Handläggare
 
-# 
+Inloggning, ärendekö, granska ärende, begära
 
-# ![Godkänna stora belopp](<wireframes/04J – Godkänna stora belopp.png>)
+komplettering, fatta beslut och skicka stora
 
-# 
+belopp till teamledaren för godkännande.
 
-# ### 04K – Belopp godkänt
+### Teamledare
 
-# 
+Inloggning, ärendelista, granska stora belopp,
 
-# ![Belopp godkänt](<wireframes/04K – Belopp godkänt.png>)
+godkänna eller avslå belopp samt visa statistik.
 
-# 
+## Länkar
 
-# ### 04L – Belopp avslaget
+- [Wireframes i Figma](https://www.figma.com/design/r36s3gveTC5tU7ZDNFCN0A/Warranty---Goodwill-Management)
 
-# 
+- [Klickbar prototyp](https://www.figma.com/proto/r36s3gveTC5tU7ZDNFCN0A/Warranty---Goodwill-Management?node-id=2-6\&t=UGBQ76EQxNgV9XrM-0\&scaling=min-zoom\&content-scaling=fixed\&page-id=0%3A1\&starting-point-node-id=2%3A6)
 
-# ![Belopp avslaget](<wireframes/04L – Belopp avslaget.png>)
+- [Use cases](../03-use-cases.md)
 
-# 
+- [User stories](../04-user-stories.md)
 
-# ### 05 – Statistik
-
-# 
-
-# ![Statistik](<wireframes/05 – Statistik.png>)
-
-# 
-
-# ### 06 – Notiser
-
-# 
-
-# ![Notiser](<wireframes/06 – Notiser.png>)
-
-# 
-
-# ---
-
-# 
-
-# ## Spårbarhet – Vyer och use cases
-
-# 
-
-# | Vy | Use case |
-
-# |---|---|
-
-# | 01 – Inloggning | UC-01 |
-
-# | 02A – Ärendelista / Servicerådgivare | UC-07 |
-
-# | 02B – Ärendekö / Handläggare | UC-03, UC-07 |
-
-# | 02C – Ärendelista / Teamledare | UC-03, UC-07 |
-
-# | 03 – Skapa ärende | UC-02 |
-
-# | 03B – Sparat utkast | UC-02 |
-
-# | 04A – Ärendedetaljer / Inskickat | UC-07 |
-
-# | 04B – Komplettera ärende | UC-04 |
-
-# | 04C – Beslut och historik | UC-07 |
-
-# | 04D – Fatta beslut / Handläggare | UC-05 |
-
-# | 04E – Stort belopp / Handläggare | UC-05, UC-06 |
-
-# | 04F – Begär komplettering | UC-04 |
-
-# | 04G – Komplettering begärd | UC-04 |
-
-# | 04H – Beslut registrerat | UC-05 |
-
-# | 04I – Väntar på teamledare | UC-06 |
-
-# | 04J – Godkänna stora belopp | UC-06 |
-
-# | 04K – Belopp godkänt | UC-06 |
-
-# | 04L – Belopp avslaget | UC-06 |
-
-# | 05 – Statistik | UC-08 |
-
-# | 06 – Notiser | UC-07 |
-
-# 
-
-# ## Spårbarhet – User stories och vyer
-
-# 
-
-# ### EP-01 – Inloggning och behörighet
-
-# 
-
-# | ID | User story | Vy |
-
-# |---|---|---|
-
-# | US-1.1 | Inloggning | 01 |
-
-# | US-1.2 | Behörighet | 01, 02A, 02B, 02C, 04C, 05 |
-
-# 
-
-# ### EP-02 – Ärendehantering
-
-# 
-
-# | ID | User story | Vy |
-
-# |---|---|---|
-
-# | US-2.1 | Skapa utkast | 03, 03B |
-
-# | US-2.2 | Skicka in ärende | 03, 04A |
-
-# | US-2.3 | Följa ärende och historik | 04A, 04C, 04H, 04K, 04L |
-
-# | US-2.4 | Varning för dubbletter | 03 |
-
-# | US-2.5 | Sökning och filtrering | 02A, 02B, 02C |
-
-# | US-2.6 | Notiser | 06 |
-
-# | US-2.7 | Kommentarer | 04A, 04C, 04D |
-
-# | US-2.8 | Bifoga bilder | 03, 04B |
-
-# 
-
-# ### EP-03 – Handläggning, beslut och statistik
-
-# 
-
-# | ID | User story | Vy |
-
-# |---|---|---|
-
-# | US-3.1 | Ärendekö | 02B |
-
-# | US-3.2 | Komplettering | 04B, 04F, 04G |
-
-# | US-3.3 | Fatta beslut | 04D, 04E, 04H |
-
-# | US-3.4 | Godkänna stora belopp | 04E, 04I, 04J, 04K, 04L |
-
-# | US-3.5 | Beslutstid och statistik | 05 |
-
-# | US-3.6 | Återöppna ärende | 04C, 04D |
-
-# | US-3.7 | Omfördela ärende | 02C |
-
-# | US-3.8 | Visa tidigare beslut | 04D |
-
-# 
-
-# ### Missbruksberättelser
-
-# 
-
-# | ID | Missbruksberättelse | Berörda vyer |
-
-# |---|---|---|
-
-# | MB-1 | Obehörig åtkomst till ärenden | 02A, 04A |
-
-# | MB-2 | Ändra beslut och historik | 04C, 04D, 04J |
-
-# | MB-3 | Obehörig åtkomst till statistik | 05 |
-
-# 
-
-# Missbruksberättelsernas behörighetskontroller implementeras
-
-# i backend. Wireframes visar vilka vyer som berörs.
-
-# 
-
-# ### Kompletteringar av designen
-
-# 
-
-# Spårbarhetstabellen visar vilken befintlig vy varje
-
-# user story tillhör. Alla funktioner är ännu inte
-
-# visualiserade i prototypen.
-
-# 
-
-# Följande funktioner och ändringar behöver kontrolleras
-
-# och vid behov kompletteras i wireframes:
-
-# 
-
-# - US-2.7 – Kommentarer och interna anteckningar.
-
-# - US-2.8 – Bifoga bilder.
-
-# - US-3.3 – Bilens ålder och goodwillriktlinjen.
-
-# - US-3.4 – Hantering vid teamledarens avslag.
-
-# - US-3.5 – Andel godkända ärenden, statistik per
-
-# &#x20; ärendetyp och rollbaserad statistik.
-
-# - US-3.6 – Återöppna ärende.
-
-# - US-3.7 – Omfördela ärende.
-
-# - US-3.8 – Visa tidigare beslut för samma bilmodell.
-
-# 
-
-# ---
-
-# 
-
-# ## Klickbar prototyp
-
-# 
-
-# Prototypen visar huvudflödet för tre användarroller:
-
-# 
-
-# ### Servicerådgivare
-
-# 
-
-# Inloggning, ärendelista, skapa ärende, spara utkast,
-
-# skicka in ärende, komplettering samt visa beslut
-
-# och historik.
-
-# 
-
-# ### Handläggare
-
-# 
-
-# Inloggning, ärendekö, granska ärende, begära
-
-# komplettering, fatta beslut och skicka stora
-
-# belopp till teamledaren för godkännande.
-
-# 
-
-# ### Teamledare
-
-# 
-
-# Inloggning, ärendelista, granska stora belopp,
-
-# godkänna eller avslå belopp samt visa statistik.
-
-# 
-
-# ## Länkar
-
-# 
-
-# - [Wireframes i Figma](https://www.figma.com/design/r36s3gveTC5tU7ZDNFCN0A/Warranty---Goodwill-Management)
-
-# - [Klickbar prototyp](https://www.figma.com/proto/r36s3gveTC5tU7ZDNFCN0A/Warranty---Goodwill-Management?node-id=2-6\&t=UGBQ76EQxNgV9XrM-0\&scaling=min-zoom\&content-scaling=fixed\&page-id=0%3A1\&starting-point-node-id=2%3A6)
-
-# - [Use cases](../03-use-cases.md)
-
-# - [User stories](../04-user-stories.md)
-
-# - [Teknisk plan](../06-teknisk-plan.md)
+- [Teknisk plan](../06-teknisk-plan.md)
 
 
