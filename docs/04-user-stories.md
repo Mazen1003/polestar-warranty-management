@@ -245,7 +245,42 @@ Som användare vill jag få notiser i systemet så att jag får information om u
 - [ ] Givet att användaren har fått notiser, när notislistan öppnas, så visas användarens notiser.
 
 
+### US-2.7 – Kommentarer
 
+**Roll:** Servicerådgivare och handläggare
+**Prioritet:** Should
+**Size:** M
+**Use case:** [UC-07](03-use-cases.md#uc-07--följa-ärende-och-historik)
+
+Som användare vill jag kunna kommentera ett ärende
+så att information kan utbytas mellan verkstaden
+och handläggaren.
+
+#### Acceptanskriterier
+
+- [ ] Givet att användaren har behörighet till ärendet,
+  när en kommentar skickas, så sparas kommentaren.
+- [ ] Givet att handläggaren skriver en intern anteckning,
+  när servicerådgivaren öppnar ärendet,
+  så visas inte anteckningen.
+
+### US-2.8 – Bifoga bilder
+
+**Roll:** Servicerådgivare
+**Prioritet:** Could
+**Size:** M
+**Use case:** [UC-02](03-use-cases.md#uc-02--skapa-och-skicka-in-ärende)
+
+Som servicerådgivare vill jag kunna bifoga bilder
+för att dokumentera felet.
+
+#### Acceptanskriterier
+
+- [ ] Givet att ett ärende skapas, när en bild bifogas,
+  så kopplas bilden till ärendet.
+- [ ] Givet att inga bilder har bifogats, när all
+  obligatorisk information är ifylld, så kan
+  ärendet skickas in.
 ---
 
 
@@ -403,7 +438,61 @@ Som teamledare vill jag kunna se beslutstider så att jag kan följa upp verksam
 - [ ] Givet att teamledaren öppnar statistiken, när beslutstid per handläggare efterfrågas, så visas informationen.
 
 
+### US-3.6 – Återöppna ärende
 
+**Roll:** Handläggare
+**Prioritet:** Should
+**Size:** M
+**Use case:** [UC-05](03-use-cases.md#uc-05--fatta-beslut)
+
+Som handläggare vill jag kunna återöppna ett beslutat
+ärende för att göra en ny bedömning.
+
+#### Acceptanskriterier
+
+- [ ] Givet att ett ärende är beslutat, när handläggaren
+  återöppnar ärendet, så kan det handläggas igen.
+- [ ] Givet att ett ärende återöppnas, när historiken
+  visas, så finns tidigare beslut kvar.
+- [ ] Givet att ärendet återöppnas, när ändringen sparas,
+  så registreras vem som gjorde ändringen och när.
+
+### US-3.7 – Omfördela ärende
+
+**Roll:** Teamledare
+**Prioritet:** Should
+**Size:** S
+**Use case:** [UC-03](03-use-cases.md#uc-03--hantera-ärendekö)
+
+Som teamledare vill jag kunna omfördela ärenden
+mellan handläggare.
+
+#### Acceptanskriterier
+
+- [ ] Givet att ett ärende har en handläggare,
+  när teamledaren väljer en annan handläggare,
+  så uppdateras ärendets tilldelning.
+- [ ] Givet att ärendet omfördelas, när ändringen sparas,
+  så registreras ändringen i historiken.
+
+### US-3.8 – Visa tidigare beslut
+
+**Roll:** Handläggare
+**Prioritet:** Should
+**Size:** M
+**Use case:** [UC-05](03-use-cases.md#uc-05--fatta-beslut)
+
+Som handläggare vill jag kunna se tidigare beslut
+för samma bilmodell så att bedömningarna blir enhetliga.
+
+#### Acceptanskriterier
+
+- [ ] Givet att tidigare beslut finns för samma bilmodell,
+  när handläggaren granskar ärendet,
+  så kan tidigare beslut visas.
+- [ ] Givet att inga tidigare beslut finns för bilmodellen,
+  när handläggaren söker efter beslut,
+  så visas inga matchande beslut.
 ---
 
 
