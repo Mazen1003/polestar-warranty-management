@@ -230,7 +230,7 @@ otydlig ärendestatus och bristande uppföljning.
 
 
 
-\- \[Om Polestar](https://www.polestar.com/global/about/)
+- [Om Polestar](https://www.polestar.com/global/about/)
 
 &#x20; Information om företagets bakgrund, verksamhet
 
@@ -238,25 +238,26 @@ otydlig ärendestatus och bristande uppföljning.
 
 
 
-\- \[Polestars garantier](https://www.polestar.com/se/owning-a-polestar/car-warranty/)
+- [Polestars garantier](https://www.polestar.com/se/owning-a-polestar/car-warranty/)
 
 &#x20; Information om företagets garantier.
 
 
 
-\- \[Service och reparationer](https://www.polestar.com/se/support/faq/service-and-repair/)
+- [Service och reparationer](https://www.polestar.com/se/support/faq/service-and-repair/)
 
 &#x20; Information om service, underhåll och reparationer.
 
 
 
-\- \[Polestar Support](https://www.polestar.com/se/support/)
+- [Polestar Support](https://www.polestar.com/se/support/)
 
 &#x20; Information om kundsupport och eftermarknad.
 
 
 
-\- Uppgiftsbeskrivningen och kundens svar,
+- Uppgiftsbeskrivningen och kundens svar,
 
-&#x20; dokumenterade i \[Kundfrågor](02-kundfragor.md).
+&#x20; dokumenterade i [Kundfrågor](02-kundfragor.md).
+
 
