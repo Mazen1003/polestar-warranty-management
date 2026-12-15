@@ -1,0 +1,17 @@
+# .NET
+bin/
+obj/
+.vs/
+TestResults/
+*.user
+# Node
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+# Secrets
+.env
+.env.*
+!.env.example
+secrets.json
+appsettings.Local.json
