@@ -1,3 +1,4 @@
+using Xunit;
 using Polestar.Domain.Enums;
 
 namespace Polestar.UnitTests;
