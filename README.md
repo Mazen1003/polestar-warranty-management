@@ -120,7 +120,7 @@ npm install
 npm run dev
 ```
 
-Klienten startar på http://localhost:5173. API-adressen kan ändras med `VITE_API_URL` i den lokala `.env*-filen. Lägg inte upp den filen med hemligheter i Git.
+Klienten startar på http://localhost:5173. API-adressen kan ändras med `VITE_API_URL` i den lokala `.env`-filen. Lägg inte upp den filen med hemligheter i Git.
 
 ### Kör tester
 
