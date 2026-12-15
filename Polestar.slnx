@@ -1,0 +1,8 @@
+<Solution>
+  <Project Path="src/Polestar.Domain/Polestar.Domain.csproj" />
+  <Project Path="src/Polestar.Application/Polestar.Application.csproj" />
+  <Project Path="src/Polestar.Infrastructure/Polestar.Infrastructure.csproj" />
+  <Project Path="src/Polestar.Api/Polestar.Api.csproj" />
+  <Project Path="tests/Polestar.UnitTests/Polestar.UnitTests.csproj" />
+  <Project Path="tests/Polestar.IntegrationTests/Polestar.IntegrationTests.csproj" />
+</Solution>
