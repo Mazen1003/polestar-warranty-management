@@ -45,13 +45,13 @@ erDiagram
         int WorkshopId FK
         int CreatedById FK
         int AssignedHandlerId FK "Nullable"
-        string VIN
-        string VehicleModel
-        datetime FirstRegistrationDate
-        int Mileage
-        string FaultDescription
-        decimal EstimatedCost
-        string RequestedType
+        string VIN "Nullable"
+        string VehicleModel "Nullable"
+        datetime FirstRegistrationDate "Nullable"
+        int Mileage "Nullable"
+        string FaultDescription "Nullable"
+        decimal EstimatedCost "Nullable"
+        string RequestedType "Nullable"
         string Status
         bool VehicleAtWorkshop
         datetime CreatedAt
@@ -109,6 +109,14 @@ erDiagram
         datetime CreatedAt
     }
 ```
+
+### Utkast och inskickning
+
+- Ett utkast får sparas med ofullständiga uppgifter.
+  Därför är ärendets uppgifter nullbara i databasen.
+- Vid inskickning krävs chassinummer, mätarställning,
+  felbeskrivning, uppskattad kostnad och ärendetyp.
+- Endast utkast kan redigeras och skickas in.
 
 ### Beslutsregler
 

@@ -26,6 +26,29 @@ th, td { padding: 18px 14px; text-align: left; white-space: nowrap; }
 th { font-size: .9rem; }
 tbody tr { border-top: 1px solid #ddd; }
 
+.heading { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-bottom: 16px; }
+.heading h1 { margin: 0; }
+.actions { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 24px; }
+.link { min-height: 0; padding: 4px 0; background: none; color: inherit; text-decoration: underline; }
+.link:hover { background: none; text-decoration-thickness: 2px; }
+
+.form-card, .details { padding: 24px; }
+.form-card .actions { margin-top: 0; }
+.fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 16px 24px; }
+.field label { display: block; margin-bottom: 8px; font-size: .9rem; font-weight: 700; }
+.field input, .field select, .field textarea { width: 100%; min-height: 48px; padding: 10px 14px; border: 1px solid #8a8a8a; border-radius: 4px; background: #fff; color: inherit; font: inherit; }
+.field [aria-invalid="true"] { border-color: #a11212; }
+.field .error { margin: 6px 0 0; font-size: .9rem; }
+.checkbox { display: flex; align-items: center; gap: 8px; margin: 20px 0; }
+.checkbox input { width: 18px; height: 18px; }
+
+.details { margin-bottom: 24px; }
+.details h2 { margin: 0 0 16px; }
+.details dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 16px 24px; margin: 0; }
+.details dt { font-size: .9rem; font-weight: 700; }
+.details dd { margin: 4px 0 0; overflow-wrap: anywhere; white-space: pre-wrap; }
+.details .wide { grid-column: 1 / -1; }
+
 @media (max-width: 600px) {
   .topbar { padding: 16px 24px; }
   .login-card { padding: 24px; }

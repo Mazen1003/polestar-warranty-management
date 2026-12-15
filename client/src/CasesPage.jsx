@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { getCases } from "./api.js";
+import { formatCost, formatId, isAdvisor } from "./format.js";
 
 const headings = {
   Servicerådgivare: "Verkstadens ärenden",
@@ -7,10 +8,7 @@ const headings = {
   Teamledare: "Samtliga ärenden",
 };
 
-const formatId = (id) => `Ä-${String(id).padStart(3, "0")}`;
-const formatCost = (cost) => `${cost.toLocaleString("sv-SE")} kr`;
-
-export default function CasesPage({ token, user, onUnauthorized }) {
+export default function CasesPage({ token, user, onUnauthorized, onCreate, onOpen }) {
   const [cases, setCases] = useState(null);
   const [failed, setFailed] = useState(false);
 
@@ -28,7 +26,10 @@ export default function CasesPage({ token, user, onUnauthorized }) {
 
   return (
     <main className="page">
-      <h1>{headings[user.role]}</h1>
+      <div className="heading">
+        <h1>{headings[user.role]}</h1>
+        {isAdvisor(user) && <button type="button" onClick={onCreate}>Skapa ärende</button>}
+      </div>
       {user.workshopName && <p className="muted">{user.workshopName}</p>}
       {failed && <p className="error" role="alert">Ärendena kunde inte hämtas. Ladda om sidan och försök igen.</p>}
       {!failed && !cases && <p role="status">Hämtar ärenden…</p>}
@@ -42,9 +43,9 @@ export default function CasesPage({ token, user, onUnauthorized }) {
             <tbody>
               {cases.map((c) => (
                 <tr key={c.id}>
-                  <td>{formatId(c.id)}</td>
-                  <td>{c.vin}</td>
-                  <td>{c.requestedType}</td>
+                  <td><button type="button" className="link" onClick={() => onOpen(c.id)}>{formatId(c.id)}</button></td>
+                  <td>{c.vin ?? "–"}</td>
+                  <td>{c.requestedType ?? "–"}</td>
                   <td>{c.status}</td>
                   <td>{formatCost(c.estimatedCost)}</td>
                   <td>{c.vehicleAtWorkshop ? "Bil kvar" : "Normal"}</td>

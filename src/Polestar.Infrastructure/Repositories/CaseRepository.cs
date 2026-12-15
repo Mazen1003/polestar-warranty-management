@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using Polestar.Application.Auth;
 using Polestar.Application.Cases;
+using Polestar.Domain.Entities;
 using Polestar.Infrastructure.Persistence;
 
 namespace Polestar.Infrastructure.Repositories;
@@ -24,4 +25,13 @@ public sealed class CaseRepository(PolestarDbContext db) : ICaseRepository
                 c.EstimatedCost, c.RequestedType, c.Status, c.VehicleAtWorkshop, c.Workshop.Name,
                 c.CreatedAt, c.SubmittedAt))
             .FirstOrDefaultAsync(cancellationToken);
+
+    public Task<WarrantyCase?> FindForUpdateAsync(int id, CurrentUser user, CancellationToken cancellationToken) =>
+        db.WarrantyCases
+            .Where(CaseAccess.VisibleTo(user))
+            .FirstOrDefaultAsync(c => c.Id == id, cancellationToken);
+
+    public void Add(WarrantyCase warrantyCase) => db.WarrantyCases.Add(warrantyCase);
+
+    public Task SaveChangesAsync(CancellationToken cancellationToken) => db.SaveChangesAsync(cancellationToken);
 }

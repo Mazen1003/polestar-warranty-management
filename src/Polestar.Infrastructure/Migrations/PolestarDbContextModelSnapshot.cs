@@ -97,22 +97,20 @@ namespace Polestar.Infrastructure.Migrations
                     b.Property<int>("CreatedById")
                         .HasColumnType("int");
 
-                    b.Property<decimal>("EstimatedCost")
+                    b.Property<decimal?>("EstimatedCost")
                         .HasPrecision(18, 2)
                         .HasColumnType("decimal(18,2)");
 
                     b.Property<string>("FaultDescription")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<DateTime>("FirstRegistrationDate")
+                    b.Property<DateTime?>("FirstRegistrationDate")
                         .HasColumnType("datetime2");
 
-                    b.Property<int>("Mileage")
+                    b.Property<int?>("Mileage")
                         .HasColumnType("int");
 
                     b.Property<string>("RequestedType")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("Status")
@@ -123,14 +121,12 @@ namespace Polestar.Infrastructure.Migrations
                         .HasColumnType("datetime2");
 
                     b.Property<string>("VIN")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<bool>("VehicleAtWorkshop")
                         .HasColumnType("bit");
 
                     b.Property<string>("VehicleModel")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<int>("WorkshopId")
