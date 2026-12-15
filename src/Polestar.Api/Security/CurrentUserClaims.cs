@@ -6,7 +6,7 @@ namespace Polestar.Api.Security;
 /// <summary>Översätter mellan den inloggade användaren och uppgifterna i inloggningsbeviset.</summary>
 public static class CurrentUserClaims
 {
-    private const string WorkshopId = "workshop_id";
+    public const string WorkshopId = "workshop_id";
     private const string WorkshopName = "workshop_name";
 
     public static ClaimsPrincipal ToPrincipal(this CurrentUser user, string scheme)

@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { getCurrentUser } from "./api.js";
-import CasesPage from "./CasesPage.jsx";
+import CaseViews from "./CaseViews.jsx";
 import LoginPage from "./LoginPage.jsx";
 
 const storageKey = "accessToken";
@@ -48,7 +48,7 @@ export default function App() {
       </header>
       {!token && <LoginPage message={message} onLogin={handleLogin} />}
       {token && !user && <main className="page"><p role="status">Laddar…</p></main>}
-      {token && user && <CasesPage token={token} user={user} onUnauthorized={handleUnauthorized} />}
+      {token && user && <CaseViews token={token} user={user} onUnauthorized={handleUnauthorized} />}
     </>
   );
 }

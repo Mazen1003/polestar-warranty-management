@@ -2,7 +2,10 @@ using Microsoft.AspNetCore.Authentication.BearerToken;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.EntityFrameworkCore;
 using Polestar.Api.Endpoints;
+using Polestar.Api.Security;
 using Polestar.Application.Auth;
+using Polestar.Application.Cases;
+using Polestar.Domain.Enums;
 using Polestar.Infrastructure;
 using Polestar.Infrastructure.Persistence;
 
@@ -15,9 +18,13 @@ builder.Services.AddAuthentication(BearerTokenDefaults.AuthenticationScheme)
     .AddBearerToken(options => options.BearerTokenExpiration = TimeSpan.FromHours(8));
 // Alla endpoints kräver inloggning om de inte uttryckligen är öppna.
 builder.Services.AddAuthorizationBuilder()
-    .SetFallbackPolicy(new AuthorizationPolicyBuilder().RequireAuthenticatedUser().Build());
+    .SetFallbackPolicy(new AuthorizationPolicyBuilder().RequireAuthenticatedUser().Build())
+    .AddPolicy(CaseEndpoints.WorkshopPolicy, policy => policy
+        .RequireRole(RoleNames.Serviceradgivare)
+        .RequireClaim(CurrentUserClaims.WorkshopId));
 
 builder.Services.AddScoped<AuthService>();
+builder.Services.AddScoped<CaseService>();
 builder.Services.AddInfrastructure();
 // Integrationstesterna (miljön Testing) registrerar en egen databas i minnet.
 if (!builder.Environment.IsEnvironment("Testing"))
