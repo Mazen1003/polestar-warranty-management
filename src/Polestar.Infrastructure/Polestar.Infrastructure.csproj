@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk"><ItemGroup>
+<ProjectReference Include="../Polestar.Domain/Polestar.Domain.csproj" />
+<ProjectReference Include="../Polestar.Application/Polestar.Application.csproj" />
+<PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" />
+<PackageReference Include="Microsoft.Extensions.Identity.Core" />
+</ItemGroup></Project>
