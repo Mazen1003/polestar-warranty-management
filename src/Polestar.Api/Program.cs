@@ -8,4 +8,4 @@ app.UseCors("Frontend");
 if (app.Environment.IsDevelopment()) app.MapOpenApi();
 app.MapGet("/api/health", () => Results.Ok(new { status = "ok", service = "Polestar.Api" })).WithName("HealthCheck");
 app.Run();
-public partial class Program;
+public partial class Program { }
