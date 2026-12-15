@@ -96,13 +96,32 @@ Därtill finns separata projekt för enhets- och integrationstester samt React-k
 
 - .NET 10 SDK
 - Node.js 22 eller senare
-- SQL Server eller SQL Server LocalDB (när databasanslutningen aktiveras)
+- SQL Server LocalDB (ingår i Visual Studio) eller SQL Server
+
+### Förbered testkontona (en gång)
+
+Välj ett eget lösenord för de fiktiva testkontona. Det sparas utanför repot:
+
+```powershell
+dotnet user-secrets set "Seed:Password" "<valfritt lösenord>" --project src/Polestar.Api
+```
+
+Vid första starten i Development-miljö skapas databasen med fiktiva ärenden och dessa konton:
+
+| E-postadress | Roll | Verkstad |
+|---|---|---|
+| radgivare.a@example.com | Servicerådgivare | Verkstad A |
+| radgivare.b@example.com | Servicerådgivare | Verkstad B |
+| handlaggare@example.com | Handläggare | – |
+| teamledare@example.com | Teamledare | – |
+
+Anslutningssträngen finns i `src/Polestar.Api/appsettings.Development.json`.
 
 ### Starta API:t
 
 ```powershell
 dotnet restore Polestar.slnx
-dotnet run --project src/Polestar.Api --urls http://localhost:5000
+dotnet run --project src/Polestar.Api
 ```
 
 Hälsokontroll: http://localhost:5000/api/health
@@ -130,4 +149,4 @@ dotnet test Polestar.slnx
 
 GitHub Actions bygger och testar backend samt bygger React-klienten vid push och pull request mot `main`.
 
-**Nuvarande omfattning:** detta är projektets grundstruktur och en första API-hälsokontroll. Inloggning, ärendehantering, databas-migreringar, testkonton och fullständiga tester implementeras i kommande steg.
+**Nuvarande omfattning:** inloggning (US-1.1) samt ärendelista och ärendedetaljer begränsade efter roll och verkstad (US-1.2). Interna anteckningar tillkommer med kommentarerna (US-2.7). Övriga funktioner implementeras i kommande steg.

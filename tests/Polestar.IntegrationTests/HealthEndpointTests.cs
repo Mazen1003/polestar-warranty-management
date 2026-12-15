@@ -1,10 +1,9 @@
-using Xunit;
 using System.Net;
-using Microsoft.AspNetCore.Mvc.Testing;
+using Xunit;
 
 namespace Polestar.IntegrationTests;
 
-public sealed class HealthEndpointTests(WebApplicationFactory<Program> factory) : IClassFixture<WebApplicationFactory<Program>>
+public sealed class HealthEndpointTests(PolestarApiFactory factory) : IClassFixture<PolestarApiFactory>
 {
     [Fact]
     public async Task GetHealth_ReturnsOk()
