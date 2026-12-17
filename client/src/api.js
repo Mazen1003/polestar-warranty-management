@@ -46,3 +46,5 @@ export const decideCase = (token, id, input) => request(`/api/cases/${id}/decisi
 export const approveAmount = (token, id) => request(`/api/cases/${id}/approve`, { token, method: "POST" });
 export const rejectAmount = (token, id) => request(`/api/cases/${id}/reject`, { token, method: "POST" });
 export const getStatistics = (token, name) => request(`/api/statistics/${name}`, { token });
+export const getComments = (token, id) => request(`/api/cases/${id}/comments`, { token });
+export const addComment = (token, id, input) => request(`/api/cases/${id}/comments`, { token, ...sendJson("POST", input) });

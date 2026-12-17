@@ -2,10 +2,11 @@ import { useEffect, useState } from "react";
 import {
   approveAmount, complementCase, decideCase, getCase, getCaseHistory, rejectAmount, requestInformation, submitCase, takeCase,
 } from "./api.js";
+import CommentSection from "./CommentSection.jsx";
 import DecisionForm from "./DecisionForm.jsx";
 import DecisionList from "./DecisionList.jsx";
 import {
-  awaitingApprovalStatus, draftStatus, formatCost, formatDateTime, formatId, formatMileage, isAdvisor, isHandler, isTeamLeader,
+  awaitingApprovalStatus, draftStatus, formatAuthor, formatCost, formatDateTime, formatId, formatMileage, isAdvisor, isHandler, isTeamLeader,
   needsInformationStatus, submittedStatus,
 } from "./format.js";
 import MessageForm from "./MessageForm.jsx";
@@ -120,11 +121,12 @@ export default function CaseDetailsPage({ token, user, id, justSaved, onEdit, on
           {history.length === 0 && <p className="muted">Inga händelser är registrerade.</p>}
           <ol className="history">
             {history.map((h, index) => (
-              <li key={index}>{h.description} • {h.userName ? `${h.userName} (${h.userRole})` : h.userRole} • {formatDateTime(h.createdAt)}</li>
+              <li key={index}>{h.description} • {formatAuthor(h)} • {formatDateTime(h.createdAt)}</li>
             ))}
           </ol>
         </section>
       )}
+      {details && <CommentSection token={token} user={user} id={id} onUnauthorized={onUnauthorized} />}
       <div className="actions">
         {isDraft && isAdvisor(user) && (
           <>

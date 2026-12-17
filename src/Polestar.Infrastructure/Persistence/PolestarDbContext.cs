@@ -11,6 +11,7 @@ public sealed class PolestarDbContext(DbContextOptions<PolestarDbContext> option
     public DbSet<WarrantyCase> WarrantyCases => Set<WarrantyCase>();
     public DbSet<Decision> Decisions => Set<Decision>();
     public DbSet<CaseHistory> CaseHistory => Set<CaseHistory>();
+    public DbSet<CaseComment> CaseComments => Set<CaseComment>();
 
     protected override void ConfigureConventions(ModelConfigurationBuilder configurationBuilder) =>
         configurationBuilder.Properties<DateTime>().HaveConversion<UtcDateTimeConverter>();
@@ -34,6 +35,9 @@ public sealed class PolestarDbContext(DbContextOptions<PolestarDbContext> option
         modelBuilder.Entity<Decision>().HasOne(x => x.WarrantyCase).WithMany(x => x.Decisions).HasForeignKey(x => x.WarrantyCaseId).OnDelete(DeleteBehavior.Restrict);
         modelBuilder.Entity<Decision>().HasOne(x => x.DecidedBy).WithMany().HasForeignKey(x => x.DecidedById).OnDelete(DeleteBehavior.Restrict);
         modelBuilder.Entity<Decision>().HasOne(x => x.ApprovedBy).WithMany().HasForeignKey(x => x.ApprovedById).OnDelete(DeleteBehavior.Restrict);
+
+        modelBuilder.Entity<CaseComment>().HasOne(x => x.WarrantyCase).WithMany().HasForeignKey(x => x.WarrantyCaseId).OnDelete(DeleteBehavior.Restrict);
+        modelBuilder.Entity<CaseComment>().HasOne(x => x.User).WithMany().HasForeignKey(x => x.UserId).OnDelete(DeleteBehavior.Restrict);
 
         modelBuilder.Entity<CaseHistory>().HasOne(x => x.WarrantyCase).WithMany(x => x.History).HasForeignKey(x => x.WarrantyCaseId).OnDelete(DeleteBehavior.Restrict);
         modelBuilder.Entity<CaseHistory>().HasOne(x => x.User).WithMany().HasForeignKey(x => x.UserId).OnDelete(DeleteBehavior.Restrict);

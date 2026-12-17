@@ -38,6 +38,7 @@ if (app.Environment.IsDevelopment()) app.MapOpenApi().AllowAnonymous();
 app.MapGet("/api/health", () => Results.Ok(new { status = "ok", service = "Polestar.Api" })).WithName("HealthCheck").AllowAnonymous();
 app.MapAuthEndpoints();
 app.MapCaseEndpoints();
+app.MapCommentEndpoints();
 app.MapStatisticsEndpoints();
 
 if (app.Configuration.GetValue<bool>("Database:InitializeOnStartup"))
