@@ -13,9 +13,6 @@ public sealed class PolestarDbContext(DbContextOptions<PolestarDbContext> option
     public DbSet<CaseHistory> CaseHistory => Set<CaseHistory>();
     public DbSet<CaseComment> CaseComments => Set<CaseComment>();
 
-    protected override void ConfigureConventions(ModelConfigurationBuilder configurationBuilder) =>
-        configurationBuilder.Properties<DateTime>().HaveConversion<UtcDateTimeConverter>();
-
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder.Entity<Role>().HasIndex(x => x.Name).IsUnique();
