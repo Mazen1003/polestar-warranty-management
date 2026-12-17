@@ -355,6 +355,12 @@ omfattningen behöver bekräftas av kunden.
 
 ### Beräkning av statistik
 
+- Ett dygn måndag–fredag räknas som en arbetsdag.
+  Lördagar och söndagar räknas inte. Helgdagar som
+  infaller på en vardag räknas som arbetsdagar.
+- Utkast ingår inte i statistiken.
+- Ärenden räknas som samma fel när bilmodell och
+  felbeskrivning är likadana.
 - Andel godkända ärenden beräknas genom att
   dividera antal slutgiltigt godkända ärenden
   med totalt antal slutgiltigt beslutade ärenden.

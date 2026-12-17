@@ -32,6 +32,12 @@ tbody tr { border-top: 1px solid #ddd; }
 .link { min-height: 0; padding: 4px 0; background: none; color: inherit; text-decoration: underline; }
 .link:hover { background: none; text-decoration-thickness: 2px; }
 
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 16px; margin: 0 0 24px; }
+.tile { padding: 20px 24px; }
+.tile dt { font-size: .9rem; }
+.tile dd { margin: 8px 0 0; font-size: 1.5rem; font-weight: 700; }
+.table-scroll { overflow-x: auto; }
+
 .form-card, .details { padding: 24px; }
 .form-card .actions { margin-top: 0; }
 .fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 16px 24px; }

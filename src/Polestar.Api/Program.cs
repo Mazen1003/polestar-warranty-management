@@ -5,7 +5,6 @@ using Polestar.Api.Endpoints;
 using Polestar.Api.Security;
 using Polestar.Application.Auth;
 using Polestar.Application.Cases;
-using Polestar.Domain.Enums;
 using Polestar.Infrastructure;
 using Polestar.Infrastructure.Persistence;
 
@@ -19,12 +18,7 @@ builder.Services.AddAuthentication(BearerTokenDefaults.AuthenticationScheme)
 // Alla endpoints kräver inloggning om de inte uttryckligen är öppna.
 builder.Services.AddAuthorizationBuilder()
     .SetFallbackPolicy(new AuthorizationPolicyBuilder().RequireAuthenticatedUser().Build())
-    .AddPolicy(CaseEndpoints.WorkshopPolicy, policy => policy
-        .RequireRole(RoleNames.Serviceradgivare)
-        .RequireClaim(CurrentUserClaims.WorkshopId))
-    .AddPolicy(CaseEndpoints.HandlerPolicy, policy => policy.RequireRole(RoleNames.Handlaggare))
-    .AddPolicy(CaseEndpoints.TeamLeaderPolicy, policy => policy.RequireRole(RoleNames.Teamledare))
-    .AddPolicy(CaseEndpoints.QueuePolicy, policy => policy.RequireRole(RoleNames.Handlaggare, RoleNames.Teamledare));
+    .AddPolestarPolicies();
 
 builder.Services.AddScoped<AuthService>();
 builder.Services.AddScoped<CaseService>();
@@ -44,6 +38,7 @@ if (app.Environment.IsDevelopment()) app.MapOpenApi().AllowAnonymous();
 app.MapGet("/api/health", () => Results.Ok(new { status = "ok", service = "Polestar.Api" })).WithName("HealthCheck").AllowAnonymous();
 app.MapAuthEndpoints();
 app.MapCaseEndpoints();
+app.MapStatisticsEndpoints();
 
 if (app.Configuration.GetValue<bool>("Database:InitializeOnStartup"))
 {
