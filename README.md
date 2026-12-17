@@ -26,7 +26,7 @@ inte beställt av Polestar.
 
 Appen körs på Renders gratisnivå och går i viloläge efter 15 minuter utan besök. Det första besöket kan därför ta ungefär en minut.
 
-Alla testkonton är påhittade och har lösenordet `SKRIV_LOSENORDET_HAR`: TestTest123
+Alla testkonton är påhittade och har lösenordet : TestTest123
 
 | E-postadress | Roll | Verkstad |
 |---|---|---|
