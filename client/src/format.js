@@ -5,6 +5,7 @@ export const awaitingApprovalStatus = "Väntar på teamledare";
 export const isAdvisor = (user) => user.role === "Servicerådgivare";
 export const isHandler = (user) => user.role === "Handläggare";
 export const isTeamLeader = (user) => user.role === "Teamledare";
+export const formatAuthor = ({ userName, userRole }) => (userName ? `${userName} (${userRole})` : userRole);
 export const formatId = (id) => `Ä-${String(id).padStart(3, "0")}`;
 export const formatCost = (cost) => (cost == null ? "–" : `${cost.toLocaleString("sv-SE", { minimumFractionDigits: Number.isInteger(cost) ? 0 : 2 })} kr`);
 export const formatMileage = (mileage) => (mileage == null ? "–" : `${mileage.toLocaleString("sv-SE")} km`);

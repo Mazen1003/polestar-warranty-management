@@ -22,6 +22,39 @@ namespace Polestar.Infrastructure.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
+            modelBuilder.Entity("Polestar.Domain.Entities.CaseComment", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<bool>("IsInternal")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("Message")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("UserId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("WarrantyCaseId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("UserId");
+
+                    b.HasIndex("WarrantyCaseId");
+
+                    b.ToTable("CaseComments");
+                });
+
             modelBuilder.Entity("Polestar.Domain.Entities.CaseHistory", b =>
                 {
                     b.Property<int>("Id")
@@ -252,6 +285,25 @@ namespace Polestar.Infrastructure.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Workshops");
+                });
+
+            modelBuilder.Entity("Polestar.Domain.Entities.CaseComment", b =>
+                {
+                    b.HasOne("Polestar.Domain.Entities.User", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Polestar.Domain.Entities.WarrantyCase", "WarrantyCase")
+                        .WithMany()
+                        .HasForeignKey("WarrantyCaseId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("User");
+
+                    b.Navigation("WarrantyCase");
                 });
 
             modelBuilder.Entity("Polestar.Domain.Entities.CaseHistory", b =>
