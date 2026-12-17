@@ -22,6 +22,44 @@ namespace Polestar.Infrastructure.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
+            modelBuilder.Entity("Polestar.Domain.Entities.CaseHistory", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("NewStatus")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("PreviousStatus")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("UserId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("WarrantyCaseId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("UserId");
+
+                    b.HasIndex("WarrantyCaseId");
+
+                    b.ToTable("CaseHistory");
+                });
+
             modelBuilder.Entity("Polestar.Domain.Entities.Role", b =>
                 {
                     b.Property<int>("Id")
@@ -89,6 +127,7 @@ namespace Polestar.Infrastructure.Migrations
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
                     b.Property<int?>("AssignedHandlerId")
+                        .IsConcurrencyToken()
                         .HasColumnType("int");
 
                     b.Property<DateTime>("CreatedAt")
@@ -114,6 +153,7 @@ namespace Polestar.Infrastructure.Migrations
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("Status")
+                        .IsConcurrencyToken()
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
@@ -158,6 +198,25 @@ namespace Polestar.Infrastructure.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Workshops");
+                });
+
+            modelBuilder.Entity("Polestar.Domain.Entities.CaseHistory", b =>
+                {
+                    b.HasOne("Polestar.Domain.Entities.User", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Polestar.Domain.Entities.WarrantyCase", "WarrantyCase")
+                        .WithMany("History")
+                        .HasForeignKey("WarrantyCaseId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("User");
+
+                    b.Navigation("WarrantyCase");
                 });
 
             modelBuilder.Entity("Polestar.Domain.Entities.User", b =>
@@ -207,6 +266,11 @@ namespace Polestar.Infrastructure.Migrations
             modelBuilder.Entity("Polestar.Domain.Entities.Role", b =>
                 {
                     b.Navigation("Users");
+                });
+
+            modelBuilder.Entity("Polestar.Domain.Entities.WarrantyCase", b =>
+                {
+                    b.Navigation("History");
                 });
 
             modelBuilder.Entity("Polestar.Domain.Entities.Workshop", b =>

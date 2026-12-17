@@ -25,4 +25,7 @@ public static class CaseAccess
                 return c => false;
         }
     }
+
+    /// <summary>Verkstaden ser att ärendet hanteras, men inte vilken handläggare som gör det.</summary>
+    public static bool CanSeeHandlerNames(CurrentUser user) => user.Role is RoleNames.Handlaggare or RoleNames.Teamledare;
 }

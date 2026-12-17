@@ -46,20 +46,31 @@ public static class DbSeeder
     }
 
     private static WarrantyCase CreateCase(
-        User advisor, string vin, string type, string status, decimal cost, bool atWorkshop, DateTime createdAt) => new()
+        User advisor, string vin, string type, string status, decimal cost, bool atWorkshop, DateTime createdAt)
     {
-        Workshop = advisor.Workshop!,
-        CreatedBy = advisor,
-        VIN = vin,
-        VehicleModel = "Testmodell",
-        FirstRegistrationDate = createdAt.Date.AddYears(-3),
-        Mileage = 45_000,
-        FaultDescription = "Fiktiv felbeskrivning",
-        EstimatedCost = cost,
-        RequestedType = type,
-        Status = status,
-        VehicleAtWorkshop = atWorkshop,
-        CreatedAt = createdAt,
-        SubmittedAt = status == CaseStatuses.Utkast ? null : createdAt
-    };
+        var isDraft = status == CaseStatuses.Utkast;
+        var warrantyCase = new WarrantyCase
+        {
+            Workshop = advisor.Workshop!,
+            CreatedBy = advisor,
+            VIN = vin,
+            VehicleModel = "Testmodell",
+            FirstRegistrationDate = createdAt.Date.AddYears(-3),
+            Mileage = 45_000,
+            FaultDescription = "Fiktiv felbeskrivning",
+            EstimatedCost = cost,
+            RequestedType = type,
+            Status = status,
+            VehicleAtWorkshop = atWorkshop,
+            CreatedAt = createdAt,
+            SubmittedAt = isDraft ? null : createdAt
+        };
+        if (!isDraft)
+            warrantyCase.History.Add(new CaseHistory
+            {
+                User = advisor, PreviousStatus = CaseStatuses.Utkast, NewStatus = status,
+                Description = "Ärende inskickat", CreatedAt = createdAt
+            });
+        return warrantyCase;
+    }
 }

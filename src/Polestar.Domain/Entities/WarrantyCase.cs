@@ -21,4 +21,5 @@ public sealed class WarrantyCase
     public Workshop Workshop { get; set; } = null!;
     public User CreatedBy { get; set; } = null!;
     public User? AssignedHandler { get; set; }
+    public ICollection<CaseHistory> History { get; set; } = new List<CaseHistory>();
 }
