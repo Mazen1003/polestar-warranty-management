@@ -1,4 +1,4 @@
-# AI-logg
+﻿# AI-logg
 
 ## Del A
 
