@@ -20,6 +20,21 @@ inte beställt av Polestar.
 
 
 
+## Driftsatt app
+
+**https://warranty-goodwill-case.onrender.com**
+
+Appen körs på Renders gratisnivå och går i viloläge efter 15 minuter utan besök. Det första besöket kan därför ta ungefär en minut.
+
+Alla testkonton är påhittade och har lösenordet `SKRIV_LOSENORDET_HAR`: TestTest123
+
+| E-postadress | Roll | Verkstad |
+|---|---|---|
+| radgivare.a@example.com | Servicerådgivare | Verkstad A |
+| radgivare.b@example.com | Servicerådgivare | Verkstad B |
+| handlaggare@example.com | Handläggare | – |
+| teamledare@example.com | Teamledare | – |
+
 ## Dokumentation – Del A
 
 
@@ -110,7 +125,7 @@ notepad .env
 docker compose up --build
 ```
 
-Applikationen finns på http://localhost:8080. Logga in med ett av kontona nedan och värdet i `SEED_PASSWORD`.
+Applikationen finns på http://localhost:8080. Logga in med ett av testkontona ovan och värdet i `SEED_PASSWORD`.
 
 ### Förbered lokal utveckling (en gång)
 
@@ -122,14 +137,7 @@ dotnet user-secrets set "ConnectionStrings:Polestar" "Host=localhost;Database=po
 dotnet user-secrets set "Seed:Password" "<SEED_PASSWORD>" --project src/Polestar.Api
 ```
 
-Vid första starten skapas databasen med fiktiva ärenden och dessa konton:
-
-| E-postadress | Roll | Verkstad |
-|---|---|---|
-| radgivare.a@example.com | Servicerådgivare | Verkstad A |
-| radgivare.b@example.com | Servicerådgivare | Verkstad B |
-| handlaggare@example.com | Handläggare | – |
-| teamledare@example.com | Teamledare | – |
+Vid första starten skapas databasen med fiktiva ärenden och samma fyra testkonton som i den driftsatta appen. Lokalt loggar du in med ditt eget `SEED_PASSWORD`.
 
 ### Starta API:t
 
@@ -167,4 +175,4 @@ GitHub Actions bygger och testar backend, bygger React-klienten och provkör hel
 
 Applikationen körs som en Docker-image på Render med en PostgreSQL-databas. Tjänsterna beskrivs i `render.yaml`, och en ny version driftsätts när GitHub Actions är grön på `main`. Testkontonas lösenord anges som miljövariabel på Render.
 
-**Nuvarande omfattning:** inloggning (US-1.1) samt ärendelista och ärendedetaljer begränsade efter roll och verkstad (US-1.2). Servicerådgivaren kan skapa, redigera och skicka in ärenden (US-2.1 och US-2.2). Handläggaren kan ta ärenden från en prioriterad kö (US-3.1) och ärendets historik visas (US-2.3). Ärenden kan kompletteras (US-3.2), beslutas med motivering (US-3.3) och godkännas av teamledaren vid belopp över 20 000 kr (US-3.4). Beslutstid och statistik visas enligt roll (US-3.5). Verkstaden och handläggaren kan kommentera ärenden, och handläggaren kan skriva interna anteckningar som inte visas för verkstaden (US-2.7). Övriga funktioner implementeras i kommande steg.
+**Nuvarande omfattning:** inloggning (US-1.1) samt ärendelista och ärendedetaljer begränsade efter roll och verkstad (US-1.2). Servicerådgivaren kan skapa, redigera och skicka in ärenden (US-2.1 och US-2.2). Handläggaren kan ta ärenden från en prioriterad kö (US-3.1) och ärendets historik visas (US-2.3). Ärenden kan kompletteras (US-3.2), beslutas med motivering (US-3.3) och godkännas av teamledaren vid belopp över 20 000 kr (US-3.4). Beslutstid och statistik visas enligt roll (US-3.5). Verkstaden och handläggaren kan kommentera ärenden, och handläggaren kan skriva interna anteckningar som inte visas för verkstaden (US-2.7). Övriga user stories har prioriteten Should eller Could och är inte implementerade än.
