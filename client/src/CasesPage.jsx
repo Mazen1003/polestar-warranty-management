@@ -16,7 +16,7 @@ async function loadLists(token, user) {
   return { main: queue, others: all.filter((c) => !queued.has(c.id)) };
 }
 
-export default function CasesPage({ token, user, onUnauthorized, onCreate, onOpen }) {
+export default function CasesPage({ token, user, onUnauthorized, onCreate, onOpen, onShowStatistics }) {
   const [lists, setLists] = useState(null);
   const [failed, setFailed] = useState(false);
 
@@ -36,7 +36,9 @@ export default function CasesPage({ token, user, onUnauthorized, onCreate, onOpe
     <main className="page">
       <div className="heading">
         <h1>{headings[user.role]}</h1>
-        {isAdvisor(user) && <button type="button" onClick={onCreate}>Skapa ärende</button>}
+        {isAdvisor(user)
+          ? <button type="button" onClick={onCreate}>Skapa ärende</button>
+          : <button type="button" onClick={onShowStatistics}>Statistik</button>}
       </div>
       {user.workshopName && <p className="muted">{user.workshopName}</p>}
       {isHandler(user) && <p>Bilar kvar på verkstaden först, därefter äldsta ärende först.</p>}

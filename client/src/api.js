@@ -45,3 +45,4 @@ export const complementCase = (token, id, message) => request(`/api/cases/${id}/
 export const decideCase = (token, id, input) => request(`/api/cases/${id}/decision`, { token, ...sendJson("POST", input) });
 export const approveAmount = (token, id) => request(`/api/cases/${id}/approve`, { token, method: "POST" });
 export const rejectAmount = (token, id) => request(`/api/cases/${id}/reject`, { token, method: "POST" });
+export const getStatistics = (token, name) => request(`/api/statistics/${name}`, { token });

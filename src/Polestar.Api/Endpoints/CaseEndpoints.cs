@@ -6,12 +6,6 @@ namespace Polestar.Api.Endpoints;
 
 public static class CaseEndpoints
 {
-    /// <summary>Kräver rollen Servicerådgivare och att användaren tillhör en verkstad.</summary>
-    public const string WorkshopPolicy = "Workshop";
-    public const string HandlerPolicy = "Handler";
-    public const string TeamLeaderPolicy = "TeamLeader";
-    public const string QueuePolicy = "Queue";
-
     public static void MapCaseEndpoints(this IEndpointRouteBuilder app)
     {
         var group = app.MapGroup("/api/cases");
@@ -21,7 +15,7 @@ public static class CaseEndpoints
 
         group.MapGet("/queue", (ClaimsPrincipal principal, ICaseRepository cases, CancellationToken cancellationToken) =>
             cases.ListQueueAsync(principal.ToCurrentUser(), cancellationToken))
-            .RequireAuthorization(QueuePolicy);
+            .RequireAuthorization(Policies.PolestarStaff);
 
         // 404 även för ärenden som användaren inte får se, så att svaret inte avslöjar att de finns.
         group.MapGet("/{id:int}", async (int id, ClaimsPrincipal principal, ICaseRepository cases, CancellationToken cancellationToken) =>
@@ -40,39 +34,39 @@ public static class CaseEndpoints
             return result.Outcome == CaseOutcome.Success
                 ? Results.Created($"/api/cases/{result.Case!.Id}", result.Case)
                 : ToResponse(result);
-        }).RequireAuthorization(WorkshopPolicy);
+        }).RequireAuthorization(Policies.Workshop);
 
         group.MapPut("/{id:int}", async (int id, CaseInput input, ClaimsPrincipal principal, CaseService service, CancellationToken cancellationToken) =>
             ToResponse(await service.UpdateAsync(id, input, principal.ToCurrentUser(), cancellationToken)))
-            .RequireAuthorization(WorkshopPolicy);
+            .RequireAuthorization(Policies.Workshop);
 
         group.MapPost("/{id:int}/submit", async (int id, ClaimsPrincipal principal, CaseService service, CancellationToken cancellationToken) =>
             ToResponse(await service.SubmitAsync(id, principal.ToCurrentUser(), cancellationToken)))
-            .RequireAuthorization(WorkshopPolicy);
+            .RequireAuthorization(Policies.Workshop);
 
         group.MapPatch("/{id:int}/assign", async (int id, ClaimsPrincipal principal, CaseHandlingService service, CancellationToken cancellationToken) =>
             ToResponse(await service.TakeAsync(id, principal.ToCurrentUser(), cancellationToken)))
-            .RequireAuthorization(HandlerPolicy);
+            .RequireAuthorization(Policies.Handler);
 
         group.MapPost("/{id:int}/request-information", async (int id, MessageInput input, ClaimsPrincipal principal, CaseHandlingService service, CancellationToken cancellationToken) =>
             ToResponse(await service.RequestInformationAsync(id, input, principal.ToCurrentUser(), cancellationToken)))
-            .RequireAuthorization(HandlerPolicy);
+            .RequireAuthorization(Policies.Handler);
 
         group.MapPost("/{id:int}/complement", async (int id, MessageInput input, ClaimsPrincipal principal, CaseService service, CancellationToken cancellationToken) =>
             ToResponse(await service.ComplementAsync(id, input, principal.ToCurrentUser(), cancellationToken)))
-            .RequireAuthorization(WorkshopPolicy);
+            .RequireAuthorization(Policies.Workshop);
 
         group.MapPost("/{id:int}/decision", async (int id, DecisionInput input, ClaimsPrincipal principal, CaseHandlingService service, CancellationToken cancellationToken) =>
             ToResponse(await service.DecideAsync(id, input, principal.ToCurrentUser(), cancellationToken)))
-            .RequireAuthorization(HandlerPolicy);
+            .RequireAuthorization(Policies.Handler);
 
         group.MapPost("/{id:int}/approve", async (int id, ClaimsPrincipal principal, CaseHandlingService service, CancellationToken cancellationToken) =>
             ToResponse(await service.ReviewAmountAsync(id, approve: true, principal.ToCurrentUser(), cancellationToken)))
-            .RequireAuthorization(TeamLeaderPolicy);
+            .RequireAuthorization(Policies.TeamLeader);
 
         group.MapPost("/{id:int}/reject", async (int id, ClaimsPrincipal principal, CaseHandlingService service, CancellationToken cancellationToken) =>
             ToResponse(await service.ReviewAmountAsync(id, approve: false, principal.ToCurrentUser(), cancellationToken)))
-            .RequireAuthorization(TeamLeaderPolicy);
+            .RequireAuthorization(Policies.TeamLeader);
     }
 
     private static IResult ToResponse(CaseResult result) => result.Outcome switch
