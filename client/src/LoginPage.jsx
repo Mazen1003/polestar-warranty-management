@@ -29,6 +29,7 @@ export default function LoginPage({ message, onLogin }) {
         {(error || message) && <p className="error" role="alert">{error || message}</p>}
         <button type="submit" disabled={submitting}>{submitting ? "Loggar in…" : "Logga in"}</button>
       </form>
+      <p className="muted">Fiktivt utbildningscase. All data är påhittad och tjänsten tillhör inget företag.</p>
     </main>
   );
 }
