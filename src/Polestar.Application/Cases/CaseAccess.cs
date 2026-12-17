@@ -27,5 +27,10 @@ public static class CaseAccess
     }
 
     /// <summary>Verkstaden ser att ärendet hanteras, men inte vilken handläggare som gör det.</summary>
-    public static bool CanSeeHandlerNames(CurrentUser user) => user.Role is RoleNames.Handlaggare or RoleNames.Teamledare;
+    public static bool CanSeeHandlerNames(CurrentUser user) => IsPolestarStaff(user);
+
+    /// <summary>Verkstaden ser bara slutgiltiga beslut, inte förslag som väntar på eller har avslagits av teamledaren.</summary>
+    public static bool CanSeeUnfinishedDecisions(CurrentUser user) => IsPolestarStaff(user);
+
+    private static bool IsPolestarStaff(CurrentUser user) => user.Role is RoleNames.Handlaggare or RoleNames.Teamledare;
 }

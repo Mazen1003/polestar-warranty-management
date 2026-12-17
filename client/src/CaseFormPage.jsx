@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { createDraft, submitCase, updateDraft } from "./api.js";
-import { formatId } from "./format.js";
+import Field from "./Field.jsx";
+import { formatId, needsInformationStatus } from "./format.js";
 
 const toNumber = (value) => (value === "" ? null : Number(value));
 
@@ -18,24 +19,13 @@ function readForm(form) {
   };
 }
 
-function Field({ name, label, errors, children, ...inputProps }) {
-  const error = errors[name]?.[0];
-  const props = { id: name, name, "aria-invalid": Boolean(error), "aria-describedby": error ? `${name}-error` : undefined, ...inputProps };
-  return (
-    <div className="field">
-      <label htmlFor={name}>{label}</label>
-      {children ? children(props) : <input {...props} />}
-      {error && <p id={`${name}-error`} className="error">{error}</p>}
-    </div>
-  );
-}
-
 export default function CaseFormPage({ token, draft, onDone, onBack, onUnauthorized }) {
   // Sparas när utkastet har skapats, så att ett nytt försök uppdaterar samma ärende.
   const [draftId, setDraftId] = useState(draft?.id);
   const [errors, setErrors] = useState({});
   const [message, setMessage] = useState("");
   const [saving, setSaving] = useState(false);
+  const isComplement = draft?.status === needsInformationStatus;
 
   async function handleSubmit(event) {
     event.preventDefault();
@@ -55,11 +45,11 @@ export default function CaseFormPage({ token, draft, onDone, onBack, onUnauthori
     } catch (e) {
       setSaving(false);
       if (e.status === 401) return onUnauthorized();
-      const savedNote = saved ? " Uppgifterna är sparade som utkast." : "";
+      const savedNote = saved && !isComplement ? " Uppgifterna är sparade som utkast." : "";
       if (e.status === 400) {
         setErrors(e.fieldErrors);
         setMessage(`Kontrollera de markerade fälten.${savedNote}`);
-      } else if (e.status === 409) setMessage("Ärendet är redan inskickat och kan inte ändras.");
+      } else if (e.status === 409) setMessage(e.title);
       else setMessage(`Något gick fel. Försök igen.${savedNote}`);
     }
   }
@@ -91,11 +81,13 @@ export default function CaseFormPage({ token, draft, onDone, onBack, onUnauthori
           <input name="vehicleAtWorkshop" type="checkbox" defaultChecked={draft?.vehicleAtWorkshop} />
           Bilen står kvar på verkstaden
         </label>
-        <p className="muted">Fält med * krävs för att skicka in. Ett utkast kan sparas utan dem.</p>
+        <p className="muted">
+          {isComplement ? "Fält med * måste vara ifyllda." : "Fält med * krävs för att skicka in. Ett utkast kan sparas utan dem."}
+        </p>
         {message && <p className="error" role="alert">{message}</p>}
         <div className="actions">
-          <button type="submit" value="draft" disabled={saving}>Spara utkast</button>
-          <button type="submit" value="submit" disabled={saving}>Skicka in</button>
+          <button type="submit" value="draft" disabled={saving}>{isComplement ? "Spara ändringar" : "Spara utkast"}</button>
+          {!isComplement && <button type="submit" value="submit" disabled={saving}>Skicka in</button>}
           <button type="button" onClick={onBack} disabled={saving}>Tillbaka</button>
         </div>
       </form>

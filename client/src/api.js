@@ -1,9 +1,10 @@
 const apiUrl = import.meta.env.VITE_API_URL ?? "";
 
 export class ApiError extends Error {
-  constructor(status, fieldErrors = {}) {
+  constructor(status, title, fieldErrors = {}) {
     super(`API-anropet misslyckades (${status}).`);
     this.status = status;
+    this.title = title;
     this.fieldErrors = fieldErrors;
   }
 }
@@ -14,7 +15,7 @@ async function request(path, { token, ...options } = {}) {
   const response = await fetch(`${apiUrl}${path}`, { ...options, headers });
   if (!response.ok) {
     const problem = await response.json().catch(() => null);
-    throw new ApiError(response.status, problem?.errors);
+    throw new ApiError(response.status, problem?.title, problem?.errors);
   }
   return response.json();
 }
@@ -39,3 +40,8 @@ export const createDraft = (token, input) => request("/api/cases", { token, ...s
 export const updateDraft = (token, id, input) => request(`/api/cases/${id}`, { token, ...sendJson("PUT", input) });
 export const submitCase = (token, id) => request(`/api/cases/${id}/submit`, { token, method: "POST" });
 export const takeCase = (token, id) => request(`/api/cases/${id}/assign`, { token, method: "PATCH" });
+export const requestInformation = (token, id, message) => request(`/api/cases/${id}/request-information`, { token, ...sendJson("POST", { message }) });
+export const complementCase = (token, id, message) => request(`/api/cases/${id}/complement`, { token, ...sendJson("POST", { message }) });
+export const decideCase = (token, id, input) => request(`/api/cases/${id}/decision`, { token, ...sendJson("POST", input) });
+export const approveAmount = (token, id) => request(`/api/cases/${id}/approve`, { token, method: "POST" });
+export const rejectAmount = (token, id) => request(`/api/cases/${id}/reject`, { token, method: "POST" });

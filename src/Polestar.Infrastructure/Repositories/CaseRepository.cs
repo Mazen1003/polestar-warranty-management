@@ -24,13 +24,20 @@ public sealed class CaseRepository(PolestarDbContext db) : ICaseRepository
     public Task<CaseDetails?> FindAsync(int id, CurrentUser user, CancellationToken cancellationToken)
     {
         var showNames = CaseAccess.CanSeeHandlerNames(user);
+        var showUnfinished = CaseAccess.CanSeeUnfinishedDecisions(user);
         return VisibleCases(user)
             .Where(c => c.Id == id)
             .Select(c => new CaseDetails(
                 c.Id, c.VIN, c.VehicleModel, c.FirstRegistrationDate, c.Mileage, c.FaultDescription,
                 c.EstimatedCost, c.RequestedType, c.Status, c.VehicleAtWorkshop, c.Workshop.Name,
-                c.CreatedAt, c.SubmittedAt, c.AssignedHandlerId != null,
-                showNames && c.AssignedHandler != null ? c.AssignedHandler.Name : null))
+                c.CreatedAt, c.SubmittedAt, c.AssignedHandlerId != null, c.AssignedHandlerId == user.Id,
+                showNames && c.AssignedHandler != null ? c.AssignedHandler.Name : null,
+                c.Decisions
+                    .Where(d => showUnfinished || d.FinalizedAt != null)
+                    .OrderByDescending(d => d.Id)
+                    .Select(d => new DecisionItem(
+                        d.CaseType, d.Outcome, d.ApprovedAmount, d.Motivation, d.ApprovalStatus, d.DecidedAt, d.FinalizedAt))
+                    .ToList()))
             .FirstOrDefaultAsync(cancellationToken);
     }
 
@@ -50,6 +57,7 @@ public sealed class CaseRepository(PolestarDbContext db) : ICaseRepository
 
     public Task<WarrantyCase?> FindForUpdateAsync(int id, CurrentUser user, CancellationToken cancellationToken) =>
         db.WarrantyCases
+            .Include(c => c.Decisions)
             .Where(CaseAccess.VisibleTo(user))
             .FirstOrDefaultAsync(c => c.Id == id, cancellationToken);
 

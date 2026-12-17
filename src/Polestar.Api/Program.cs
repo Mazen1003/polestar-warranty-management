@@ -23,10 +23,12 @@ builder.Services.AddAuthorizationBuilder()
         .RequireRole(RoleNames.Serviceradgivare)
         .RequireClaim(CurrentUserClaims.WorkshopId))
     .AddPolicy(CaseEndpoints.HandlerPolicy, policy => policy.RequireRole(RoleNames.Handlaggare))
+    .AddPolicy(CaseEndpoints.TeamLeaderPolicy, policy => policy.RequireRole(RoleNames.Teamledare))
     .AddPolicy(CaseEndpoints.QueuePolicy, policy => policy.RequireRole(RoleNames.Handlaggare, RoleNames.Teamledare));
 
 builder.Services.AddScoped<AuthService>();
 builder.Services.AddScoped<CaseService>();
+builder.Services.AddScoped<CaseHandlingService>();
 builder.Services.AddInfrastructure();
 // Integrationstesterna (miljön Testing) registrerar en egen databas i minnet.
 if (!builder.Environment.IsEnvironment("Testing"))
