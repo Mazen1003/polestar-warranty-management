@@ -31,4 +31,20 @@ public static class CaseValidator
         if (warrantyCase.RequestedType is null) errors["requestedType"] = ["Välj Garanti eller Goodwill."];
         return errors;
     }
+
+    public static Dictionary<string, string[]> ValidateMessage(MessageInput input, string errorMessage) =>
+        string.IsNullOrWhiteSpace(input.Message) ? new() { ["message"] = [errorMessage] } : [];
+
+    /// <summary>Motivering är obligatorisk, och Delvis godkänt kräver ett belopp under den uppskattade kostnaden (US-3.3).</summary>
+    public static Dictionary<string, string[]> ValidateDecision(DecisionInput input, WarrantyCase warrantyCase)
+    {
+        var errors = new Dictionary<string, string[]>();
+        if (!CaseTypes.All.Contains(input.CaseType)) errors["caseType"] = ["Välj Garanti eller Goodwill."];
+        if (!DecisionOutcomes.All.Contains(input.Outcome)) errors["outcome"] = ["Välj ett beslut."];
+        if (string.IsNullOrWhiteSpace(input.Motivation)) errors["motivation"] = ["Skriv en motivering."];
+        if (input.Outcome == DecisionOutcomes.DelvisGodkant
+            && !(input.ApprovedAmount > 0 && input.ApprovedAmount < warrantyCase.EstimatedCost))
+            errors["approvedAmount"] = ["Ange ett belopp som är större än 0 och lägre än den uppskattade kostnaden."];
+        return errors;
+    }
 }

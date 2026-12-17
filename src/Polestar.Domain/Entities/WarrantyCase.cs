@@ -22,4 +22,19 @@ public sealed class WarrantyCase
     public User CreatedBy { get; set; } = null!;
     public User? AssignedHandler { get; set; }
     public ICollection<CaseHistory> History { get; set; } = new List<CaseHistory>();
+    public ICollection<Decision> Decisions { get; set; } = new List<Decision>();
+
+    /// <summary>Ändrar status och registrerar vem som gjorde det och när. Statusen ska aldrig ändras på annat sätt.</summary>
+    public void ChangeStatus(string newStatus, string description, int userId, DateTime now)
+    {
+        History.Add(new CaseHistory
+        {
+            UserId = userId,
+            PreviousStatus = Status,
+            NewStatus = newStatus,
+            Description = description,
+            CreatedAt = now
+        });
+        Status = newStatus;
+    }
 }

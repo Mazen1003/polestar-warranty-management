@@ -116,7 +116,14 @@ erDiagram
   Därför är ärendets uppgifter nullbara i databasen.
 - Vid inskickning krävs chassinummer, mätarställning,
   felbeskrivning, uppskattad kostnad och ärendetyp.
-- Endast utkast kan redigeras och skickas in.
+- Endast utkast kan skickas in. Uppgifterna kan ändras
+  i utkast och när ärendet behöver kompletteras.
+
+### Komplettering
+
+- Handläggarens begäran och verkstadens svar sparas
+  i ärendets historik.
+- Ärendet behåller sin handläggare och SubmittedAt.
 
 ### Beslutsregler
 
@@ -126,6 +133,15 @@ erDiagram
 - Riktlinjen för goodwill är att bilen är yngre än
   fem år och har gått under 100 000 km.
 - Handläggaren gör den slutliga bedömningen.
+
+#### Godkänt belopp
+
+- Handläggaren måste ha tagit ärendet för att fatta beslut.
+- Godkänt gäller hela den uppskattade kostnaden.
+- Delvis godkänt kräver ett belopp som är större än 0
+  och lägre än den uppskattade kostnaden.
+- Avslaget ger beloppet 0 kr.
+- Verkstaden ser beslutet först när det är slutgiltigt.
 
 #### Beloppsgräns
 

@@ -60,6 +60,60 @@ namespace Polestar.Infrastructure.Migrations
                     b.ToTable("CaseHistory");
                 });
 
+            modelBuilder.Entity("Polestar.Domain.Entities.Decision", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("ApprovalStatus")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<decimal>("ApprovedAmount")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<int?>("ApprovedById")
+                        .HasColumnType("int");
+
+                    b.Property<string>("CaseType")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("DecidedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("DecidedById")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime?>("FinalizedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Motivation")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Outcome")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("WarrantyCaseId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ApprovedById");
+
+                    b.HasIndex("DecidedById");
+
+                    b.HasIndex("WarrantyCaseId");
+
+                    b.ToTable("Decisions");
+                });
+
             modelBuilder.Entity("Polestar.Domain.Entities.Role", b =>
                 {
                     b.Property<int>("Id")
@@ -219,6 +273,32 @@ namespace Polestar.Infrastructure.Migrations
                     b.Navigation("WarrantyCase");
                 });
 
+            modelBuilder.Entity("Polestar.Domain.Entities.Decision", b =>
+                {
+                    b.HasOne("Polestar.Domain.Entities.User", "ApprovedBy")
+                        .WithMany()
+                        .HasForeignKey("ApprovedById")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("Polestar.Domain.Entities.User", "DecidedBy")
+                        .WithMany()
+                        .HasForeignKey("DecidedById")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Polestar.Domain.Entities.WarrantyCase", "WarrantyCase")
+                        .WithMany("Decisions")
+                        .HasForeignKey("WarrantyCaseId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("ApprovedBy");
+
+                    b.Navigation("DecidedBy");
+
+                    b.Navigation("WarrantyCase");
+                });
+
             modelBuilder.Entity("Polestar.Domain.Entities.User", b =>
                 {
                     b.HasOne("Polestar.Domain.Entities.Role", "Role")
@@ -270,6 +350,8 @@ namespace Polestar.Infrastructure.Migrations
 
             modelBuilder.Entity("Polestar.Domain.Entities.WarrantyCase", b =>
                 {
+                    b.Navigation("Decisions");
+
                     b.Navigation("History");
                 });
 
