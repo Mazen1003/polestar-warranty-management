@@ -21,7 +21,9 @@ builder.Services.AddAuthorizationBuilder()
     .SetFallbackPolicy(new AuthorizationPolicyBuilder().RequireAuthenticatedUser().Build())
     .AddPolicy(CaseEndpoints.WorkshopPolicy, policy => policy
         .RequireRole(RoleNames.Serviceradgivare)
-        .RequireClaim(CurrentUserClaims.WorkshopId));
+        .RequireClaim(CurrentUserClaims.WorkshopId))
+    .AddPolicy(CaseEndpoints.HandlerPolicy, policy => policy.RequireRole(RoleNames.Handlaggare))
+    .AddPolicy(CaseEndpoints.QueuePolicy, policy => policy.RequireRole(RoleNames.Handlaggare, RoleNames.Teamledare));
 
 builder.Services.AddScoped<AuthService>();
 builder.Services.AddScoped<CaseService>();

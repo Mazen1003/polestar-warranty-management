@@ -1,16 +1,21 @@
 import { useEffect, useState } from "react";
-import { getCase, submitCase } from "./api.js";
-import { draftStatus, formatCost, formatId, formatMileage, isAdvisor } from "./format.js";
+import { getCase, getCaseHistory, submitCase, takeCase } from "./api.js";
+import { draftStatus, formatCost, formatDateTime, formatId, formatMileage, isAdvisor, isHandler, submittedStatus } from "./format.js";
 
 export default function CaseDetailsPage({ token, user, id, justSaved, onEdit, onBack, onUnauthorized }) {
   const [details, setDetails] = useState(null);
+  const [history, setHistory] = useState([]);
   const [message, setMessage] = useState("");
-  const [submitting, setSubmitting] = useState(false);
+  const [working, setWorking] = useState(false);
 
   useEffect(() => {
     let active = true;
-    getCase(token, id)
-      .then((result) => active && setDetails(result))
+    Promise.all([getCase(token, id), getCaseHistory(token, id)])
+      .then(([caseResult, historyResult]) => {
+        if (!active) return;
+        setDetails(caseResult);
+        setHistory(historyResult);
+      })
       .catch((e) => {
         if (!active) return;
         if (e.status === 401) onUnauthorized();
@@ -19,21 +24,23 @@ export default function CaseDetailsPage({ token, user, id, justSaved, onEdit, on
     return () => { active = false; };
   }, [token, id, onUnauthorized]);
 
-  async function handleSubmitCase() {
+  async function runAction(action, conflictMessage) {
     setMessage("");
-    setSubmitting(true);
+    setWorking(true);
     try {
-      setDetails(await submitCase(token, id));
+      setDetails(await action(token, id));
+      setHistory(await getCaseHistory(token, id));
     } catch (e) {
       if (e.status === 401) return onUnauthorized();
       if (e.status === 400) setMessage(`Ärendet kan inte skickas in än. ${Object.values(e.fieldErrors).flat().join(" ")}`);
-      else if (e.status === 409) setMessage("Ärendet är redan inskickat.");
+      else if (e.status === 409) setMessage(conflictMessage);
       else setMessage("Något gick fel. Försök igen.");
     }
-    setSubmitting(false);
+    setWorking(false);
   }
 
   const isDraft = details?.status === draftStatus;
+  const canTake = isHandler(user) && details?.status === submittedStatus && !details.isAssigned;
 
   return (
     <main className="page">
@@ -51,17 +58,32 @@ export default function CaseDetailsPage({ token, user, id, justSaved, onEdit, on
             <div><dt>Bilmodell</dt><dd>{details.vehicleModel ?? "–"}</dd></div>
             <div><dt>Första registreringsdatum</dt><dd>{details.firstRegistrationDate?.slice(0, 10) ?? "–"}</dd></div>
             <div><dt>Bilen står kvar på verkstaden</dt><dd>{details.vehicleAtWorkshop ? "Ja" : "Nej"}</dd></div>
+            {details.handlerName && <div><dt>Handläggare</dt><dd>{details.handlerName}</dd></div>}
             <div className="wide"><dt>Felbeskrivning</dt><dd>{details.faultDescription ?? "–"}</dd></div>
           </dl>
+        </section>
+      )}
+      {details && (
+        <section className="card details">
+          <h2>Historik</h2>
+          {history.length === 0 && <p className="muted">Inga händelser är registrerade.</p>}
+          <ol className="history">
+            {history.map((h, index) => (
+              <li key={index}>{h.description} • {h.userName ? `${h.userName} (${h.userRole})` : h.userRole} • {formatDateTime(h.createdAt)}</li>
+            ))}
+          </ol>
         </section>
       )}
       {message && <p className="error" role="alert">{message}</p>}
       <div className="actions">
         {isDraft && isAdvisor(user) && (
           <>
-            <button type="button" onClick={() => onEdit(details)} disabled={submitting}>Redigera utkast</button>
-            <button type="button" onClick={handleSubmitCase} disabled={submitting}>Skicka in</button>
+            <button type="button" onClick={() => onEdit(details)} disabled={working}>Redigera utkast</button>
+            <button type="button" onClick={() => runAction(submitCase, "Ärendet är redan inskickat.")} disabled={working}>Skicka in</button>
           </>
+        )}
+        {canTake && (
+          <button type="button" onClick={() => runAction(takeCase, "Ärendet finns inte längre i kön.")} disabled={working}>Ta ärende</button>
         )}
         <button type="button" onClick={onBack}>Till ärendelista</button>
       </div>

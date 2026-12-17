@@ -20,7 +20,7 @@ public sealed class CaseService(ICaseRepository cases)
         };
         Apply(input, warrantyCase);
         cases.Add(warrantyCase);
-        return await SaveAsync(warrantyCase, user, cancellationToken);
+        return await SaveAsync(warrantyCase, user, CaseOutcome.NotDraft, cancellationToken);
     }
 
     public async Task<CaseResult> UpdateDraftAsync(int id, CaseInput input, CurrentUser user, CancellationToken cancellationToken)
@@ -33,7 +33,7 @@ public sealed class CaseService(ICaseRepository cases)
         if (errors.Count > 0) return new CaseResult(CaseOutcome.Invalid, Errors: errors);
 
         Apply(input, warrantyCase);
-        return await SaveAsync(warrantyCase, user, cancellationToken);
+        return await SaveAsync(warrantyCase, user, CaseOutcome.NotDraft, cancellationToken);
     }
 
     public async Task<CaseResult> SubmitAsync(int id, CurrentUser user, CancellationToken cancellationToken)
@@ -45,16 +45,45 @@ public sealed class CaseService(ICaseRepository cases)
         var errors = CaseValidator.ValidateForSubmit(warrantyCase);
         if (errors.Count > 0) return new CaseResult(CaseOutcome.Invalid, Errors: errors);
 
-        warrantyCase.Status = CaseStatuses.Inskickat;
-        warrantyCase.SubmittedAt = DateTime.UtcNow;
-        return await SaveAsync(warrantyCase, user, cancellationToken);
+        var now = DateTime.UtcNow;
+        warrantyCase.SubmittedAt = now;
+        ChangeStatus(warrantyCase, CaseStatuses.Inskickat, "Ärende inskickat", user, now);
+        return await SaveAsync(warrantyCase, user, CaseOutcome.NotDraft, cancellationToken);
     }
 
-    private async Task<CaseResult> SaveAsync(WarrantyCase warrantyCase, CurrentUser user, CancellationToken cancellationToken)
+    /// <summary>Handläggaren tar ett ärende från den gemensamma kön (US-3.1).</summary>
+    public async Task<CaseResult> TakeAsync(int id, CurrentUser user, CancellationToken cancellationToken)
     {
-        await cases.SaveChangesAsync(cancellationToken);
-        return new CaseResult(CaseOutcome.Success, await cases.FindAsync(warrantyCase.Id, user, cancellationToken));
+        var warrantyCase = await cases.FindForUpdateAsync(id, user, cancellationToken);
+        if (warrantyCase is null) return new CaseResult(CaseOutcome.NotFound);
+        if (warrantyCase.Status != CaseStatuses.Inskickat || warrantyCase.AssignedHandlerId is not null)
+            return new CaseResult(CaseOutcome.NotInQueue);
+
+        warrantyCase.AssignedHandlerId = user.Id;
+        ChangeStatus(warrantyCase, warrantyCase.Status, "Handläggare har tagit ärendet", user, DateTime.UtcNow);
+        return await SaveAsync(warrantyCase, user, CaseOutcome.NotInQueue, cancellationToken);
     }
+
+    /// <summary>Ändrar status och registrerar vem som gjorde det och när. Statusen ska aldrig ändras på annat sätt.</summary>
+    private static void ChangeStatus(WarrantyCase warrantyCase, string newStatus, string description, CurrentUser user, DateTime now)
+    {
+        warrantyCase.History.Add(new CaseHistory
+        {
+            UserId = user.Id,
+            PreviousStatus = warrantyCase.Status,
+            NewStatus = newStatus,
+            Description = description,
+            CreatedAt = now
+        });
+        warrantyCase.Status = newStatus;
+    }
+
+    /// <param name="conflictOutcome">Utfallet om någon annan hann ändra ärendet först.</param>
+    private async Task<CaseResult> SaveAsync(
+        WarrantyCase warrantyCase, CurrentUser user, CaseOutcome conflictOutcome, CancellationToken cancellationToken) =>
+        await cases.TrySaveChangesAsync(cancellationToken)
+            ? new CaseResult(CaseOutcome.Success, await cases.FindAsync(warrantyCase.Id, user, cancellationToken))
+            : new CaseResult(conflictOutcome);
 
     private static void Apply(CaseInput input, WarrantyCase warrantyCase)
     {

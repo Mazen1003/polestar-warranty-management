@@ -47,6 +47,7 @@ tbody tr { border-top: 1px solid #ddd; }
 .details dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 16px 24px; margin: 0; }
 .details dt { font-size: .9rem; font-weight: 700; }
 .details dd { margin: 4px 0 0; overflow-wrap: anywhere; white-space: pre-wrap; }
+.history { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
 .details .wide { grid-column: 1 / -1; }
 
 @media (max-width: 600px) {

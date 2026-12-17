@@ -9,6 +9,10 @@ public sealed class PolestarDbContext(DbContextOptions<PolestarDbContext> option
     public DbSet<User> Users => Set<User>();
     public DbSet<Workshop> Workshops => Set<Workshop>();
     public DbSet<WarrantyCase> WarrantyCases => Set<WarrantyCase>();
+    public DbSet<CaseHistory> CaseHistory => Set<CaseHistory>();
+
+    protected override void ConfigureConventions(ModelConfigurationBuilder configurationBuilder) =>
+        configurationBuilder.Properties<DateTime>().HaveConversion<UtcDateTimeConverter>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -18,8 +22,14 @@ public sealed class PolestarDbContext(DbContextOptions<PolestarDbContext> option
         modelBuilder.Entity<User>().HasOne(x => x.Workshop).WithMany(x => x.Users).HasForeignKey(x => x.WorkshopId).OnDelete(DeleteBehavior.Restrict);
 
         modelBuilder.Entity<WarrantyCase>().Property(x => x.EstimatedCost).HasPrecision(18, 2);
+        // Hindrar att två användare samtidigt skickar in eller tar samma ärende.
+        modelBuilder.Entity<WarrantyCase>().Property(x => x.Status).IsConcurrencyToken();
+        modelBuilder.Entity<WarrantyCase>().Property(x => x.AssignedHandlerId).IsConcurrencyToken();
         modelBuilder.Entity<WarrantyCase>().HasOne(x => x.Workshop).WithMany().HasForeignKey(x => x.WorkshopId).OnDelete(DeleteBehavior.Restrict);
         modelBuilder.Entity<WarrantyCase>().HasOne(x => x.CreatedBy).WithMany().HasForeignKey(x => x.CreatedById).OnDelete(DeleteBehavior.Restrict);
         modelBuilder.Entity<WarrantyCase>().HasOne(x => x.AssignedHandler).WithMany().HasForeignKey(x => x.AssignedHandlerId).OnDelete(DeleteBehavior.Restrict);
+
+        modelBuilder.Entity<CaseHistory>().HasOne(x => x.WarrantyCase).WithMany(x => x.History).HasForeignKey(x => x.WarrantyCaseId).OnDelete(DeleteBehavior.Restrict);
+        modelBuilder.Entity<CaseHistory>().HasOne(x => x.User).WithMany().HasForeignKey(x => x.UserId).OnDelete(DeleteBehavior.Restrict);
     }
 }

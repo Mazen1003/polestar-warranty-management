@@ -149,4 +149,4 @@ dotnet test Polestar.slnx
 
 GitHub Actions bygger och testar backend samt bygger React-klienten vid push och pull request mot `main`.
 
-**Nuvarande omfattning:** inloggning (US-1.1) samt ärendelista och ärendedetaljer begränsade efter roll och verkstad (US-1.2). Servicerådgivaren kan skapa, redigera och skicka in ärenden (US-2.1 och US-2.2). Interna anteckningar tillkommer med kommentarerna (US-2.7). Övriga funktioner implementeras i kommande steg.
+**Nuvarande omfattning:** inloggning (US-1.1) samt ärendelista och ärendedetaljer begränsade efter roll och verkstad (US-1.2). Servicerådgivaren kan skapa, redigera och skicka in ärenden (US-2.1 och US-2.2). Handläggaren kan ta ärenden från en prioriterad kö (US-3.1) och ärendets historik visas (US-2.3). Interna anteckningar tillkommer med kommentarerna (US-2.7). Övriga funktioner implementeras i kommande steg.

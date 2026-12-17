@@ -32,7 +32,10 @@ export async function login(email, password) {
 
 export const getCurrentUser = (token) => request("/api/auth/me", { token });
 export const getCases = (token) => request("/api/cases", { token });
+export const getCaseQueue = (token) => request("/api/cases/queue", { token });
 export const getCase = (token, id) => request(`/api/cases/${id}`, { token });
+export const getCaseHistory = (token, id) => request(`/api/cases/${id}/history`, { token });
 export const createDraft = (token, input) => request("/api/cases", { token, ...sendJson("POST", input) });
 export const updateDraft = (token, id, input) => request(`/api/cases/${id}`, { token, ...sendJson("PUT", input) });
 export const submitCase = (token, id) => request(`/api/cases/${id}/submit`, { token, method: "POST" });
+export const takeCase = (token, id) => request(`/api/cases/${id}/assign`, { token, method: "PATCH" });
