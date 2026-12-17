@@ -1,0 +1,31 @@
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: polestar
+      POSTGRES_USER: polestar
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Ange POSTGRES_PASSWORD i filen .env}
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U polestar -d polestar"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  app:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      ConnectionStrings__Polestar: Host=db;Database=polestar;Username=polestar;Password=${POSTGRES_PASSWORD}
+      Database__InitializeOnStartup: "true"
+      Seed__Password: ${SEED_PASSWORD:?Ange SEED_PASSWORD i filen .env}
+    ports:
+      - "8080:8080"
+
+volumes:
+  db-data:

@@ -74,7 +74,9 @@ inte beställt av Polestar.
 
 - Entity Framework Core
 
-- SQL Server
+- PostgreSQL
+
+- Docker
 
 - GitHub Actions
 
@@ -87,7 +89,7 @@ Backend är uppdelad i fyra projekt:
 
 - `Polestar.Domain`: domänens entiteter och rollnamn.
 - `Polestar.Application`: applikationslagret.
-- `Polestar.Infrastructure`: EF Core och SQL Server.
+- `Polestar.Infrastructure`: EF Core och PostgreSQL.
 - `Polestar.Api`: ASP.NET Core Web API.
 
 Därtill finns separata projekt för enhets- och integrationstester samt React-klienten i `client/`.
@@ -96,17 +98,31 @@ Därtill finns separata projekt för enhets- och integrationstester samt React-k
 
 - .NET 10 SDK
 - Node.js 22 eller senare
-- SQL Server LocalDB (ingår i Visual Studio) eller SQL Server
+- Docker Desktop
 
-### Förbered testkontona (en gång)
+### Kör allt med Docker Compose
 
-Välj ett eget lösenord för de fiktiva testkontona. Det sparas utanför repot:
+Kopiera `.env.example` till `.env`, välj två egna lösenord och starta:
 
 ```powershell
-dotnet user-secrets set "Seed:Password" "<valfritt lösenord>" --project src/Polestar.Api
+Copy-Item .env.example .env
+notepad .env
+docker compose up --build
 ```
 
-Vid första starten i Development-miljö skapas databasen med fiktiva ärenden och dessa konton:
+Applikationen finns på http://localhost:8080. Logga in med ett av kontona nedan och värdet i `SEED_PASSWORD`.
+
+### Förbered lokal utveckling (en gång)
+
+Starta bara databasen och spara inställningarna utanför repot. Använd samma lösenord som i `.env`:
+
+```powershell
+docker compose up --detach db
+dotnet user-secrets set "ConnectionStrings:Polestar" "Host=localhost;Database=polestar;Username=polestar;Password=<POSTGRES_PASSWORD>" --project src/Polestar.Api
+dotnet user-secrets set "Seed:Password" "<SEED_PASSWORD>" --project src/Polestar.Api
+```
+
+Vid första starten skapas databasen med fiktiva ärenden och dessa konton:
 
 | E-postadress | Roll | Verkstad |
 |---|---|---|
@@ -114,8 +130,6 @@ Vid första starten i Development-miljö skapas databasen med fiktiva ärenden o
 | radgivare.b@example.com | Servicerådgivare | Verkstad B |
 | handlaggare@example.com | Handläggare | – |
 | teamledare@example.com | Teamledare | – |
-
-Anslutningssträngen finns i `src/Polestar.Api/appsettings.Development.json`.
 
 ### Starta API:t
 
@@ -147,6 +161,10 @@ Klienten startar på http://localhost:5173. API-adressen kan ändras med `VITE_A
 dotnet test Polestar.slnx
 ```
 
-GitHub Actions bygger och testar backend samt bygger React-klienten vid push och pull request mot `main`.
+GitHub Actions bygger och testar backend, bygger React-klienten och provkör hela lösningen med Docker Compose vid push och pull request mot `main`.
+
+### Driftsättning
+
+Applikationen körs som en Docker-image på Render med en PostgreSQL-databas. Tjänsterna beskrivs i `render.yaml`, och en ny version driftsätts när GitHub Actions är grön på `main`. Testkontonas lösenord anges som miljövariabel på Render.
 
 **Nuvarande omfattning:** inloggning (US-1.1) samt ärendelista och ärendedetaljer begränsade efter roll och verkstad (US-1.2). Servicerådgivaren kan skapa, redigera och skicka in ärenden (US-2.1 och US-2.2). Handläggaren kan ta ärenden från en prioriterad kö (US-3.1) och ärendets historik visas (US-2.3). Ärenden kan kompletteras (US-3.2), beslutas med motivering (US-3.3) och godkännas av teamledaren vid belopp över 20 000 kr (US-3.4). Beslutstid och statistik visas enligt roll (US-3.5). Verkstaden och handläggaren kan kommentera ärenden, och handläggaren kan skriva interna anteckningar som inte visas för verkstaden (US-2.7). Övriga funktioner implementeras i kommande steg.

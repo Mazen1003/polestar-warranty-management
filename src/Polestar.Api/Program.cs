@@ -26,11 +26,14 @@ builder.Services.AddScoped<CaseHandlingService>();
 builder.Services.AddInfrastructure();
 // Integrationstesterna (miljön Testing) registrerar en egen databas i minnet.
 if (!builder.Environment.IsEnvironment("Testing"))
-    builder.Services.AddSqlServerDatabase(builder.Configuration.GetConnectionString("Polestar")
+    builder.Services.AddPostgresDatabase(builder.Configuration.GetConnectionString("Polestar")
         ?? throw new InvalidOperationException("Anslutningssträngen ConnectionStrings:Polestar saknas."));
 
 var app = builder.Build();
 app.UseExceptionHandler();
+// Den byggda React-klienten ligger i wwwroot i Docker-imagen.
+app.UseDefaultFiles();
+app.UseStaticFiles();
 app.UseCors("Frontend");
 app.UseAuthentication();
 app.UseAuthorization();

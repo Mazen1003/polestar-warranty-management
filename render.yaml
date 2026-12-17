@@ -1,0 +1,29 @@
+# Render skapar databasen och webbtjänsten från den här filen (New > Blueprint).
+databases:
+  - name: polestar-db
+    plan: free
+    region: frankfurt
+    databaseName: polestar
+
+services:
+  - type: web
+    name: polestar-warranty
+    runtime: docker
+    plan: free
+    region: frankfurt
+    branch: main
+    # Driftsätt bara när GitHub Actions är grön.
+    autoDeployTrigger: checksPass
+    healthCheckPath: /api/health
+    envVars:
+      - key: PORT
+        value: "8080"
+      - key: ConnectionStrings__Polestar
+        fromDatabase:
+          name: polestar-db
+          property: connectionString
+      - key: Database__InitializeOnStartup
+        value: "true"
+      # Värdet fylls i på Render och finns inte i repot.
+      - key: Seed__Password
+        sync: false

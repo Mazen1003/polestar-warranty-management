@@ -173,7 +173,7 @@ bekräftas av kunden.
 ## 2. Arkitektur
 
 Systemet byggs som en webbapplikation med React som frontend,
-ASP.NET Core Web API som backend och SQL Server som databas.
+ASP.NET Core Web API som backend och PostgreSQL som databas.
 Entity Framework Core används för databashantering.
 
 ### Arkitekturdiagram
@@ -186,7 +186,7 @@ flowchart TD
     B --> E[Infrastructure]
     E --> C
     E --> D
-    E --> F[(SQL Server)]
+    E --> F[(PostgreSQL)]
 ```
 
 ### Ansvarsfördelning
@@ -204,7 +204,9 @@ flowchart TD
 - Frontend: React
 - Backend: ASP.NET Core Web API (.NET 10)
 - Programmeringsspråk: C# och JavaScript
-- Databas: SQL Server
+- Databas: PostgreSQL. Planen var först SQL Server, men Renders gratisnivå
+  stöder bara PostgreSQL och läraren har godkänt bytet.
+- Driftsättning: Docker på Render
 - ORM: Entity Framework Core
 - Versionshantering: Git och GitHub
 - CI/CD: GitHub Actions

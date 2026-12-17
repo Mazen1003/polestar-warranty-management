@@ -80,7 +80,7 @@ public sealed class CaseService(ICaseRepository cases)
     {
         warrantyCase.VIN = Clean(input.Vin)?.ToUpperInvariant();
         warrantyCase.VehicleModel = Clean(input.VehicleModel);
-        warrantyCase.FirstRegistrationDate = input.FirstRegistrationDate?.ToDateTime(TimeOnly.MinValue);
+        warrantyCase.FirstRegistrationDate = input.FirstRegistrationDate?.ToDateTime(TimeOnly.MinValue, DateTimeKind.Utc);
         warrantyCase.Mileage = input.Mileage;
         warrantyCase.FaultDescription = Clean(input.FaultDescription);
         warrantyCase.EstimatedCost = input.EstimatedCost;

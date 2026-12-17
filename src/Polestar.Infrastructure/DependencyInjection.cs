@@ -22,6 +22,6 @@ public static class DependencyInjection
         return services;
     }
 
-    public static IServiceCollection AddSqlServerDatabase(this IServiceCollection services, string connectionString) =>
-        services.AddDbContext<PolestarDbContext>(options => options.UseSqlServer(connectionString));
+    public static IServiceCollection AddPostgresDatabase(this IServiceCollection services, string connectionString) =>
+        services.AddDbContext<PolestarDbContext>(options => options.UseNpgsql(PostgresConnectionString.Normalize(connectionString)));
 }
